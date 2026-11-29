@@ -42,7 +42,7 @@
 - Leistungen: Korallfläche des Schnelleinstiegs im Satzspiegel statt randlos.
 - Erstgespräch: vier Schritte neu getextet, Headlines zweizeilig, Copy auf
   einer Linie.
-- Cache-Buster v=242.
+- Cache-Buster v=243.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 

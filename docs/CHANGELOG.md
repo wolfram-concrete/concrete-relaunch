@@ -115,7 +115,11 @@ Inhalten. Geprüft bei 390, 700, 1000, 1440 und 1920 Pixeln.
 **Vier Schritte auf der Erstgesprächsseite neu getextet.** „So geht es für
 euch los", „Das finden wir schnell heraus", „So geht es konkret weiter" sagten
 nicht, was passiert. Jetzt stehen dort das Gespräch selbst, der Austausch, die
-Reihenfolge der Schritte und das Angebot nach 24 Stunden. Alle vier Headlines
+Reihenfolge der Schritte und das Angebot nach 24 Stunden: „Ihr schildert eure
+Aufgabe", „Wir lernen uns kennen", „Die Reihenfolge wird klar", „Angebot in 24
+Stunden". Der Abschnitt hatte bisher gar keine h2, zwischen der h1 und den vier
+h3 klaffte eine Ebene. Eine unsichtbare Überschrift schließt sie. Alle vier
+Headlines
 laufen über zwei Zeilen, dazu hält eine Mindesthöhe die Zeile: Die Copy
 beginnt in allen vier Spalten auf derselben Höhe, bei 1600, 1024, 820 und 390
 Pixeln.
