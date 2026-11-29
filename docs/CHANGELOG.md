@@ -37,6 +37,12 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Leerraum auf der Erstgesprächsseite.** Unter dem vierten Schritt standen
+mobil bis zu 340 Pixel Nachlauf, damit die Karte beim Scrollen kleben kann.
+Der Nachlauf liegt jetzt bei höchstens 170 Pixeln, die Lücke zwischen „Euer
+Angebot kommt schnell" und „Wer euch gegenübersitzt" fällt von 326 auf 148
+Pixel.
+
 **Mobile Navigation aufgeräumt.** Der Magazin-Eintrag ist raus, ebenso das
 Label „Nächster Schritt". „Projekt anfragen" steht jetzt als breiter Knopf
 direkt unter „Über uns", über die volle Menübreite.
