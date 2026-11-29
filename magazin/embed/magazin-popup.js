@@ -618,7 +618,7 @@ a{color:inherit;text-decoration:none}
       tabBefore = seenStore.getItem(TAB_KEY) === "1";
     } catch {}
     if (autoBlocked()) return;
-    if (recently || tabBefore) showTab();                  // schon gesehen → nur der seitliche Button
+    if (recently || tabBefore || !AUTOSTART) showTab();     // schon gesehen oder Pop-up aus → nur der seitliche Button
     if (!AUTOSTART || recently) return;
     // 3. Section unter dem Hero; ohne Hero: Scrolltiefe
     const sections = [...document.querySelectorAll("main > section")];
