@@ -158,8 +158,9 @@ allen 164 Seiten. Die kurzen Linien unter den Spaltentiteln und die Linie über
 der Rechtszeile bleiben.
 
 **„Wie wir helfen" als Karten.** Die drei Punkte standen frei auf Paper. Jetzt
-sitzt jeder in einer Korallkarte mit der Logo-Rundung, Pfeil in Ink oben links,
-darunter Titel und Text. Die Karten einer Reihe sind gleich hoch, der Abstand
+sitzt jeder in einer Korallkarte mit der Logo-Rundung, oben links die Ziffer 01
+bis 03 in Arame, darunter Titel und Text. Der lange Markenpfeil, der vorher über
+dem Titel lief, ist raus. Die Karten einer Reihe sind gleich hoch, der Abstand
 zwischen ihnen ist von 44 auf 20 Pixel gefallen. Die Trennlinien über und unter
 dem Abschnitt sind weg, auf allen fünf Situationsseiten.
 

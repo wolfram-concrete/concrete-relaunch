@@ -50,7 +50,7 @@
 - Startseite: Phasen-Headline nennt die vier Phasen, Copy rechts entfällt.
 - Footer: breite Linie unter dem Schriftzug entfernt.
 - Situationsseiten: „Wie wir helfen" als Korallkarten, Trennlinien weg.
-- Cache-Buster v=251.
+- Cache-Buster v=252.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
