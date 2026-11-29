@@ -48,7 +48,8 @@
 - Über uns: Trennlinie unter dem Hero entfernt.
 - Über uns: Eyebrow und Vorspann im Projekt-Fit entfernt, Headline gekürzt.
 - Startseite: Phasen-Headline nennt die vier Phasen, Copy rechts entfällt.
-- Cache-Buster v=249.
+- Footer: breite Linie unter dem Schriftzug entfernt.
+- Cache-Buster v=250.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 

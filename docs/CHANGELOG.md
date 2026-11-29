@@ -152,6 +152,11 @@ Spalte ist raus. „Vier Phasen" steht jetzt in der Headline: „Vier Phasen:
 Verstehen. Definieren. Umsetzen. Begleiten.", über die volle Breite und mit
 festem Umbruch nach „Definieren." zweizeilig, ab 560 Pixeln aufwärts.
 
+**Breite Linie im Footer entfernt.** Unter dem CONCRETE-Schriftzug lag eine
+Linie über die ganze Breite, `border-top` auf `.footer-main`. Sie ist raus, auf
+allen 164 Seiten. Die kurzen Linien unter den Spaltentiteln und die Linie über
+der Rechtszeile bleiben.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.
