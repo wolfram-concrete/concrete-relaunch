@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=243">
+<link rel="stylesheet" href="site.css?v=244">
 <style>
 .budget-teaser{border-top:1px solid var(--rule);padding-block:clamp(40px,5vw,80px)}
 .budget-teaser .inner{display:grid;grid-template-columns:minmax(160px,var(--indent)) 1fr;gap:var(--s3) clamp(24px,3vw,56px)}
@@ -55,9 +55,10 @@
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:68ch;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
 @media(max-width:900px){.page-head .lead{margin-left:0}}
 .page-head__kicker{display:block;margin-bottom:var(--s3);font-size:var(--fs-meta);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
-.service-router{position:relative;padding-block:0;border-top:0;background:transparent;color:var(--ink)}
+.service-router{position:relative;padding-block:0;border-top:0;background:transparent;color:var(--ink);--sr-tex-w:clamp(340px,42vw,820px);--sr-tex-up:clamp(56px,7vw,130px)}
+.service-router::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;transform:translateX(-50%);width:min(100% - var(--pad) * 2,var(--max) - var(--pad) * 2);top:calc(-1 * var(--sr-tex-up));height:var(--sr-tex-up);background:url("assets/beton/beton-coral-alpha-quer.webp") no-repeat right top;background-size:var(--sr-tex-w) auto;mix-blend-mode:multiply}
 .service-router>.container{position:relative;isolation:isolate;overflow:hidden;background:var(--coral);width:min(100% - var(--pad) * 2,var(--max) - var(--pad) * 2);padding:clamp(36px,5vw,72px) clamp(24px,3vw,56px);border-radius:var(--radius-media)}
-.service-router__texture{position:absolute;z-index:0;top:0;right:0;width:clamp(340px,40vw,760px);height:auto;mix-blend-mode:multiply;pointer-events:none}
+.service-router__texture{position:absolute;z-index:0;top:calc(-1 * var(--sr-tex-up));right:0;width:var(--sr-tex-w);height:auto;mix-blend-mode:multiply;pointer-events:none}
 .service-router__head{position:relative;z-index:1;display:block;margin-bottom:clamp(28px,4vw,52px)}
 .service-router__head .eyebrow{color:var(--ink);margin:0 0 var(--s2)}
 .service-router h2{font-family:"Arame";font-weight:700;font-size:clamp(30px,4vw,58px);line-height:.95;max-width:18ch;margin:0;text-wrap:balance}
@@ -80,6 +81,11 @@
 .phase-nav__label{flex:none;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60)}
 .phase-nav a{flex:none;display:inline-flex;align-items:baseline;gap:8px;padding-block:18px;color:var(--ink);font-family:"Arame";font-weight:700;text-decoration:none}
 .phase-nav a span{color:var(--coral);font-size:12px}
+.phase-nav a{position:relative}
+.phase-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.phase-nav a.is-active{color:var(--coral)}
+.phase-nav a.is-active::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.phase-nav a::after{transition:none}}
 .phase-nav a:hover,.phase-nav a:focus-visible{color:var(--coral)}
 .sec{padding-block:clamp(44px,6vw,88px)}
 .sec--line{border-top:1px solid var(--rule)}
@@ -469,6 +475,30 @@
   </div>
 </footer>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=243"></script>
+<script src="site.js?v=244"></script>
+<script>
+(function(){
+  var nav=document.querySelector(".phase-nav");if(!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var ziele=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});
+  var warte=false;
+  function setzen(){
+    warte=false;
+    var erste=ziele.find(function(z){return z;});
+    var linie=(erste?parseFloat(getComputedStyle(erste).scrollMarginTop)||0:0)+8;
+    if(!linie)linie=nav.getBoundingClientRect().bottom+12;
+    var aktiv=-1;
+    ziele.forEach(function(sek,i){if(sek&&sek.getBoundingClientRect().top<=linie)aktiv=i;});
+    links.forEach(function(a,i){
+      var an=i===aktiv;
+      a.classList.toggle("is-active",an);
+      if(an)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+    });
+  }
+  addEventListener("scroll",function(){if(warte)return;warte=true;requestAnimationFrame(setzen);},{passive:true});
+  addEventListener("resize",setzen,{passive:true});
+  setzen();
+})();
+</script>
 </body>
 </html>

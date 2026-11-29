@@ -124,6 +124,20 @@ laufen über zwei Zeilen, dazu hält eine Mindesthöhe die Zeile: Die Copy
 beginnt in allen vier Spalten auf derselben Höhe, bei 1600, 1024, 820 und 390
 Pixeln.
 
+**Betonstruktur läuft in den Schnelleinstieg hinein.** Sie saß bisher ganz
+innerhalb der Korallfläche. Jetzt beginnt sie im Hero darüber und läuft in die
+Fläche hinein, 56 bis 130 Pixel je nach Fensterbreite. Außerhalb steht sie als
+Korallstruktur auf Paper, innerhalb multipliziert sie auf Koralle, an der
+Boxkante kippt sie also um. Beide Teile liegen auf derselben Geometrie, die
+Struktur läuft durch. Der obere Teil liegt hinter dem Hero-Text, geprüft bei
+1920, 1600, 1024, 700 und 390 Pixeln auf Überschneidung mit dem Fließtext.
+
+**Marke in der Sprungnavigation der Leistungsseite.** Der Abschnitt, in dem man
+gerade steht, steht jetzt in Koralle und bekommt einen Strich darunter.
+Umgeschaltet wird dort, wo die Sprungmarke sitzt, also direkt unter der
+klebenden Leiste. Nach einem Klick leuchtet genau der angesprungene Punkt, ganz
+oben auf der Seite keiner. Die Leiste trägt `aria-current`.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

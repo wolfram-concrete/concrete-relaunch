@@ -42,7 +42,10 @@
 - Leistungen: Korallfläche des Schnelleinstiegs im Satzspiegel statt randlos.
 - Erstgespräch: vier Schritte neu getextet, Headlines zweizeilig, Copy auf
   einer Linie.
-- Cache-Buster v=243.
+- Leistungen: Betonstruktur läuft aus dem Hero in die Korallfläche hinein und
+  kippt an der Boxkante.
+- Leistungen: Sprungnavigation markiert den Abschnitt, in dem man steht.
+- Cache-Buster v=244.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
