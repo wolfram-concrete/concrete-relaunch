@@ -37,6 +37,18 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Videomodule neu sortiert.** Der Titel stand mittig neben dem Standbild, das
+Wort „Video“ als eigene Spalte rechts, der Play-Knopf unten links. Jetzt steht
+der Titel oben, „Video“ sitzt als Label oben links im Standbild und der
+Play-Knopf unten rechts. Gilt für alle Videomodule, die Regeln liegen zentral.
+Auf kleinen Schirmen war das Label bisher ausgeblendet, das entfällt.
+
+**Mega-Menü „Wo wir helfen können“ aufgeräumt.** Die Intro-Spalte „Relevanz“
+belegte ein Drittel der Breite für einen Satz, der nichts erschließt. Sie ist
+raus, die fünf Anlässe stehen in drei Spalten. Das Menü ist damit 454 statt
+rund 700 Pixel hoch. Unter 1100 Pixeln Fensterbreite bleiben es zwei Spalten.
+Das Menü „Projekte“ behält seine Intro-Spalte.
+
 **Zitatmodule mobil ohne Überlappung.** Die Karte lag auf dem Handy mit
 negativem Rand über dem Foto und schnitt das Markenlogo ab. Jetzt steht das
 Foto im 4:5 oben und die Karte bündig darunter, beide über die volle Breite,

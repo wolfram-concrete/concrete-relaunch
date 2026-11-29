@@ -9,6 +9,8 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Videomodule: Titel oben, „Video" oben links im Bild, Play-Knopf unten rechts.
+- Mega-Menü „Wo wir helfen können“: Relevanz-Spalte raus, fünf Anlässe in drei Spalten.
 - Zitatmodule mobil ohne Überlappung, Foto oben, Karte bündig darunter.
 - Definitionssatz der zehn Branchenseiten aus dem Hero in die WebPage-description.
 - Fließtextbreiten site-weit um rund ein Drittel erhöht, Deckel bei 80 Zeichen.
