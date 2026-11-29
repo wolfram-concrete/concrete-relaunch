@@ -1227,5 +1227,7 @@ section.case-quote .qimg,section.case-quote figure{border-radius:var(--radius-me
 .vteaser__thumb{border-radius:var(--radius-cta)}
 /* Flaechen, die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade */
 .inquiry__media{border-radius:0 var(--radius-media) var(--radius-media) 0}
-.case-gallery__lead[data-full],.case-gallery__lead[data-full] .img-plx,
 .case-hero img,.case-hero video,.hero__reel img{border-radius:0}
+/* Projektgalerie: Leadbild, Mosaik und Videokacheln tragen dieselbe Rundung */
+.case-gallery__lead,.case-gallery__lead .img-plx,.case-mosaic>*,
+.case-gallery__video,.case-gallery__video video,.case-gallery__video iframe{border-radius:var(--radius-media);overflow:hidden}

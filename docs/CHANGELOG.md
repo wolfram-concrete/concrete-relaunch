@@ -52,6 +52,14 @@ im Rezensions-Karussell, die Stimmen-Module und die Fallbeispiele im Mega-Menü.
 die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade, Hero und
 ganzseitige Galeriebilder bleiben eckig.
 
+**Projektgalerien gerundet.** Leadbild, Mosaikkacheln und Videokacheln auf den
+Projektseiten tragen dieselbe Rundung wie die übrigen Bildcontainer.
+
+**„Wofür wir stehen“ neu aufgebaut.** Mehr Abstand zum Hero, der Titel steht
+über dem Bild statt darunter und eine Stufe kleiner, die vier Kacheln sind
+gegeneinander versetzt und bauen sich nacheinander auf, 100 Millisekunden
+Versatz je Kachel. Gestapelt auf dem Handy fällt der Versatz weg.
+
 **Linien aus dem Designsystem.** Die tote Basisregel `.team article` ist raus.
 Oberhalb von Bildern gibt es damit keine Linien mehr. Listentrenner und
 Abschnittslinien bleiben, sie gliedern Text, nicht Bilder.
