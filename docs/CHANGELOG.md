@@ -37,6 +37,17 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Family & Kids: Hero mit ergobag-Motiv.** Rechts im Hero steht jetzt das
+Kampagnenmotiv mit der Zuckerwatte, randlos nach rechts, mit Parallax und
+bündigem Abschluss an der Unterkante des Heroes. Unter „Mit ergobag fing es an"
+steht die Schaufenstergestaltung, verlinkt auf die Projektseite.
+
+**Hochformate in den Aktivierungsflächen getauscht.** Zwei Situationsseiten
+nutzten Porträts im Format 1600 mal 2405. Im 3:2-Rahmen blieb davon nur ein
+Ausschnitt übrig. Beide laufen jetzt mit dem querformatigen Motiv, das auch auf
+der Startseite steht. Auf „Über uns" steht in der Kontaktsektion das Foto von
+Wolfram mit dem Buch.
+
 **Family & Kids: ergobag-Motiv.** Unter „Mit ergobag fing es an" steht jetzt
 das Kampagnenmotiv „Aufsetzen. Durchstarten." über die volle Satzspiegelbreite,
 verlinkt auf die Projektseite. Die Seite hatte bis dahin kein einziges Bild aus
