@@ -37,6 +37,12 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Zitatmodule mobil ohne Überlappung.** Die Karte lag auf dem Handy mit
+negativem Rand über dem Foto und schnitt das Markenlogo ab. Jetzt steht das
+Foto im 4:5 oben und die Karte bündig darunter, beide über die volle Breite,
+wie die Personenmodule auf Über uns. Das Parallax auf dem Zitatbild ist mobil
+aus, es verschob den Anschluss um ein paar Pixel.
+
 **Definitionssatz aus den Heroes in die strukturierten Daten.** Auf den zehn
 Branchenseiten stand unter dem Lead ein vierter Textblock, der die Firmierung,
 die Zielgruppe und die vier Leistungen in einem Satz zusammenfasste. Für Leser
