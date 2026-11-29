@@ -149,8 +149,8 @@ zweizeilig.
 **Phasen-Abschnitt auf der Startseite.** Der Satz „Vier Phasen, ein klarer
 Prozess, von der Analyse bis zur Markenführung nach dem Launch." in der rechten
 Spalte ist raus. „Vier Phasen" steht jetzt in der Headline: „Vier Phasen:
-Verstehen. Definieren. Umsetzen. Begleiten.", mit festen Umbrüchen über drei
-Zeilen, bei 1600, 1024, 820 und 390 Pixeln gleich.
+Verstehen. Definieren. Umsetzen. Begleiten.", über die volle Breite und mit
+festem Umbruch nach „Definieren." zweizeilig, ab 560 Pixeln aufwärts.
 
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
