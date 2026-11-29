@@ -64,7 +64,13 @@ laufen zweizeilig, dazu hält eine Mindesthöhe die Zeile. Damit sitzen die
 Bildoberkanten exakt auf einer Linie. Die vier lesen sich jetzt als Module wie
 die Schritte auf der Erstgesprächsseite: Linie über der Reihe, senkrechte
 Trennstriche dazwischen, gleiche Innenabstände. Gestapelt auf dem Handy
-entfallen Trennstrich und Innenabstand.
+entfallen Trennstrich und Innenabstand. Die äußeren Module geben ihren
+weggenommenen Rand auf die jeweils andere Seite, damit alle vier Bilder gleich
+groß sind und die Reihe trotzdem am Satzspiegel bündig bleibt.
+
+**Liste „Wir arbeiten mit Unternehmen, die“.** Sie las sich wie Fließtext in
+einer Tabelle. Jetzt steht jeder Punkt in Ink, fett, eine Stufe größer, mit der
+Pfeilspitze der Marke davor.
 
 **Linien aus dem Designsystem.** Die tote Basisregel `.team article` ist raus.
 Oberhalb von Bildern gibt es damit keine Linien mehr. Listentrenner und

@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=234">
+<link rel="stylesheet" href="site.css?v=235">
 <style>
 .page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(38px,6.8vw,104px);line-height:.9;margin:0;max-width:16ch;font-kerning:normal}
@@ -49,8 +49,9 @@
 /* Module wie die Schritte auf der Erstgespraechsseite: Linie oben, Trennstriche dazwischen */
 .values-grid{gap:0;border-top:1px solid var(--rule)}
 .values-grid article{display:flex;flex-direction:column;align-items:stretch;padding:clamp(20px,2.6vw,36px) clamp(16px,2vw,28px) clamp(24px,3vw,40px);border-left:1px solid var(--rule)}
-.values-grid article:first-child{border-left:0;padding-left:0}
-.values-grid article:last-child{padding-right:0}
+/* Aussen buendig, innen gleich breit: der weggenommene Rand wandert auf die andere Seite */
+.values-grid article:first-child{border-left:0;padding-left:0;padding-right:calc(2 * clamp(16px,2vw,28px))}
+.values-grid article:last-child{padding-right:0;padding-left:calc(2 * clamp(16px,2vw,28px))}
 .values-grid article > h3{order:1;margin:0 0 var(--s3);font-size:clamp(17px,1.5vw,22px);line-height:1.1;min-height:2.2em}
 .values-grid .value-img{order:2;margin:0}
 .values-grid article > p{order:3}
@@ -520,6 +521,6 @@
 <script src="network-mobile-order-v1.js"></script>
 <script src="network-motion-v1.js"></script>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=234"></script>
+<script src="site.js?v=235"></script>
 </body>
 </html>

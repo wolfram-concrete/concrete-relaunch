@@ -410,9 +410,8 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .split h2{font-family:"Arame";font-weight:700;font-size:var(--fs-sub);line-height:1;letter-spacing:-.01em;margin-top:var(--s3);max-width:14ch}
 .big-copy{font-size:clamp(19px,1.5vw,22px);line-height:1.42;max-width:60ch}
 .plain-list{list-style:none;padding:0;margin-top:var(--s4)}
-.plain-list li{padding:11px 0;border-top:1px solid var(--rule);position:relative;color:var(--ink-60)}
-.plain-list li:has(a){padding-left:22px}
-.plain-list li:has(a)::before{position:absolute;left:0;top:1em;content:"";-webkit-mask:url("assets/arrow.svg") no-repeat center/contain;mask:url("assets/arrow.svg") no-repeat center/contain;background:var(--coral);width:.55em;height:.7em}
+.plain-list li{padding:13px 0 13px clamp(26px,2vw,32px);border-top:1px solid var(--rule);position:relative;color:var(--ink);font-weight:700;font-size:clamp(16px,1.3vw,19px);line-height:1.35}
+.plain-list li::before{position:absolute;left:0;top:1.05em;content:"";-webkit-mask:url("assets/arrow.svg") no-repeat center/contain;mask:url("assets/arrow.svg") no-repeat center/contain;background:var(--coral);width:.52em;height:.66em}
 .plain-list li:last-child{border-bottom:1px solid var(--rule)}
 @media(max-width:820px){.split{grid-template-columns:1fr}}
 
