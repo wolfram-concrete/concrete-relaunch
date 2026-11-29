@@ -9,6 +9,7 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Family & Kids: großes ergobag-Kampagnenmotiv unter „Unsere Wurzeln".
 - Aktivierungsfläche: Bild lief über den Parallax-Wrapper aus dem Rahmen bis in
   den Footer. Rahmen schneidet jetzt ab, 3:2 über einen Platzhalter.
 - Erstgesprächsseite mobil: Lücke unter den vier Schritten halbiert.

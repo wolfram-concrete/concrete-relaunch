@@ -37,6 +37,11 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Family & Kids: ergobag-Motiv.** Unter „Mit ergobag fing es an" steht jetzt
+das Kampagnenmotiv „Aufsetzen. Durchstarten." über die volle Satzspiegelbreite,
+verlinkt auf die Projektseite. Die Seite hatte bis dahin kein einziges Bild aus
+der Kinderwelt über dem Beispielraster.
+
 **Aktivierungsfläche: der eigentliche Fehler.** Das Parallax-Skript legt einen
 `div.img-plx` um jedes Bild in `.inquiry__media`. Die Regel `img{height:100%}`
 griff dadurch nicht mehr auf den Rahmen, sondern auf einen Wrapper ohne feste
