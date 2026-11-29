@@ -68,6 +68,12 @@ entfallen Trennstrich und Innenabstand. Die äußeren Module geben ihren
 weggenommenen Rand auf die jeweils andere Seite, damit alle vier Bilder gleich
 groß sind und die Reihe trotzdem am Satzspiegel bündig bleibt.
 
+**Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
+Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
+jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.
+Die Regel greift nur, wo links ein Eyebrow steht, und fällt unter 820 Pixeln
+weg, wo die Spalten untereinander laufen.
+
 **Kompetenz-Headline zweizeilig.** „Alles, was eure Marke braucht. Aus einer
 Hand.“ lief dreizeilig mit „Hand.“ allein in der letzten Zeile. Fester Umbruch
 nach „Marke“, dazu 26 statt 20 Zeichen Zeilenbreite nur für diese Überschrift.
