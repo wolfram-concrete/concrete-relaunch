@@ -47,7 +47,8 @@ sind.
 clamp(12px, 1vw, 18px), abgeleitet vom Button-Radius, der seinerseits aus dem
 C des Logos kommt. Es liegt auf allen Bild- und Videocontainern:
 Projektbilder, Galerien, Teaser, Porträts, Werte- und Personenbilder,
-Zitatmodul samt farbiger Karte, Video-Standbilder im Button-Radius. Flächen,
+Zitatmodul samt farbiger Karte, Video-Standbilder im Button-Radius, die Bilder
+im Rezensions-Karussell, die Stimmen-Module und die Fallbeispiele im Mega-Menü. Flächen,
 die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade, Hero und
 ganzseitige Galeriebilder bleiben eckig.
 
