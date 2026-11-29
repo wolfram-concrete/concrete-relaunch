@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=227">
+<link rel="stylesheet" href="site.css?v=228">
 <style>
 .page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(38px,6.8vw,104px);line-height:.9;margin:0;max-width:16ch;font-kerning:normal}
@@ -44,6 +44,10 @@
 .team article{border-top:1px solid var(--ink);padding-top:var(--s3)}
 /* Wofuer wir stehen: Bilder tragen sich selbst, ohne Linie darueber */
 .values-grid article{border-top:0;padding-top:0}
+/* Methode: ohne Linie, dafuer die Pfeilspitze der Marke als Fortsetzung nach rechts */
+.method-grid article{border-top:0;padding-top:0}
+.method-grid .num{display:inline-flex;align-items:center;gap:.4em}
+.method-grid article:not(:last-child) .num::after{content:"";width:.46em;height:.6em;flex:none;background:var(--coral);-webkit-mask:url("assets/arrow.svg") no-repeat center/contain;mask:url("assets/arrow.svg") no-repeat center/contain}
 .team h3{font-family:"Arame";font-weight:700;font-size:clamp(20px,2vw,28px);line-height:1;margin:0}
 .team .role{display:block;margin:6px 0 var(--s3);font-weight:700;font-size:var(--fs-meta);letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
 .team p{font-size:15px;line-height:1.6;color:var(--ink-60);margin:0}
@@ -72,6 +76,8 @@
   .values-grid article:last-child,.method-grid article:last-child{padding-bottom:0}
   .values-grid .value-img{width:100%;margin-bottom:var(--s3)}
   .values-grid h3,.method-grid h3{max-width:none}
+  /* gestapelt zeigt der Pfeil ins Leere */
+  .method-grid .num::after{display:none}
   .person{display:flex;flex-direction:column;align-items:stretch}
   .person .person__media{order:1;width:100%;aspect-ratio:4/5}
   .person .person__box{order:2;width:100%;margin:0;padding:clamp(28px,8vw,44px) var(--pad)}
@@ -499,6 +505,6 @@
 <script src="network-mobile-order-v1.js"></script>
 <script src="network-motion-v1.js"></script>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=227"></script>
+<script src="site.js?v=228"></script>
 </body>
 </html>

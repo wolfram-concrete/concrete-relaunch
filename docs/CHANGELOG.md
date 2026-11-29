@@ -43,6 +43,13 @@ kippt sie auf Ink mit hellem Text, wie die Leistungskacheln auf der
 Leistungsseite. Dadurch ist auf den ersten Blick klar, dass die Fünf klickbar
 sind.
 
+**Methodenraster mit Pfeilspitze.** Die vier Phasen auf Über uns stehen ohne
+Linie, dafür folgt auf 01, 02 und 03 die Pfeilspitze der Marke aus
+`assets/arrow.svg`, rund 29 Pixel groß in Koralle. Sie führt das Auge nach
+rechts zur nächsten Phase. Nach 04 steht keine, dort geht es nicht weiter.
+Gestapelt auf dem Handy ist sie aus, dort zeigt sie ins Leere, und die Linien
+bleiben als Trennung.
+
 **Über uns ohne Trennlinien.** Über den vier Bildern unter „Wofür wir stehen“
 und über den Partnern in der Netzwerkliste standen Linien, die nichts trennen.
 Beide sind raus, die Abstände bleiben.
