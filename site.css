@@ -107,6 +107,12 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .mega-link{display:block;padding:12px 0;font-family:"Arame";font-weight:700;font-size:clamp(20px,2vw,30px);line-height:1.05;border-bottom:1px solid var(--rule)}
 .mega-link .mega-num{display:block;font-family:"Arame";font-weight:700;font-size:clamp(22px,2.4vw,34px);line-height:.8;color:var(--coral);opacity:1;margin-bottom:10px;letter-spacing:-.02em}
 .mega-link small{display:block;margin-top:7px;font-family:"Grotesk";font-weight:400;font-size:14px;line-height:1.35;color:var(--ink-60)}
+/* Wo wir helfen koennen: ohne Intro-Spalte, die fuenf Anlaesse in drei Spalten */
+#mega-hilfe .mega-menu__inner{display:block}
+#mega-hilfe .mega-menu__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(28px,3vw,56px)}
+#mega-hilfe .mega-link{font-size:clamp(18px,1.6vw,25px)}
+#mega-hilfe .mega-link .mega-num{font-size:clamp(20px,1.9vw,28px);margin-bottom:8px}
+@media(max-width:1100px){#mega-hilfe .mega-menu__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .menu-toggle{display:none;position:relative;width:48px;min-width:48px;height:48px;min-height:48px;border:0;border-radius:var(--radius-cta);background:transparent;color:#fff;mix-blend-mode:difference;cursor:pointer;font-size:0;line-height:0}
 .menu-toggle::before,.menu-toggle::after{content:"";position:absolute;left:50%;width:22px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .28s cubic-bezier(.2,.7,.2,1),top .28s ease}
 .menu-toggle::before{top:calc(50% - 5px)}
