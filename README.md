@@ -9,6 +9,7 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Fließtextbreiten site-weit um rund ein Drittel erhöht, Deckel bei 80 Zeichen.
 - Family & Kids: ergobag-Motiv im Hero rechts, Kampagnenmotiv unter den Wurzeln.
 - Hochformatige Christian-Porträts in den Aktivierungsflächen gegen das
   querformatige Motiv getauscht, Über uns zeigt Wolfram mit Buch.

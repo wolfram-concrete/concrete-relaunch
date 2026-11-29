@@ -37,6 +37,13 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Textbreiten auf der ganzen Seite.** Die Zeilenlängen im Fließtext lagen
+zwischen 44 und 76 Zeichen und zogen den mittelachsigen Aufbau in die Länge.
+407 Stellen in 151 Dateien sind jetzt um rund ein Drittel breiter, gedeckelt
+bei 80 Zeichen: 44 auf 58, 52 auf 68, 62 auf 78, 76 auf 80. Maße bis 34 Zeichen
+bleiben, sie steuern den Umbruch der Überschriften. Ein Absatz auf einer
+Branchenseite läuft damit auf 712 statt 560 Pixel.
+
 **Family & Kids: Hero mit ergobag-Motiv.** Rechts im Hero steht jetzt das
 Kampagnenmotiv mit der Zuckerwatte, randlos nach rechts, mit Parallax und
 bündigem Abschluss an der Unterkante des Heroes. Unter „Mit ergobag fing es an"
