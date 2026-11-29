@@ -586,6 +586,8 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .help article::before{content:counter(help,decimal-leading-zero);position:absolute;left:var(--help-px);top:var(--help-py);font-family:"Arame";font-weight:700;font-size:var(--help-num);line-height:1;letter-spacing:-.01em;color:var(--ink)}
 .help h3{font-family:"Arame";font-weight:700;font-size:clamp(19px,1.8vw,25px);line-height:1.04;margin:0 0 var(--s2)}
 .help article p{margin:0;color:var(--ink)}
+.help article.rv:nth-child(2){transition-delay:.14s}
+.help article.rv:nth-child(3){transition-delay:.28s}
 @media (max-width:820px){.help{grid-template-columns:1fr}}
 /* Symptomlisten: nicht interaktiv, daher ohne Pfeil-Bullet */
 .sym li{padding-left:0}

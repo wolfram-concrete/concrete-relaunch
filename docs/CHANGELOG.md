@@ -162,7 +162,8 @@ sitzt jeder in einer Korallkarte mit der Logo-Rundung, oben links die Ziffer 01
 bis 03 in Arame, darunter Titel und Text. Der lange Markenpfeil, der vorher über
 dem Titel lief, ist raus. Die Karten einer Reihe sind gleich hoch, der Abstand
 zwischen ihnen ist von 44 auf 20 Pixel gefallen. Die Trennlinien über und unter
-dem Abschnitt sind weg, auf allen fünf Situationsseiten.
+dem Abschnitt sind weg, auf allen fünf Situationsseiten. Die drei Karten faden
+nacheinander ein, 140 Millisekunden Versatz je Karte.
 
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
