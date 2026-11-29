@@ -68,6 +68,10 @@ entfallen Trennstrich und Innenabstand. Die äußeren Module geben ihren
 weggenommenen Rand auf die jeweils andere Seite, damit alle vier Bilder gleich
 groß sind und die Reihe trotzdem am Satzspiegel bündig bleibt.
 
+**Magazin-Button erst unter dem Hero.** Der seitliche Button stand bisher schon
+über dem Titelbild. Er erscheint jetzt, sobald der Hero zu zwei Dritteln
+durchgescrollt ist, auf Seiten ohne Hero nach 80 Prozent Fensterhöhe.
+
 **Liste „Wir arbeiten mit Unternehmen, die“.** Sie las sich wie Fließtext in
 einer Tabelle. Jetzt steht jeder Punkt in Ink, fett, eine Stufe größer, mit der
 Pfeilspitze der Marke davor.

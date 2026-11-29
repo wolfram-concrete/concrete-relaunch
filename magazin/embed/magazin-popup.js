@@ -583,6 +583,14 @@ a{color:inherit;text-decoration:none}
 
   // ---------- Seitlicher Button ----------
   const TAB_OFF = "cbm_tab_off";
+  function tabNachHero() {
+    const hero = document.querySelector("[data-hero], main > section[class*=hero]");
+    const grenze = () => hero ? hero.getBoundingClientRect().bottom + scrollY - innerHeight * .35
+                               : innerHeight * .8;
+    if (scrollY >= grenze()) { showTab(); return; }
+    const pruefen = () => { if (scrollY >= grenze()) { removeEventListener("scroll", pruefen); showTab(); } };
+    addEventListener("scroll", pruefen, { passive: true });
+  }
   function showTab() {
     let off = false; try { off = sessionStorage.getItem(TAB_OFF) === "1"; } catch {}
     if (!TAB || off || autoBlocked()) return;
@@ -618,7 +626,8 @@ a{color:inherit;text-decoration:none}
       tabBefore = seenStore.getItem(TAB_KEY) === "1";
     } catch {}
     if (autoBlocked()) return;
-    if (recently || tabBefore || !AUTOSTART) showTab();     // schon gesehen oder Pop-up aus → nur der seitliche Button
+    // Der seitliche Button taucht erst unterhalb des Heroes auf, nicht ueber dem Titelbild
+    if (recently || tabBefore || !AUTOSTART) tabNachHero();
     if (!AUTOSTART || recently) return;
     // 3. Section unter dem Hero; ohne Hero: Scrolltiefe
     const sections = [...document.querySelectorAll("main > section")];
