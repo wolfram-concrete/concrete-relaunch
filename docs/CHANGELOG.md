@@ -143,7 +143,8 @@ noch `sec--line`. Die anderen Abschnitte der Seite behalten ihre Linie.
 
 **Projekt-Fit auf Über uns gestrafft.** Die Eyebrow „Projekt-Fit" und der Satz
 „Nicht jedes Unternehmen passt zu CONCRETE. Und das ist bewusst so." sind raus.
-Die Headline sagt beides schon.
+Die Headline heißt jetzt „Welche Kunden zu CONCRETE passen." und läuft
+zweizeilig.
 
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
