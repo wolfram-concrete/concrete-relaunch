@@ -40,7 +40,8 @@ durch Entfernen des Attributs.
 **Family & Kids: Hero mit ergobag-Motiv.** Rechts im Hero steht jetzt das
 Kampagnenmotiv mit der Zuckerwatte, randlos nach rechts, mit Parallax und
 bündigem Abschluss an der Unterkante des Heroes. Unter „Mit ergobag fing es an"
-steht die Schaufenstergestaltung, verlinkt auf die Projektseite.
+steht das Kampagnenmotiv „Aufsetzen. Durchstarten.", verlinkt auf die
+Projektseite. Die Schaufensteraufnahme bleibt der Projektseite vorbehalten.
 
 **Hochformate in den Aktivierungsflächen getauscht.** Zwei Situationsseiten
 nutzten Porträts im Format 1600 mal 2405. Im 3:2-Rahmen blieb davon nur ein
