@@ -46,7 +46,8 @@
   kippt an der Boxkante.
 - Leistungen: Sprungnavigation markiert den Abschnitt, in dem man steht.
 - Über uns: Trennlinie unter dem Hero entfernt.
-- Cache-Buster v=245.
+- Über uns: Eyebrow und Vorspann im Projekt-Fit entfernt.
+- Cache-Buster v=246.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 

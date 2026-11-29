@@ -141,6 +141,10 @@ oben auf der Seite keiner. Die Leiste trägt `aria-current`.
 **Trennlinie unter dem Hero auf Über uns entfernt.** „Wofür wir stehen" trug
 noch `sec--line`. Die anderen Abschnitte der Seite behalten ihre Linie.
 
+**Projekt-Fit auf Über uns gestrafft.** Die Eyebrow „Projekt-Fit" und der Satz
+„Nicht jedes Unternehmen passt zu CONCRETE. Und das ist bewusst so." sind raus.
+Die Headline sagt beides schon.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.
