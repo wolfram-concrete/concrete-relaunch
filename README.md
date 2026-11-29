@@ -49,7 +49,8 @@
 - Über uns: Eyebrow und Vorspann im Projekt-Fit entfernt, Headline gekürzt.
 - Startseite: Phasen-Headline nennt die vier Phasen, Copy rechts entfällt.
 - Footer: breite Linie unter dem Schriftzug entfernt.
-- Cache-Buster v=250.
+- Situationsseiten: „Wie wir helfen" als Korallkarten, Trennlinien weg.
+- Cache-Buster v=251.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 

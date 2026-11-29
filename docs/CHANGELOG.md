@@ -157,6 +157,12 @@ Linie über die ganze Breite, `border-top` auf `.footer-main`. Sie ist raus, auf
 allen 164 Seiten. Die kurzen Linien unter den Spaltentiteln und die Linie über
 der Rechtszeile bleiben.
 
+**„Wie wir helfen" als Karten.** Die drei Punkte standen frei auf Paper. Jetzt
+sitzt jeder in einer Korallkarte mit der Logo-Rundung, Pfeil in Ink oben links,
+darunter Titel und Text. Die Karten einer Reihe sind gleich hoch, der Abstand
+zwischen ihnen ist von 44 auf 20 Pixel gefallen. Die Trennlinien über und unter
+dem Abschnitt sind weg, auf allen fünf Situationsseiten.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.
