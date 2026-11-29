@@ -78,6 +78,22 @@ Abschnitt und setzt die Umbrüche wieder ein.
 **Drei Eyebrows entfernt.** „Erstgespräch“, „Unsere Leistungen von Strategie bis
 Umsetzung“ und „Wo wir helfen können · 01/05“ auf allen fünf Situationsseiten.
 
+**Leistungs-Hero auf Fensterhöhe.** Er lief mit eigenen Abständen und war bei
+1440 mal 900 Pixeln nur 551 Pixel hoch, darunter blitzte die Korallfläche des
+Schnelleinstiegs ins erste Fenster. Jetzt gelten dieselben Abstände wie auf den
+übrigen Seiten, dazu eine Mindesthöhe von 100svh. Im ersten Fenster steht damit
+nur der Hero, geprüft bei 1280, 1440, 1920 und 390 Pixeln. Die Eyebrow
+„Schnelleinstieg" ist raus.
+
+**Passende Projekte wie auf der Projekteseite.** Die Teaser unter den
+Situationsseiten standen in zwei breiten Spalten mit kleinem Namen und
+Kategorie darunter. Sie stehen jetzt in drei Spalten und tragen dieselbe
+Auszeichnung wie die Projektkacheln: Name in Arame, Kategorie rechts daneben in
+Koralle, darunter die Beschreibung aus der Projekteseite. Die Bildcontainer
+laufen alle im Verhältnis 3:2, dazu kommt der Wisch-Aufbau der Projektkacheln
+mit 90 Millisekunden Versatz je Spalte. Breakpoints bei 900 und 560 Pixeln,
+zwei Spalten und eine.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

@@ -33,7 +33,10 @@
 - Mobiler Breakpoint der Aktivierungsfläche korrigiert, nichts läuft mehr aus
   der Fläche heraus.
 - „ca." statt „circa", Praxis-Ticker läuft nach links.
-- Cache-Buster v=211.
+- Leistungs-Hero auf Fensterhöhe, Eyebrow „Schnelleinstieg" raus.
+- Passende Projekte auf den Situationsseiten: drei Spalten, Auszeichnung und
+  Wisch-Aufbau der Projektkacheln, Bilder einheitlich im 3:2.
+- Cache-Buster v=240.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
