@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=206">
+<link rel="stylesheet" href="site.css?v=207">
 <style>
 .budget-teaser{border-top:1px solid var(--rule);padding-block:clamp(40px,5vw,80px)}
 .budget-teaser .inner{display:grid;grid-template-columns:minmax(160px,var(--indent)) 1fr;gap:var(--s3) clamp(40px,8vw,120px)}
@@ -70,7 +70,9 @@
 .service-router__label{display:grid;grid-template-rows:minmax(2.1em,auto) auto;align-content:start;row-gap:10px;padding-right:22px;font-family:"Arame";font-weight:700;font-size:clamp(18px,1.65vw,25px);line-height:1.05}
 .service-router__label small{display:block;margin:0;font-family:"Grotesk";font-weight:400;font-size:13px;line-height:1.35;color:rgba(23,21,19,.66)}
 .service-router__link:hover small,.service-router__link:focus-visible small{color:rgba(243,239,231,.7)}
-.phase-nav{position:sticky;top:0;z-index:101;background:rgba(243,239,231,.94);border-bottom:1px solid var(--rule);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.phase-nav{position:sticky;top:0;z-index:99;background:rgba(243,239,231,.94);border-bottom:1px solid var(--rule);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:top .38s ease}
+.site-header.show ~ #main .phase-nav{top:var(--header-height)}
+@media(prefers-reduced-motion:reduce){.phase-nav{transition:none}}
 .phase-nav__inner{display:flex;align-items:center;gap:clamp(18px,3vw,48px);min-height:58px;overflow-x:auto;scrollbar-width:none}
 .phase-nav__inner::-webkit-scrollbar{display:none}
 .phase-nav__label{flex:none;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60)}
@@ -472,6 +474,6 @@
   </div>
 </footer>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=206"></script>
+<script src="site.js?v=207"></script>
 </body>
 </html>
