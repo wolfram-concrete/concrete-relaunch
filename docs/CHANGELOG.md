@@ -138,6 +138,9 @@ Umgeschaltet wird dort, wo die Sprungmarke sitzt, also direkt unter der
 klebenden Leiste. Nach einem Klick leuchtet genau der angesprungene Punkt, ganz
 oben auf der Seite keiner. Die Leiste trägt `aria-current`.
 
+**Trennlinie unter dem Hero auf Über uns entfernt.** „Wofür wir stehen" trug
+noch `sec--line`. Die anderen Abschnitte der Seite behalten ihre Linie.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

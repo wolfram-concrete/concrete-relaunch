@@ -45,7 +45,8 @@
 - Leistungen: Betonstruktur läuft aus dem Hero in die Korallfläche hinein und
   kippt an der Boxkante.
 - Leistungen: Sprungnavigation markiert den Abschnitt, in dem man steht.
-- Cache-Buster v=244.
+- Über uns: Trennlinie unter dem Hero entfernt.
+- Cache-Buster v=245.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
