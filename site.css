@@ -1029,7 +1029,7 @@ section.sec--line::before{content:"";position:absolute;top:0;height:1px;backgrou
 }
 
 /* Handy: die Hero-Headline nutzt die Rasterbreite besser aus */
-@media(max-width:700px){.hero h1{font-size:clamp(44px,13.2vw,62px);max-width:none}}
+@media(max-width:700px){.hero h1{font-size:clamp(38px,12.3vw,62px);max-width:none}}
 
 /* --- Handy: die fuenf Situationen stapeln sich wie die Kompetenzen,
    jede bleibt stehen und die naechste schiebt sich darueber --- */

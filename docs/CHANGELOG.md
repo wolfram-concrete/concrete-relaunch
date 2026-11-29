@@ -37,7 +37,10 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
-**Hero der Startseite.** Die Headline steht komplett in Weiß, der Korallakzent
+**Hero der Startseite.** Die Headline bricht jetzt fest nach „Unternehmen“ um,
+„in Bewegung.“ steht geschlossen in Zeile drei. Auf dem Handy war die Schrift
+dafür zwei Prozent zu groß, sie liegt jetzt bei 12,3vw statt 13,2vw, damit es
+auch dort bei drei Zeilen bleibt. Die Headline steht komplett in Weiß, der Korallakzent
 auf „in Bewegung“ ist raus. Pfeil, Copy und Buttons rücken jetzt wie auf Über
 uns um den Satzspiegel-Indent ein, 222 Pixel gegenüber der Headline.
 
