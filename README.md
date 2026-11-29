@@ -36,7 +36,11 @@
 - Leistungs-Hero auf Fensterhöhe, Eyebrow „Schnelleinstieg" raus.
 - Passende Projekte auf den Situationsseiten: drei Spalten, Auszeichnung und
   Wisch-Aufbau der Projektkacheln, Bilder einheitlich im 3:2.
-- Cache-Buster v=240.
+- Branchenseiten: Projektteaser im Raster der Projekteseite, 3:2 mit
+  Beschreibung und Wisch-Aufbau.
+- Lieblings-Zahnarzt-Teaser zeigt das Heromotiv der Projektseite.
+- Leistungen: Korallfläche des Schnelleinstiegs im Satzspiegel statt randlos.
+- Cache-Buster v=241.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 

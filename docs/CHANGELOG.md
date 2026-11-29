@@ -94,6 +94,24 @@ laufen alle im Verhältnis 3:2, dazu kommt der Wisch-Aufbau der Projektkacheln
 mit 90 Millisekunden Versatz je Spalte. Breakpoints bei 900 und 560 Pixeln,
 zwei Spalten und eine.
 
+**Projektteaser auf den Branchenseiten.** Zehn Seiten zeigten unter „Beispiele
+unserer Arbeit" drei bis fünf Bilder im 16:9 mit einem 11 Pixel großen Namen
+darunter. Sie tragen jetzt dasselbe Raster wie die Situationsseiten: 3:2, Name
+in Arame, Beschreibung darunter, Wisch-Aufbau beim Scrollen. Die Kategorie
+bleibt weg, die Seite selbst ist die Kategorie. Die Bilderreihen auf der
+Branchenübersicht sind unberührt, sie führen auf die Projekteseite und nicht
+auf einzelne Projekte.
+
+**Lieblings-Zahnarzt mit dem Motiv der Projektseite.** Der Teaser zeigte die
+Wartezone, jetzt steht dort der Empfang mit dem leuchtenden Z-Signet, also das
+Bild aus dem Hero. Dazu zwei Webp-Fassungen mit 800 und 1600 Pixeln Breite, 22
+und 66 Kilobyte statt 492.
+
+**Korallfläche der Leistungsseite im Satzspiegel.** Der Schnelleinstieg lief
+über die volle Fensterbreite. Er steht jetzt als Fläche auf dem Satzspiegel,
+mit eigenem Innenabstand und der Logo-Rundung, bündig mit allen anderen
+Inhalten. Geprüft bei 390, 700, 1000, 1440 und 1920 Pixeln.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

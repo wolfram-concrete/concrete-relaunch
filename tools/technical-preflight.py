@@ -21,8 +21,8 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_CACHE_VERSION = "240"
-EXPECTED_CASE_CACHE_VERSION = "240"
+EXPECTED_CACHE_VERSION = "241"
+EXPECTED_CASE_CACHE_VERSION = "241"
 CONSENT_SCRIPT = "consent-v10.js"
 ATTRIBUTION_SCRIPT = "attribution-v3.js"
 LOCAL_HOSTS = {"concrete-designs.de", "www.concrete-designs.de"}
