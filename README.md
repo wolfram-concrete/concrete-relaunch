@@ -47,7 +47,8 @@
 - Leistungen: Sprungnavigation markiert den Abschnitt, in dem man steht.
 - Über uns: Trennlinie unter dem Hero entfernt.
 - Über uns: Eyebrow und Vorspann im Projekt-Fit entfernt, Headline gekürzt.
-- Cache-Buster v=247.
+- Startseite: Phasen-Headline nennt die vier Phasen, Copy rechts entfällt.
+- Cache-Buster v=248.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
