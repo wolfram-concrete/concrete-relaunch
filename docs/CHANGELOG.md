@@ -112,6 +112,14 @@ und 66 Kilobyte statt 492.
 mit eigenem Innenabstand und der Logo-Rundung, bündig mit allen anderen
 Inhalten. Geprüft bei 390, 700, 1000, 1440 und 1920 Pixeln.
 
+**Vier Schritte auf der Erstgesprächsseite neu getextet.** „So geht es für
+euch los", „Das finden wir schnell heraus", „So geht es konkret weiter" sagten
+nicht, was passiert. Jetzt stehen dort das Gespräch selbst, der Austausch, die
+Reihenfolge der Schritte und das Angebot nach 24 Stunden. Alle vier Headlines
+laufen über zwei Zeilen, dazu hält eine Mindesthöhe die Zeile: Die Copy
+beginnt in allen vier Spalten auf derselben Höhe, bei 1600, 1024, 820 und 390
+Pixeln.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

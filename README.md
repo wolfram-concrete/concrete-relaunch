@@ -40,7 +40,9 @@
   Beschreibung und Wisch-Aufbau.
 - Lieblings-Zahnarzt-Teaser zeigt das Heromotiv der Projektseite.
 - Leistungen: Korallfläche des Schnelleinstiegs im Satzspiegel statt randlos.
-- Cache-Buster v=241.
+- Erstgespräch: vier Schritte neu getextet, Headlines zweizeilig, Copy auf
+  einer Linie.
+- Cache-Buster v=242.
 
 ## 28.11.2026 – Projektjahre und Korrekturen
 
