@@ -37,6 +37,16 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Aktivierungsfläche: der eigentliche Fehler.** Das Parallax-Skript legt einen
+`div.img-plx` um jedes Bild in `.inquiry__media`. Die Regel `img{height:100%}`
+griff dadurch nicht mehr auf den Rahmen, sondern auf einen Wrapper ohne feste
+Höhe. Das Bild nahm seine natürliche Höhe an, bis zu 1.260 Pixel, und lief bei
+`overflow:visible` bis in den Footer. Jetzt füllt der Wrapper den Rahmen
+absolut, der Rahmen schneidet ab, und ein Platzhalter mit `padding-top:66.667%`
+hält das 3:2 über die eigene Breite. Damit schließt das Bild oben mit dem Text
+und unten mit der Korallfläche ab, bei jeder Fensterbreite. Geprüft bei 1440,
+1858 und 390 Pixeln.
+
 **Leerraum auf der Erstgesprächsseite.** Unter dem vierten Schritt standen
 mobil bis zu 340 Pixel Nachlauf, damit die Karte beim Scrollen kleben kann.
 Der Nachlauf liegt jetzt bei höchstens 170 Pixeln, die Lücke zwischen „Euer

@@ -9,6 +9,8 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Aktivierungsfläche: Bild lief über den Parallax-Wrapper aus dem Rahmen bis in
+  den Footer. Rahmen schneidet jetzt ab, 3:2 über einen Platzhalter.
 - Erstgesprächsseite mobil: Lücke unter den vier Schritten halbiert.
 - Mobile Navigation ohne Magazin-Eintrag, „Projekt anfragen" als breiter Knopf.
 - Akkordeons klappen weich auf statt hart zu springen.
