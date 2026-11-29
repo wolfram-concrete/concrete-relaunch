@@ -56,7 +56,10 @@ def main():
             begriff=BRANCHEN[slug]
             if not txt(t.group(1)).startswith(begriff.split(" für ")[0]+" für"):
                 fehler.append(f"{f}: title beginnt nicht mit '{begriff.split(' für ')[0]} für'")
-            if 'class="geo-def"' not in s: fehler.append(f"{f}: kein GEO-Definitionssatz (.geo-def)")
+            # Der Definitionssatz steht seit 29.11.2026 in der WebPage-Beschreibung,
+            # nicht mehr als vierter Textblock im Hero.
+            if '"@type":"WebPage"' in s and '"description":"CONCRETE' not in s:
+                fehler.append(f"{f}: kein GEO-Definitionssatz in der WebPage-description")
     # 5 sitemap
     if not os.path.exists("sitemap.xml"): fehler.append("sitemap.xml fehlt")
     else:

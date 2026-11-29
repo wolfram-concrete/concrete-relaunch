@@ -37,6 +37,14 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Definitionssatz aus den Heroes in die strukturierten Daten.** Auf den zehn
+Branchenseiten stand unter dem Lead ein vierter Textblock, der die Firmierung,
+die Zielgruppe und die vier Leistungen in einem Satz zusammenfasste. Für Leser
+wiederholte er den Lead. Gleichzeitig hatten alle zehn `WebPage`-Objekte eine
+leere `description`. Der Satz steht jetzt dort, der Absatz ist raus, das
+zugehörige CSS ebenfalls. Die Gauntlet-Regel prüft statt `.geo-def` die
+`description` im Markup.
+
 **Textbreiten auf der ganzen Seite.** Die Zeilenlängen im Fließtext lagen
 zwischen 44 und 76 Zeichen und zogen den mittelachsigen Aufbau in die Länge.
 407 Stellen in 151 Dateien sind jetzt um rund ein Drittel breiter, gedeckelt
