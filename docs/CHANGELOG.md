@@ -61,7 +61,10 @@ auf einer Linie und faden nacheinander ein, 140 Millisekunden Versatz je
 Kachel. Ein vertikaler Versatz war kurz drin und wieder raus, er hat die Reihe
 auseinandergerissen. Alle vier Titel tragen jetzt einen festen Umbruch und
 laufen zweizeilig, dazu hält eine Mindesthöhe die Zeile. Damit sitzen die
-Bildoberkanten exakt auf einer Linie, gemessen 271,48 Pixel bei allen vier.
+Bildoberkanten exakt auf einer Linie. Die vier lesen sich jetzt als Module wie
+die Schritte auf der Erstgesprächsseite: Linie über der Reihe, senkrechte
+Trennstriche dazwischen, gleiche Innenabstände. Gestapelt auf dem Handy
+entfallen Trennstrich und Innenabstand.
 
 **Linien aus dem Designsystem.** Die tote Basisregel `.team article` ist raus.
 Oberhalb von Bildern gibt es damit keine Linien mehr. Listentrenner und

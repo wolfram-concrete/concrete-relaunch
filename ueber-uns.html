@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=233">
+<link rel="stylesheet" href="site.css?v=234">
 <style>
 .page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(38px,6.8vw,104px);line-height:.9;margin:0;max-width:16ch;font-kerning:normal}
@@ -46,7 +46,11 @@
 .values-section{padding-top:clamp(64px,8.5vw,136px)}
 .values-section > .container > h2{margin-bottom:clamp(28px,3.4vw,52px)}
 /* Titel ueber dem Bild, Kacheln versetzt, Aufbau nacheinander */
-.values-grid article{display:flex;flex-direction:column;align-items:stretch}
+/* Module wie die Schritte auf der Erstgespraechsseite: Linie oben, Trennstriche dazwischen */
+.values-grid{gap:0;border-top:1px solid var(--rule)}
+.values-grid article{display:flex;flex-direction:column;align-items:stretch;padding:clamp(20px,2.6vw,36px) clamp(16px,2vw,28px) clamp(24px,3vw,40px);border-left:1px solid var(--rule)}
+.values-grid article:first-child{border-left:0;padding-left:0}
+.values-grid article:last-child{padding-right:0}
 .values-grid article > h3{order:1;margin:0 0 var(--s3);font-size:clamp(17px,1.5vw,22px);line-height:1.1;min-height:2.2em}
 .values-grid .value-img{order:2;margin:0}
 .values-grid article > p{order:3}
@@ -81,6 +85,7 @@
 .person__mail.button:hover,.person__mail.button:focus-visible{border-color:var(--ink);color:var(--coral)}
 @media(max-width:860px){
   .values-grid,.method-grid{grid-template-columns:1fr;gap:0}
+  .values-grid article{border-left:0;padding-inline:0}
   .values-grid article,.method-grid article{width:100%;padding:var(--s4) 0;border-top:1px solid var(--ink)}
   .values-grid article:first-child,.method-grid article:first-child{padding-top:var(--s3)}
   .values-grid article:last-child,.method-grid article:last-child{padding-bottom:0}
@@ -515,6 +520,6 @@
 <script src="network-mobile-order-v1.js"></script>
 <script src="network-motion-v1.js"></script>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=233"></script>
+<script src="site.js?v=234"></script>
 </body>
 </html>
