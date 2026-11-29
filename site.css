@@ -11,7 +11,7 @@
   --fs-meta:clamp(11px,.85vw,13px);--fs-body:clamp(15px,1.05vw,16px);--fs-sub:clamp(24px,2.4vw,32px);--fs-display:clamp(50px,11vw,180px);
   --indent:16.6667%;--pad:clamp(20px,3.2vw,48px);--max:1440px;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
-  --cta-h:48px;--radius-cta:calc(var(--cta-h) * .236);--header-height:88px;
+  --cta-h:48px;--radius-cta:calc(var(--cta-h) * .236);--radius-media:clamp(12px,1vw,18px);--header-height:88px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1216,3 +1216,15 @@ main .case-hero+.container{padding-top:clamp(56px,8vw,112px)!important}
     details::details-content,details[open]::details-content{transition:none}
   }
 }
+
+
+/* ===== Bildkanten: Rundung aus dem C des Logos, wie bei den Buttons ===== */
+.inquiry__media,.proof-row__media,.proof-gallery,.value-img,.person__media,
+.bimgs .med,.img-plx,.phase-case__img,.review-portrait,.situation-visual__frame,
+.crefs .med,.ptile__media,.case-imgs img,.case-wide,
+section.case-quote .qimg,section.case-quote figure{border-radius:var(--radius-media);overflow:hidden}
+.vteaser__thumb{border-radius:var(--radius-cta)}
+/* Flaechen, die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade */
+.inquiry__media{border-radius:0 var(--radius-media) var(--radius-media) 0}
+.case-gallery__lead[data-full],.case-gallery__lead[data-full] .img-plx,
+.case-hero img,.case-hero video,.hero__reel img{border-radius:0}

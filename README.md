@@ -9,6 +9,7 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Bild- und Videocontainer tragen die Logo-Rundung, Token --radius-media.
 - Mega-Menü: Anlässe als klickbare Kacheln statt Listenzeilen.
 - Über uns: Linien über den Werte-Bildern und in der Netzwerkliste entfernt.
 - Startseite: Hero-Headline ganz in Weiß, Pfeil, Copy und Buttons eingerückt.

@@ -43,6 +43,18 @@ kippt sie auf Ink mit hellem Text, wie die Leistungskacheln auf der
 Leistungsseite. Dadurch ist auf den ersten Blick klar, dass die Fünf klickbar
 sind.
 
+**Bildkanten mit der Rundung aus dem Logo.** Neues Token `--radius-media`,
+clamp(12px, 1vw, 18px), abgeleitet vom Button-Radius, der seinerseits aus dem
+C des Logos kommt. Es liegt auf allen Bild- und Videocontainern:
+Projektbilder, Galerien, Teaser, Porträts, Werte- und Personenbilder,
+Zitatmodul samt farbiger Karte, Video-Standbilder im Button-Radius. Flächen,
+die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade, Hero und
+ganzseitige Galeriebilder bleiben eckig.
+
+**Linien aus dem Designsystem.** Die tote Basisregel `.team article` ist raus.
+Oberhalb von Bildern gibt es damit keine Linien mehr. Listentrenner und
+Abschnittslinien bleiben, sie gliedern Text, nicht Bilder.
+
 **Methodenraster mit Pfeilspitze.** Die vier Phasen auf Über uns stehen ohne
 Linie, dafür folgt auf 01, 02 und 03 die Pfeilspitze der Marke aus
 `assets/arrow.svg`, rund 29 Pixel groß in Koralle. Sie führt das Auge nach
