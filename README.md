@@ -9,6 +9,7 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Mobile Navigation ohne Magazin-Eintrag, „Projekt anfragen" als breiter Knopf.
 - Akkordeons klappen weich auf statt hart zu springen.
 - Mobiler Breakpoint der Aktivierungsfläche korrigiert, nichts läuft mehr aus
   der Fläche heraus.

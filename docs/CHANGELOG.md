@@ -37,6 +37,10 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Mobile Navigation aufgeräumt.** Der Magazin-Eintrag ist raus, ebenso das
+Label „Nächster Schritt". „Projekt anfragen" steht jetzt als breiter Knopf
+direkt unter „Über uns", über die volle Menübreite.
+
 **Akkordeons laufen weich auf.** Alle FAQ- und Aufklapp-Module auf der Seite
 sprangen bisher hart. Jetzt animiert `::details-content` die Höhe über 460ms
 mit einer Expo-Kurve, dazu eine kurze Überblendung des Inhalts. Browser ohne
