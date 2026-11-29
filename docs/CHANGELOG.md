@@ -1,5 +1,59 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 29.11.2026 – Zitatmodule, Preisstufen, Aktivierungsflächen
+
+**Zitatmodule neu gebaut.** Vorbild sind die Personenmodule auf „Über uns":
+Porträt groß in der rechten Spalte, farbige Karte links darübergelegt, Zitat
+und Nennung in der Karte. Alle Porträts laufen im Quadrat mit Fokus im oberen
+Bildviertel, damit Hoch- und Querformate gleich sitzen. Im unteren Bilddrittel
+liegt die Betonstruktur, eingefärbt in der Projektfarbe und multipliziert; in
+der Schnittmenge mit der Karte invertiert sie. Die Schriftgrößen der Zitate
+standen auf 33 Seiten als Inline-Style im HTML und sind jetzt zentral geregelt:
+Zitat in Grotesk, Name und Funktion in Arame. Poodlewohl und The MOC haben kein
+Porträt und behalten die volle Breite.
+
+**Zitat bei goSchneider nach oben.** Es stand als einzige der 35 Seiten hinter
+der Bildwelt und sitzt jetzt wie überall hinter dem Ergebnis.
+
+**Preisstufen umbenannt.** Aus „Fokussierter Markenstart", „Vollständiger
+Markenaufbau" und „Neuordnung mit Rebranding" werden 01 Markenstart,
+02 Markenauftritt und 03 Markenumbau, an 43 Stellen auf fünf Seiten
+einschließlich der Service-Objekte in den strukturierten Daten. Neu davor
+steht 00 Einzelne Bausteine ab 1.950 €, damit die erste Zahl auf der Seite
+nicht 20.000 € ist. Die drei Zielgruppenzeilen benennen jetzt den Grund für
+den Preisunterschied: beweisen, ausrollen, sortieren.
+
+**Aktivierungsflächen über dem Footer.** Das Bild zog sich in die volle
+Spaltenhöhe und schnitt aus dem 3:2-Original einen hochformatigen Ausschnitt.
+Es ist jetzt auf 3:2 festgelegt, unten verankert und bei 560 Pixeln gedeckelt.
+Auf `situation-marke-nicht-mitgewachsen` fällt die Section damit von 1024 auf
+894 Pixel.
+
+**Sprungnavigation auf der Leistungsseite.** Sie lag mit `z-index:101` über
+dem Header und verdeckte ihn beim Hochscrollen. Jetzt rutscht sie unter den
+Header und wandert zurück, sobald er verschwindet.
+
+**Magazin-Pop-up stillgelegt.** `data-autostart="false"` auf allen 164 Seiten,
+der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
+durch Entfernen des Attributs.
+
+**Akkordeons laufen weich auf.** Alle FAQ- und Aufklapp-Module auf der Seite
+sprangen bisher hart. Jetzt animiert `::details-content` die Höhe über 460ms
+mit einer Expo-Kurve, dazu eine kurze Überblendung des Inhalts. Browser ohne
+`interpolate-size` verhalten sich wie bisher.
+
+**Mobiler Fehler in der Aktivierungsfläche.** Das `min-height` von 280 Pixeln
+zwang das Bild über das Seitenverhältnis 3:2 auf 420 Pixel Breite. Auf einem
+412 Pixel breiten Gerät lief es samt Textspalte aus der Korallfläche heraus.
+Unter 900 Pixeln gilt jetzt nur noch das Seitenverhältnis.
+
+**Kleinigkeiten.** Teaser-Headlines auf der Startseite laufen über zwei Zeilen
+(32ch statt 26ch). „circa" ist an 51 Stellen zu „ca." geworden. Der
+Praxis-Ticker läuft nach links, also mit der Leserichtung.
+
+Cache-Buster v=211.
+
+
 ## 28.11.2026 – Projektjahre, Kundengrößen korrigiert, Alt-Texte
 
 **Projektjahre auf allen Projektseiten.** Alle 44 Cases tragen jetzt ihr

@@ -1,5 +1,20 @@
 # CONCRETE Relaunch
 
+## 29.11.2026 – Zitatmodule, Preisstufen, Aktivierungsflächen
+
+- Zitatmodule nach dem Muster der Personenmodule: quadratisches Porträt,
+  farbige Karte darüber, Betonstruktur im unteren Bilddrittel.
+- Preisstufen heißen 01 Markenstart, 02 Markenauftritt, 03 Markenumbau, davor
+  neu 00 Einzelne Bausteine ab 1.950 €.
+- Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
+- Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
+- Magazin-Pop-up aus, seitlicher Button bleibt.
+- Akkordeons klappen weich auf statt hart zu springen.
+- Mobiler Breakpoint der Aktivierungsfläche korrigiert, nichts läuft mehr aus
+  der Fläche heraus.
+- „ca." statt „circa", Praxis-Ticker läuft nach links.
+- Cache-Buster v=211.
+
 ## 28.11.2026 – Projektjahre und Korrekturen
 
 - Alle 44 Projektseiten tragen ihr Jahr, sichtbar und als `datePublished`.

@@ -8,3 +8,6 @@ _entwuerfe/fonts-otf/
 _eingang/*
 !_eingang/README.md
 .claude/
+
+# Lokale Entwuerfe und Vorschauen
+_preview/

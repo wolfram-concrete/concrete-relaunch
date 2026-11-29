@@ -429,7 +429,7 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .inquiry__media{position:relative;align-self:end;aspect-ratio:3/2;min-height:280px;max-height:560px;margin-left:calc(-1 * max(var(--pad), (100vw - var(--max)) / 2 + var(--pad)));margin-bottom:calc(-1 * clamp(44px,5.5vw,88px))}
 .inquiry__media img{width:100%;height:100%;object-fit:cover;object-position:var(--inquiry-pos,50% 50%);display:block}
 .inquiry__form{padding:clamp(8px,1vw,16px) 0 clamp(44px,5.5vw,88px) clamp(28px,4vw,72px)}
-@media(max-width:900px){.inquiry__head h2{margin-left:0}.inquiry__grid{grid-template-columns:1fr}.inquiry__media{margin-bottom:0}.inquiry__form{padding-left:0;padding-top:var(--s5)}}
+@media(max-width:900px){.inquiry__head h2{margin-left:0}.inquiry__grid{grid-template-columns:minmax(0,1fr)}.inquiry__grid>*{min-width:0}.inquiry__media{margin-bottom:0;min-height:0;max-height:none}.inquiry__form{padding-left:0;padding-top:var(--s5)}}
 .coral-block a:hover,.coral-block a:focus-visible{color:var(--paper)}
 .coral-block .button--solid,.next-band .button--solid{border-color:var(--ink);color:var(--ink)}
 .coral-block .button--solid::before,.next-band .button--solid::before{background:var(--ink)}
@@ -600,9 +600,9 @@ body.intro .site-header{transform:translateY(-110%) !important}
 
 /* ===== Typo-Trenner "Aus der Praxis" als Endlos-Lauf von links nach rechts ===== */
 .praxis-statement{display:flex;overflow:hidden;text-align:left}
-.praxis-statement .praxis-track{display:flex;flex:0 0 auto;will-change:transform;animation:marquee-ltr 84s linear infinite}
+.praxis-statement .praxis-track{display:flex;flex:0 0 auto;will-change:transform;animation:marquee-rtl 84s linear infinite}
 .praxis-statement .praxis-track span{display:block;padding-right:.32em}
-@keyframes marquee-ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes marquee-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.praxis-statement .praxis-track{animation:none}}
 
 /* ===== Section auf coralfarbenem Traeger (wie der Statement-Block: rechts eingerueckt, Betonstruktur) ===== */
@@ -1190,3 +1190,15 @@ main .case-hero+.container{padding-top:clamp(56px,8vw,112px)!important}
 /* Heroes mit Markenpfeil: Pfeil und Copy auf einer eingerueckten Linie */
 .page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow){margin-left:var(--indent)}
 @media(max-width:900px){.page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow){margin-left:0}}
+
+/* Akkordeons: weiches, magnetisches Auf- und Zuklappen statt harter Sprung */
+@supports (interpolate-size: allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{block-size:0;overflow:hidden;opacity:0;
+    transition:block-size .46s cubic-bezier(.22,1,.36,1),opacity .34s ease .04s,content-visibility .46s allow-discrete;
+    transition-behavior:allow-discrete}
+  details[open]::details-content{block-size:auto;opacity:1}
+  @media(prefers-reduced-motion:reduce){
+    details::details-content,details[open]::details-content{transition:none}
+  }
+}
