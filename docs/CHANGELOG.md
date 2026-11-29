@@ -37,11 +37,17 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Hero der Startseite.** Die Headline steht komplett in Weiß, der Korallakzent
+auf „in Bewegung“ ist raus. Pfeil, Copy und Buttons rücken jetzt wie auf Über
+uns um den Satzspiegel-Indent ein, 222 Pixel gegenüber der Headline.
+
 **Videomodule neu sortiert.** Der Titel stand mittig neben dem Standbild, das
 Wort „Video“ als eigene Spalte rechts, der Play-Knopf unten links. Jetzt steht
 der Titel oben, „Video“ sitzt als Label oben links im Standbild und der
 Play-Knopf unten rechts. Gilt für alle Videomodule, die Regeln liegen zentral.
-Auf kleinen Schirmen war das Label bisher ausgeblendet, das entfällt.
+Auf kleinen Schirmen war das Label bisher ausgeblendet, das entfällt. Der Titel
+bricht bei 24 Zeichen um, damit neben dem Standbild keine einzelne lange Zeile
+mit viel Leerraum darunter steht.
 
 **Mega-Menü „Wo wir helfen können“ aufgeräumt.** Die Intro-Spalte „Relevanz“
 belegte ein Drittel der Breite für einen Satz, der nichts erschließt. Sie ist

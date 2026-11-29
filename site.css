@@ -166,12 +166,15 @@ body.intro .site-header{transform:translateY(-110%) !important}
 /* Breite Desktopfenster mit geringer Hoehe (z. B. MacBook Pro mit sichtbarer
    Browserleiste) duerfen die Headline nicht bis unter den Header aufblasen. */
 .hero h1{font-family:"Arame";font-weight:700;font-size:clamp(44px,min(8.4vw,14.3svh),132px);line-height:.86;letter-spacing:0;max-width:16ch;color:var(--paper);hyphens:manual;overflow-wrap:break-word;font-kerning:normal}
-.hero h1 .accent{color:var(--coral)}
+.hero h1 .accent{color:inherit}
 .hero__arrow{display:block;width:clamp(140px,20vw,300px);height:auto;margin-top:var(--s4);color:var(--paper)}
 /* Hero auf breiten Screens: Body und CTA buendig mit dem Logo (Container-Kante), H1 und Pfeil ruecken nur einen Teil des freien Randes nach aussen */
 :root{--hero-out:clamp(0px,((100vw - var(--max)) / 2) * .55,240px)}
-.hero h1,.hero__arrow{margin-left:calc(-1 * var(--hero-out))}
-.hero__body{margin-left:0;margin-top:var(--s4);max-width:60ch;color:var(--paper)}
+.hero h1{margin-left:calc(-1 * var(--hero-out))}
+/* Pfeil, Copy und Buttons sitzen eingerueckt wie auf Ueber uns */
+.hero__arrow{margin-left:var(--indent)}
+.hero__body{margin-left:var(--indent);margin-top:var(--s4);max-width:60ch;color:var(--paper)}
+@media(max-width:900px){.hero__arrow,.hero__body{margin-left:0}}
 .hero__copy{font-size:clamp(18px,1.5vw,22px);line-height:1.42}
 .hero__body .button-row{margin-top:var(--s4)}
 .hero__body .button{border-color:var(--paper);color:var(--paper)}
@@ -218,6 +221,7 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .vteaser:hover .vteaser__thumb img,.vteaser:hover .vteaser__thumb video{transform:scale(1.05)}
 .vteaser__badge{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:var(--ink);padding:6px 10px;border-radius:var(--radius-cta);font-weight:700;font-size:11px;letter-spacing:.04em}
 .vteaser__meta{flex:1;display:block;font-weight:700;font-size:var(--fs-meta);letter-spacing:.04em;transition:opacity .35s ease}
+.vteaser__meta > span:first-child{display:block;max-width:24ch}
 /* Das Wort Video sitzt oben links im Videobild, der Play-Knopf unten rechts */
 .vteaser__meta .t{position:absolute;left:8px;top:22px;z-index:2;background:var(--paper);color:var(--ink);padding:5px 9px;border-radius:var(--radius-cta);font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase}
 .vteaser:hover .vteaser__meta{color:var(--vt-accent,var(--coral))}
