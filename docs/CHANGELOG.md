@@ -37,6 +37,16 @@ Header und wandert zurück, sobald er verschwindet.
 der seitliche Button bleibt sichtbar. Der Code bleibt liegen, reaktivierbar
 durch Entfernen des Attributs.
 
+**Mega-Menü: Anlässe als Kacheln.** Die Trennlinien sind raus. Jeder Anlass
+steht jetzt als Fläche auf Paper Deep mit Pfeil oben rechts, beim Überfahren
+kippt sie auf Ink mit hellem Text, wie die Leistungskacheln auf der
+Leistungsseite. Dadurch ist auf den ersten Blick klar, dass die Fünf klickbar
+sind.
+
+**Über uns ohne Trennlinien.** Über den vier Bildern unter „Wofür wir stehen“
+und über den Partnern in der Netzwerkliste standen Linien, die nichts trennen.
+Beide sind raus, die Abstände bleiben.
+
 **Hero der Startseite.** Die Headline bricht jetzt fest nach „Unternehmen“ um,
 „in Bewegung.“ steht geschlossen in Zeile drei. Auf dem Handy war die Schrift
 dafür zwei Prozent zu groß, sie liegt jetzt bei 12,3vw statt 13,2vw, damit es

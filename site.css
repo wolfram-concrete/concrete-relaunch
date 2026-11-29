@@ -104,12 +104,16 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .mega-menu__intro .mega-menu__cta{margin-top:clamp(22px,2.4vw,40px)}
 .concept-label{display:inline-block;margin-right:8px;color:var(--coral);font-size:var(--fs-meta);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .mega-menu__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px}
-.mega-link{display:block;padding:12px 0;font-family:"Arame";font-weight:700;font-size:clamp(20px,2vw,30px);line-height:1.05;border-bottom:1px solid var(--rule)}
+/* Die Anlaesse sind klickbare Kacheln, nicht Listenzeilen mit Trennlinie */
+.mega-link{position:relative;display:block;background:var(--paper-deep);padding:clamp(16px,1.6vw,22px) clamp(44px,3.6vw,58px) clamp(16px,1.6vw,22px) clamp(16px,1.6vw,22px);font-family:"Arame";font-weight:700;font-size:clamp(20px,2vw,30px);line-height:1.05;transition:background .3s ease,color .3s ease}
+.mega-link::after{content:"";position:absolute;right:clamp(16px,1.6vw,22px);top:clamp(18px,1.8vw,26px);width:.58em;height:.74em;background:currentColor;-webkit-mask:url("assets/arrow.svg") no-repeat center/contain;mask:url("assets/arrow.svg") no-repeat center/contain;transition:transform .3s ease}
+.mega-link:hover,.mega-link:focus-visible{background:var(--ink);color:var(--paper)}
+.mega-link:hover::after,.mega-link:focus-visible::after{transform:translateX(5px)}
 .mega-link .mega-num{display:block;font-family:"Arame";font-weight:700;font-size:clamp(22px,2.4vw,34px);line-height:.8;color:var(--coral);opacity:1;margin-bottom:10px;letter-spacing:-.02em}
 .mega-link small{display:block;margin-top:7px;font-family:"Grotesk";font-weight:400;font-size:14px;line-height:1.35;color:var(--ink-60)}
 /* Wo wir helfen koennen: ohne Intro-Spalte, die fuenf Anlaesse in drei Spalten */
 #mega-hilfe .mega-menu__inner{display:block}
-#mega-hilfe .mega-menu__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(28px,3vw,56px)}
+#mega-hilfe .mega-menu__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #mega-hilfe .mega-link{font-size:clamp(18px,1.6vw,25px)}
 #mega-hilfe .mega-link .mega-num{font-size:clamp(20px,1.9vw,28px);margin-bottom:8px}
 @media(max-width:1100px){#mega-hilfe .mega-menu__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -823,9 +827,8 @@ img.case-wide,.img-plx.case-wide img{width:100%;height:auto}
 .site-header.mega-open .mega-menu{border-top:0;border-bottom:0;background:rgba(243,239,231,.72);color:var(--ink)}
 .site-header.mega-open .mega-menu .concept-label{color:var(--ink)}
 .site-header.mega-open .mega-menu__intro p{color:rgba(23,21,19,.7)}
-.site-header.mega-open .mega-link{border-bottom-color:rgba(23,21,19,.25)}
 .site-header.mega-open .mega-link small{color:rgba(23,21,19,.65)}
-.site-header.mega-open .mega-link:hover,.site-header.mega-open .mega-link:focus-visible{color:var(--coral)}
+.site-header.mega-open .mega-link:hover small,.site-header.mega-open .mega-link:focus-visible small,.mega-link:hover small,.mega-link:focus-visible small{color:rgba(243,239,231,.72)}
 .site-header.mega-open .mega-cases i{color:rgba(23,21,19,.65)}
 .site-header.mega-open .mega-cases a:hover b,.site-header.mega-open .mega-cases a:focus-visible b{color:var(--coral)}
 .site-header.mega-open .link-arrow{color:var(--ink)}
