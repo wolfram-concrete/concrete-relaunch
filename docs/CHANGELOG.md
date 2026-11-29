@@ -56,9 +56,10 @@ ganzseitige Galeriebilder bleiben eckig.
 Projektseiten tragen dieselbe Rundung wie die übrigen Bildcontainer.
 
 **„Wofür wir stehen“ neu aufgebaut.** Mehr Abstand zum Hero, der Titel steht
-über dem Bild statt darunter und eine Stufe kleiner, die vier Kacheln sind
-gegeneinander versetzt und bauen sich nacheinander auf, 100 Millisekunden
-Versatz je Kachel. Gestapelt auf dem Handy fällt der Versatz weg.
+über dem Bild statt darunter und eine Stufe kleiner, die vier Kacheln stehen
+auf einer Linie und faden nacheinander ein, 140 Millisekunden Versatz je
+Kachel. Ein vertikaler Versatz war kurz drin und wieder raus, er hat die Reihe
+auseinandergerissen.
 
 **Linien aus dem Designsystem.** Die tote Basisregel `.team article` ist raus.
 Oberhalb von Bildern gibt es damit keine Linien mehr. Listentrenner und
