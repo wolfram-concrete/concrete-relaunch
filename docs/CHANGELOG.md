@@ -68,6 +68,10 @@ entfallen Trennstrich und Innenabstand. Die äußeren Module geben ihren
 weggenommenen Rand auf die jeweils andere Seite, damit alle vier Bilder gleich
 groß sind und die Reihe trotzdem am Satzspiegel bündig bleibt.
 
+**Kompetenz-Headline zweizeilig.** „Alles, was eure Marke braucht. Aus einer
+Hand.“ lief dreizeilig mit „Hand.“ allein in der letzten Zeile. Fester Umbruch
+nach „Marke“, dazu 26 statt 20 Zeichen Zeilenbreite nur für diese Überschrift.
+
 **Magazin-Button erst unter dem Hero.** Der seitliche Button stand bisher schon
 über dem Titelbild. Er erscheint jetzt, sobald der Hero zu zwei Dritteln
 durchgescrollt ist, auf Seiten ohne Hero nach 80 Prozent Fensterhöhe.
