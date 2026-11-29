@@ -329,8 +329,14 @@
   // Wort-Masken: Headline-Wörter einzeln umhüllen, damit sie hinter einer Kante hochfahren können
   document.querySelectorAll(".mask-words").forEach(function(el){
     if(el.getAttribute("data-split"))return;
-    var words=el.textContent.trim().split(/\s+/);el.textContent="";
-    words.forEach(function(w,i){var o=document.createElement("span");o.className="w";var s=document.createElement("span");s.textContent=w;s.style.transitionDelay=(i*70)+"ms";o.appendChild(s);el.appendChild(o);if(i<words.length-1)el.appendChild(document.createTextNode(" "));});
+    // Gesetzte Umbrueche bleiben erhalten, der Rest wird in Woerter zerlegt
+    var teile=el.innerHTML.split(/<br\s*\/?>/i).map(function(t){return t.replace(/<[^>]*>/g,"").replace(/&amp;/g,"&").trim();});
+    el.textContent="";var n=0;
+    teile.forEach(function(teil,ti){
+      var ws=teil.split(/\s+/).filter(Boolean);
+      ws.forEach(function(w,wi){var o=document.createElement("span");o.className="w";var s=document.createElement("span");s.textContent=w;s.style.transitionDelay=(n*70)+"ms";n++;o.appendChild(s);el.appendChild(o);if(wi<ws.length-1)el.appendChild(document.createTextNode(" "));});
+      if(ti<teile.length-1)el.appendChild(document.createElement("br"));
+    });
     el.setAttribute("data-split","1");
   });
   // Filter-Chips: nacheinander

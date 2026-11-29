@@ -1205,8 +1205,9 @@ main .case-hero+.container{padding-top:clamp(56px,8vw,112px)!important}
 .podcast-iframe{display:block;width:100%;border:0;border-radius:12px;margin:var(--s3) 0}
 
 /* Heroes mit Markenpfeil: Pfeil und Copy auf einer eingerueckten Linie */
-.page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow){margin-left:var(--indent)}
-@media(max-width:900px){.page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow){margin-left:0}}
+.page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow),.page-head--indent .container > .ph-body{margin-left:var(--indent)}
+@media(max-width:900px){.page-head--indent .container > .brand-arrow,.page-head--indent .container > .lead,.page-head--indent .container > p:not(.eyebrow),.page-head--indent .container > .ph-body{margin-left:0}}
+.ph-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);margin-top:var(--s4)}
 
 /* Akkordeons: weiches, magnetisches Auf- und Zuklappen statt harter Sprung */
 @supports (interpolate-size: allow-keywords){

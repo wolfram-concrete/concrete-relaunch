@@ -68,6 +68,16 @@ entfallen Trennstrich und Innenabstand. Die äußeren Module geben ihren
 weggenommenen Rand auf die jeweils andere Seite, damit alle vier Bilder gleich
 groß sind und die Reihe trotzdem am Satzspiegel bündig bleibt.
 
+**Heroes aufgeräumt.** Auf der Projekteseite stehen Copy und Knopf jetzt
+eingerückt auf der Linie des Pfeils, der Knopf unter der Copy statt daneben,
+wie auf Leistungen und den Situationsseiten. Die Headline bricht nach „Vision“
+um. Dafür musste das Wortmasken-Skript angepasst werden: Es las bisher nur den
+Textinhalt und verwarf gesetzte Umbrüche, jetzt zerlegt es Abschnitt für
+Abschnitt und setzt die Umbrüche wieder ein.
+
+**Drei Eyebrows entfernt.** „Erstgespräch“, „Unsere Leistungen von Strategie bis
+Umsetzung“ und „Wo wir helfen können · 01/05“ auf allen fünf Situationsseiten.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.

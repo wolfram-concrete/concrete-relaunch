@@ -9,6 +9,8 @@
 - Aktivierungsflächen über dem Footer: Bild im 3:2, maximal 560 Pixel hoch.
 - Sprungnavigation der Leistungsseite verdeckt den Header nicht mehr.
 - Magazin-Pop-up aus, seitlicher Button bleibt.
+- Projekte-Hero eingerückt, Knopf unter der Copy, Umbruch nach „Vision".
+- Eyebrows auf Erstgespräch, Leistungen und den fünf Situationsseiten entfernt.
 - „Wofür wir stehen": Titel über dem Bild, Kacheln auf einer Linie, gestaffeltes Einfaden.
 - Bild- und Videocontainer tragen die Logo-Rundung, Token --radius-media.
 - Mega-Menü: Anlässe als klickbare Kacheln statt Listenzeilen.
