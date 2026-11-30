@@ -21,8 +21,8 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_CACHE_VERSION = "254"
-EXPECTED_CASE_CACHE_VERSION = "254"
+EXPECTED_CACHE_VERSION = "255"
+EXPECTED_CASE_CACHE_VERSION = "255"
 CONSENT_SCRIPT = "consent-v10.js"
 ATTRIBUTION_SCRIPT = "attribution-v3.js"
 LOCAL_HOSTS = {"concrete-designs.de", "www.concrete-designs.de"}
@@ -114,6 +114,8 @@ class PageParser(HTMLParser):
                     "service-references.css",
                     "website-modernisieren.css",
                     "knowledge-article.css",
+                    "brand2030.css",
+                    "brand2030.js",
                 ))
             ):
                 self.asset_queries.append(value)

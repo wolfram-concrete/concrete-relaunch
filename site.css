@@ -1121,14 +1121,17 @@ main .case-hero+.container{padding-top:clamp(56px,8vw,112px)!important}
 
 /* Zuschreibung im Gruender-Modul: mobil bricht die Firma in eine eigene Zeile, der Mittelpunkt entfaellt */
 .attr-br{font-style:normal}
-.personal-voice{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;align-items:stretch}
-.personal-voice__text{background:var(--coral);color:var(--ink);padding:clamp(28px,3.6vw,56px)}
+.personal-voice{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);gap:0;align-items:stretch}
+.personal-voice__text{background:var(--coral);color:var(--ink);padding:clamp(28px,3.6vw,56px);border-radius:var(--radius-media) 0 0 var(--radius-media)}
+.personal-voice .stimme-media{border-radius:0 var(--radius-media) var(--radius-media) 0}
 .personal-voice blockquote{margin:0;font-family:"Grotesk",Arial,sans-serif;font-weight:400;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
 .personal-voice__author{margin:var(--s3) 0 0;font-size:var(--fs-meta)}
 .personal-voice .stimme-media{height:100%;min-height:360px;aspect-ratio:auto}
 .personal-voice .stimme-media img{object-position:50% 22%}
 @media(max-width:820px){
   .personal-voice{display:flex;flex-direction:column-reverse}
+  .personal-voice__text{border-radius:0 0 var(--radius-media) var(--radius-media)}
+  .personal-voice .stimme-media{border-radius:var(--radius-media) var(--radius-media) 0 0}
   .personal-voice .stimme-media{height:auto;min-height:0;aspect-ratio:4/5}
 }
 @media(max-width:900px){.attr-br{display:block;font-size:0;line-height:0}}
@@ -1230,7 +1233,7 @@ main .case-hero+.container{padding-top:clamp(56px,8vw,112px)!important}
 .inquiry__media,.proof-row__media,.proof-gallery,.value-img,.person__media,
 .bimgs .med,.img-plx,.phase-case__img,.review-portrait,.situation-visual__frame,
 .crefs .med,.ptile__media,.case-imgs img,.case-wide,
-.review__media,.stimme-media,.mega-cases .mc-img,
+.review__media,.stimme-media,
 section.case-quote .qimg,section.case-quote figure{border-radius:var(--radius-media);overflow:hidden}
 .vteaser__thumb{border-radius:var(--radius-cta)}
 /* Flaechen, die aus dem Satzspiegel laufen, bleiben an der offenen Kante gerade */

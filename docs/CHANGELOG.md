@@ -1,5 +1,56 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 30.11.2026 – Website Design und Website modernisieren neu aufgebaut
+
+**Website Design umgebaut.** Der Hero folgt jetzt dem Muster der
+Situationsseiten: Headline, Markenpfeil, Copy und zwei Knöpfe, darunter ein
+großes Bildmodul mit der Betonstruktur, die oben rechts darüber hinausragt. Im
+Rahmen steht ein Laptop-Mockup mit der medium-Architekten-Seite, aus 4000
+Pixeln auf 2600 gerechnet, 105 statt 1900 Kilobyte. Die Eyebrow im Hero ist
+raus, zwischen Navigation und Headline liegen jetzt 242 statt 110 Pixel.
+
+**Reihenfolge der Seite.** Wie entsteht eine Website, So arbeiten wir, unser
+Zitat, Warum Design über Wirkung entscheidet, Projekte, Kundenstimmen, FAQ,
+Mehr zum Thema, Kontakt. Die Ziffern 01 bis 04 sind weg, die Abschnitte
+wechseln zwischen eingerückt, zweispaltig und rechtsbündig.
+
+**Kundenstimmen.** Statt vier selbst gebauter Kacheln läuft jetzt das bekannte
+Karussell der Startseite, umsortiert auf Website-Projekte: Lea Ley von
+goodBytz vorn, danach MDB, LINK, Conlivo, NOEY, CA'N SORT. Überschrift „Das
+sagen unsere Kunden zu ihren Website-Projekten".
+
+**Eigene Stimme.** Das Zitat steht im Personenmodul der Projektseiten, in
+Arame, mittig im Satzspiegel, Porträt rechts.
+
+**Projektliste.** Sechs Projekte stehen offen, die unteren drei kommen über
+einen Knopf dazu.
+
+**Abschluss.** Aus „Verwandte Themen" und „Genauer informieren" ist ein Block
+geworden: „Mehr zum Thema Website" mit sechs Knöpfen und dem langen Pfeil
+davor. Die FAQ führt über denselben Pfeil auf einen Knopf in den
+Wissensbereich. Die Kontaktfläche ist die der Startseite, mit Foto und Video.
+
+**Website modernisieren nach denselben Regeln.** Eyebrow „Leistung · Phase 03
+Umsetzen" raus, Pfeil und zwei CTAs im Hero, Bildmodul mit dem NOEY-Laptop und
+Betonstruktur, Ziffern raus, Kundenstimmen und Kontaktmodul übernommen. Die
+beiden Einstiegsabsätze sind zu einem zusammengefasst. „Warum ist das wichtig"
+steht eine Sektion höher, der Strich über „Die richtige Eingriffstiefe" ist
+weg, der technische Hinweis sitzt rechts auf der Oberlänge der Copy, und die
+beiden Karten unter „Weiterdenken" liegen exakt auf der Oberlänge der Eyebrow.
+Das dunkle Zitatband der Seite bleibt, wie es war.
+
+**Abstände genormt.** Zwischen Copy und Knopfzeile im Hero liegen auf beiden
+Seiten 48 Pixel, zwischen den beiden CTAs ebenfalls, beides aus dem Token
+`--s5`.
+
+**Zwei Fehler von gestern behoben.** Das Personenmodul auf den 44
+Projektseiten hatte eine gerundete Bildkante neben einer eckigen Korallfläche,
+dadurch lag an der Naht das Papier frei. Jetzt sind nur die Außenecken
+gerundet, die Korallfläche ist von zwei auf 2,45 Teile verbreitert. Die
+Bildcontainer im Projekte-Mega-Menü sind wieder eckig.
+
+Cache-Buster v=255.
+
 ## 29.11.2026 – Zitatmodule, Preisstufen, Aktivierungsflächen
 
 **Zitatmodule neu gebaut.** Vorbild sind die Personenmodule auf „Über uns":

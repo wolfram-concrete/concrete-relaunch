@@ -1,5 +1,21 @@
 # CONCRETE Relaunch
 
+## 30.11.2026 – Website Design und Website modernisieren
+
+- Website Design: Hero nach dem Muster der Situationsseiten, Bildmodul mit
+  Laptop-Mockup und Betonstruktur, keine Eyebrow.
+- Reihenfolge neu, Ziffern raus, Abschnitte wechseln zwischen eingerückt,
+  zweispaltig und rechtsbündig.
+- Kundenstimmen im Karussell der Startseite, auf Website-Projekte umsortiert.
+- Eigenes Zitat im Personenmodul, in Arame, mittig im Satzspiegel.
+- Projektliste zeigt sechs, drei weitere per Knopf.
+- „Mehr zum Thema Website" als Knopfreihe mit Pfeil statt zweier Linklisten.
+- Website modernisieren nach denselben Regeln, Einstiegsabsätze
+  zusammengefasst, Zitatband der Seite bleibt.
+- Personenmodul auf den Projektseiten: Rundung nur außen, Korallfläche breiter.
+- Mega-Menü: Projektbilder wieder eckig.
+- Cache-Buster v=255.
+
 ## 29.11.2026 – Zitatmodule, Preisstufen, Aktivierungsflächen
 
 - Zitatmodule nach dem Muster der Personenmodule: quadratisches Porträt,
