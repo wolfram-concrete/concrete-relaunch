@@ -165,6 +165,12 @@ zwischen ihnen ist von 44 auf 20 Pixel gefallen. Die Trennlinien über und unter
 dem Abschnitt sind weg, auf allen fünf Situationsseiten. Die drei Karten faden
 nacheinander ein, 140 Millisekunden Versatz je Karte.
 
+**Hinweistexte aus vier Leistungs-Heroes nach unten.** Website Design,
+Corporate Design, Package Design und Markenpositionierung trugen seit dem
+27.11. einen dritten Absatz im Hero, der Umfang und Dauer nannte. Er steht
+jetzt am Ende des ersten Inhaltsabschnitts. Die Dauer bleibt im Hero sichtbar,
+sie steht in der Eyebrow. Die Heroes sind dadurch 90 bis 110 Pixel kürzer.
+
 **Gegenüberstellungen richten sich an der Headline aus.** In den zweispaltigen
 Überschriftenmodulen begann die rechte Spalte auf Höhe des Eyebrows. Sie sitzt
 jetzt auf der Oberlänge der Headline, versetzt um Eyebrow-Zeile plus Abstand.
