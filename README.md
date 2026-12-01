@@ -1,5 +1,26 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Galerie im Hero, Projekt besprechen, Bildkorrekturen
+
+- Website Design: Bildcontainer im Hero ist eine Galerie aus sechs
+  Projektmotiven, Zweisekundentakt, Breadcrumbs, haelt am letzten Bild
+  (`galerie.js`).
+- Zitatmodul quer, Foto links, laeuft aus dem Fensterrand; neues Zitat zum
+  digitalen Imagebooklet.
+- „Warum Design hier ueber Wirkung entscheidet" linksbuendig zum oberen
+  Textblock.
+- Markenpfeil im FAQ als grosses Gestaltungselement mit Parallax, Knopf steht
+  direkt unter der dritten Frage.
+- Kundenstimme Kidsbert auf beiden Website-Seiten raus.
+- Website modernisieren: technischer Hinweis als feste Korallbox, medium im
+  Bildcontainer, 60 Bilder je Sekunde.
+- CTA-Wortlaut site-weit „Projekt besprechen" statt „Projekt anfragen", 764
+  Stellen, Preflight und Wissensartikel-Vorlage mitgezogen.
+- NOEY-Gruender: Tobias Ferch und Timo Schuldt.
+- Portraetausschnitte in den Kundenstimmen korrigiert.
+- Cologne Comedy Festival: Rauschen im Website-Bild entfernt, Armband-Bild
+  beschnitten.
+
 ## 30.11.2026 – Website Design und Website modernisieren
 
 - Website Design: Hero nach dem Muster der Situationsseiten, Bildmodul mit

@@ -1,5 +1,45 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Galerie im Hero, neuer CTA-Wortlaut, Bildkorrekturen
+
+**Galerie im Bildcontainer.** Auf Website Design laufen jetzt sechs
+Projektmotive: medium Screens, NOEY Laptop, Little Big Pasta, medium Laptop,
+BGF+, NOEY Tablet. Zweisekundentakt, Breadcrumbs unten links zum Springen, am
+letzten Bild bleibt sie stehen. Die Logik liegt in `galerie.js`, 1,2 Kilobyte,
+die Bilder sind auf 2400 mal 1500 formatfüllend gerechnet. Vorher standen hier
+nacheinander ein Standbild, ein gerenderter Laptop-Clip und eine Slideshow aus
+32 Mockups; alle drei sind verworfen.
+
+**Zitatmodul auf Website Design.** Jetzt quer gebaut, Foto links, es läuft 100
+Pixel aus dem Fensterrand heraus. Neues Zitat: „Die Website ist euer digitales
+Imagebooklet. Sie hat ein paar Sekunden, um zu zeigen, wie ihr arbeitet und wie
+es sich anfühlt, mit euch zusammenzuarbeiten." Der Textblock darunter steht
+linksbündig zum oberen Copytext bei 693 Pixeln.
+
+**Markenpfeil im FAQ.** Der Knopf „Mehr im Wissensbereich" sitzt direkt unter
+der dritten Frage, der Pfeil liegt darunter als Gestaltungselement, läuft über
+das Foto und bewegt sich beim Scrollen um 40 Pixel gegen den Inhalt.
+
+**CTA-Wortlaut.** „Projekt anfragen" heißt überall „Projekt besprechen", 764
+Stellen auf 177 Seiten, Navigation und mobile Navigation eingeschlossen. Der
+Preflight und die Vorlage für die Wissensartikel prüfen und erzeugen jetzt den
+neuen Wortlaut.
+
+**Website modernisieren.** Der technische Hinweis steht offen in einer
+Korallbox rechts neben dem Copytext. Im Bildcontainer läuft ein
+Durchlauf der medium-Seite, 44 Sekunden, 60 Bilder je Sekunde, 7,9 Megabyte.
+
+**Kundenstimmen.** Die NOEY-Gründer heißen Tobias Ferch und Timo Schuldt. Die
+Porträtausschnitte von Daniel Mensing, Markus Wiedergrün, den NOEY-Gründern und
+Ralph Röhr sitzen höher; Ralph hat einen engeren Ausschnitt bekommen. Die
+Stimme von Kidsbert ist auf beiden Website-Seiten raus, dort gab es kein
+Website-Projekt.
+
+**Cologne Comedy Festival.** Das Website-Bild hatte auf 28 Prozent der Fläche
+ein Rauschmuster statt Hintergrund, ein misslungenes Abflachen von Transparenz.
+Die Fläche ist jetzt Off-White. Das Armband-Bild ist auf den Inhalt
+beschnitten, 802 mal 564 statt 917 mal 676, die Kante im Bild ist weg.
+
 ## 30.11.2026 – Website Design und Website modernisieren neu aufgebaut
 
 **Website Design umgebaut.** Der Hero folgt jetzt dem Muster der
