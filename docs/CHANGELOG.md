@@ -1,5 +1,34 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
+
+**Betontextur im Hero.** Sie faehrt von `clamp(240px,30vw,520px)` auf
+`clamp(340px,40vw,760px)`, die Groesse, die auf Projekte und Ueber uns schon
+stand. Dabei fiel auf, dass sie als hartes Rechteck auf Foto und Video lag: die
+Bildmodule liegen jetzt darueber, die Textur ueberlappt nur noch die
+Papierflaeche. Ihr Parallax auf Ueber uns und Projekte lief gar nicht, weil der
+Inline-Transform die Variable `--py` ueberschrieben hat. Gemessen faehrt sie
+jetzt 107 auf 164 Pixel ueber den Scrollweg.
+
+**Quote-Module.** Die Korallflaeche ist rundum eckig, das Foto hat an allen vier
+Ecken Radius, dahinter liegt die Korallflaeche. Gilt fuer die Module auf
+Corporate Design und Website Design und fuer die Grundform in `site.css`.
+
+**Ueber uns.** Die Headline steht als Zweizeiler. Der Teamtext beginnt mit
+„CONCRETE besteht aus erfahrenen Koepfen mit klaren Rollen" statt mit „zwei
+erfahrene Koepfe". Das Podcast-Widget aus Wolframs Personenmodul ist raus.
+
+**Projekte.** Das Agentur-Reel sitzt im Modulformat von Website Design, links
+am Satzspiegel eingerueckt, rechts aus dem Fenster laufend, mit Radius.
+
+**Leistungen.** Unter dem Hero steht ein Bildmotiv aus dem Buero,
+`team/werte-individuell.jpg`.
+
+**Hero-Video Corporate Design.** Am Schluss laeuft jetzt die Logo-Animation von
+NextBed, `250522_nextbed_transition_v5` aus dem Jobordner in Drive: 94
+PNG-Frames mit Alpha, mit 25 Bildern je Sekunde ueber Papier gerendert. Aus der
+Bildmarke wird die Wortbildmarke. Gesamt 18,8 Sekunden, 1,0 Megabyte.
+
 ## 01.12.2026 – Corporate Design neu aufgebaut
 
 **Aufbau.** Die Seite folgt jetzt dem Muster von Website Design: Hero mit

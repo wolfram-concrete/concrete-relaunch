@@ -1,5 +1,17 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
+
+- Betontextur im Hero auf `clamp(340px,40vw,760px)`, Bildmodule liegen darueber
+  (z-index 3), Parallax repariert (Inline-Transform rechnet `--py` mit).
+- Quote-Module: Korallflaeche eckig, Foto rundum mit Radius, Koralle dahinter.
+- Ueber uns: Headline als Zweizeiler, Teamtext neu, Podcast-Widget raus.
+- Projekte: Agentur-Reel im Modulformat von Website Design.
+- Leistungen: Bildmotiv aus dem Buero unter dem Hero.
+- Hero-Video Corporate Design endet mit der NextBed-Logo-Animation,
+  18,8 Sekunden, 1,0 Megabyte.
+- Cache-Buster 256.
+
 ## 01.12.2026 – Corporate Design neu aufgebaut
 
 - Aufbau nach dem Muster von Website Design: Hero mit Markenpfeil, Lead und
