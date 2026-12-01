@@ -1,6 +1,6 @@
 # Changelog – CONCRETE Strukturprototyp
 
-## 01.12.2026 – Hamburg-Seite überarbeitet
+## 01.12.2026 – Standortseiten Hamburg und Frankfurt überarbeitet
 
 **Hero.** Die Topline ist raus, der Markenpfeil steht zwischen Headline und
 Copy, die CTAs heißen „Hamburger Projekte ansehen" und „Projekt besprechen",
@@ -27,6 +27,15 @@ Ergebnis arbeiten.
 dadurch steht die Headline dreizeilig. Zwischen Copytext und Videoteaser
 liegen 70 Pixel. Die drei Signalkarten brechen alle zweizeilig, Schriftgrad
 von 30 auf 28 Pixel, Spaltenabstand von 60 auf 42.
+
+**Frankfurt.** Dieselben Änderungen, zwei davon sinngemäß. Die vorhandene
+Stage mit dem Teamfoto ist zum Bildmodul im Standardformat geworden, darin
+läuft jetzt ebenfalls das Agentur-Reel. Über den Projekten steht
+„Ausgewählte Projekte für Rhein-Main-Brands.", der Standortblock trägt
+„Nah an Rhein-Main." statt der Gründungsgeschichte, die nach Hamburg gehört.
+
+**Projektlisten.** Hamburg bekommt system 360 dazu, Frankfurt Highr.
+Beide stehen jetzt bei acht Projekten.
 
 ## 01.12.2026 – Package Design neu aufgebaut
 
