@@ -1,5 +1,24 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Seitenköpfe vereinheitlicht
+
+**86 Heroes nach einem Muster.** Leistungs-, Branchen-, Phasen- und
+Wissensseiten haben jetzt denselben Kopf wie Corporate Design und Website
+Design: keine Eyebrow, Markenpfeil unter der Headline, Copy auf den Einzug
+gerückt, korallfarbene Betontextur rechts. Die Textur liegt hinter dem Text
+und endet bündig an der Trennlinie zur ersten Sektion. Unter 900 Pixeln
+Fensterbreite misst sie 170 bis 280 Pixel, darüber bis 760.
+
+**Was mit der Eyebrow wegfällt.** Auf den vier Phasenseiten die Angabe
+„Phase 01 von 04 · ca. 2 Wochen", auf den Fragenseiten „Wissen · Ihr fragt,
+wir antworten", auf den Leistungsseiten die Phasenzuordnung.
+
+**Nicht umgebaut.** Die Magazinartikel mit zweispaltigem Kopf, die Cases,
+Hamburg und Frankfurt, Datenschutz und Impressum. Auf Evaluierung &
+Optimierung und Reinzeichnung bleibt der Kopf ohne Textur, weil direkt
+darunter schon eine korallfarbene sitzt. Family & Kids Brands bekommt Pfeil
+und Einzug, aber keine Textur, dort steht ein Foto im Kopf.
+
 ## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
 
 **FAQ als Akkordeon.** Auf Corporate Design, Website Design und Package Design

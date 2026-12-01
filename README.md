@@ -1,5 +1,12 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Seitenkoepfe vereinheitlicht
+
+- 86 Heroes auf das Muster von Corporate Design gebracht: ohne Eyebrow, mit
+  Markenpfeil, eingerueckter Copy und korallfarbener Textur rechts.
+- Betrifft Leistungs-, Branchen-, Phasen- und Wissensseiten. Ausgenommen sind
+  Magazinartikel, Cases, Hamburg, Frankfurt, Datenschutz und Impressum.
+
 ## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
 
 - FAQ als Akkordeon auf Corporate Design, Website Design, Package Design und
