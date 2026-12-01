@@ -28,7 +28,17 @@
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(36px,6vw,92px);line-height:.9;margin:0;max-width:22ch;font-kerning:normal;text-wrap:balance}
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:74ch;text-wrap:pretty;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
-.page-head__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) clamp(28px,3vw,52px);margin:var(--s5) 0 0 var(--indent)}
+.page-head__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:var(--s5) 0 0 var(--indent)}
+.gal{position:absolute;inset:0;overflow:hidden}
+.gal__track{display:flex;height:100%;transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.gal__slide{flex:0 0 100%;height:100%;margin:0}
+.gal__slide img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block}
+.gal__nav{position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:2;display:flex;gap:8px}
+.gal__nav button{width:34px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.gal__nav span{display:block;height:3px;border-radius:2px;background:rgba(243,239,231,.55);transition:background .3s}
+.gal__nav button[aria-selected="true"] span{background:var(--coral)}
+@media(prefers-reduced-motion:reduce){.gal__track{transition:none}}
+@media(min-width:701px){.situation-visual__frame{height:auto;aspect-ratio:16/10}}
 @media(max-width:900px){.page-head .lead{margin-left:0}}
 @media(max-width:900px){.page-head__actions{margin-left:0}}
 .sec{position:relative;padding-block:clamp(40px,5vw,80px)}
@@ -82,6 +92,17 @@
 @media(max-width:900px){.wsec--indent .container{padding-left:var(--pad)}}
 .wsec--split .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
 .wsec--split h2{margin:0}
+.voice-grid .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px)}
+.voice-grid .personal-voice--hoch{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;margin-top:clamp(-300px,-18.4vw,-60px);margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad) + clamp(14px,2.4vw,46px)));border-radius:0 var(--radius-media) var(--radius-media) 0;overflow:hidden}
+.voice-grid .personal-voice--hoch .personal-voice__text{order:2;border-radius:0;display:flex;flex-direction:column;justify-content:center}
+.voice-grid .personal-voice--hoch .stimme-media{order:1;border-radius:0;height:100%;min-height:0}
+.voice-grid .personal-voice--hoch .stimme-media img{object-position:50% 38%}
+.voice-grid .personal-voice--hoch blockquote{font-size:clamp(18px,1.45vw,21px);line-height:1.3;text-wrap:pretty}
+.voice-grid .personal-voice--hoch .personal-voice__text{padding:clamp(24px,2.6vw,38px)}
+.wsec--nachzitat{padding-top:0;margin-top:clamp(-110px,-4.2vw,-20px)}
+.wsec.wsec--rechts.wsec--nachzitat .container{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:clamp(32px,6vw,96px)}
+.voice-grid .plx{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.voice-grid .container{grid-template-columns:1fr}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:var(--radius-media)}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
 @media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
 .wsec--band{background:var(--paper-deep)}
 .wsec--band .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
@@ -131,11 +152,12 @@
 
 .voice-bleed .personal-voice__text{display:flex;flex-direction:column;justify-content:center}
 
-.pfeil-zeile{display:flex;align-items:center;gap:var(--s4)}
-.pfeil-zeile .brand-arrow{width:clamp(72px,8vw,130px);flex:none}
+.pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
+.pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.pfeil-band{height:auto;margin-top:var(--s4)}.pfeil-band .brand-arrow{position:static;transform:none;width:clamp(96px,22vw,160px);display:block}}
 .themen-zeile{display:grid;grid-template-columns:clamp(96px,11vw,190px) minmax(0,1fr);align-items:start;gap:var(--s4) clamp(24px,4vw,64px)}
 .themen-zeile .brand-arrow{width:100%;margin-top:10px}
-@media(max-width:700px){.themen-zeile{grid-template-columns:1fr}.pfeil-zeile{flex-wrap:wrap;gap:var(--s3)}}
+@media(max-width:700px){.themen-zeile{grid-template-columns:1fr}}
 
 </style>
 <script src="consent-v10.js"></script>
@@ -194,7 +216,7 @@
       </div>
       <a class="nav-link" href="leistungen">Leistungen</a>
       <a class="nav-link" href="ueber-uns">Über uns</a>
-      <a class="nav-link nav-link--cta" href="erstgespraech"><span class="cta-avas" aria-hidden="true"><img src="assets/team/wolfram.jpg" alt="" width="400" height="400"><img src="assets/team/christian.jpg" alt="" width="160" height="160"></span>Projekt anfragen</a>
+      <a class="nav-link nav-link--cta" href="erstgespraech"><span class="cta-avas" aria-hidden="true"><img src="assets/team/wolfram.jpg" alt="" width="400" height="400"><img src="assets/team/christian.jpg" alt="" width="160" height="160"></span>Projekt besprechen</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen" data-menu-toggle></button>
   </div>
@@ -206,7 +228,7 @@
               </div>
   <a href="leistungen">Leistungen</a>
   <a href="ueber-uns">Über uns</a>
-  <a class="mobile-nav__cta" href="erstgespraech"><span class="cta-avas" aria-hidden="true"><img src="assets/team/wolfram.jpg" alt="" width="400" height="400"><img src="assets/team/christian.jpg" alt="" width="160" height="160"></span>Projekt anfragen</a>
+  <a class="mobile-nav__cta" href="erstgespraech"><span class="cta-avas" aria-hidden="true"><img src="assets/team/wolfram.jpg" alt="" width="400" height="400"><img src="assets/team/christian.jpg" alt="" width="160" height="160"></span>Projekt besprechen</a>
   <ul class="social-links"><li><a class="li" href="https://www.linkedin.com/company/concrete-brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf LinkedIn"></a></li><li><a class="ig" href="https://www.instagram.com/concrete.brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf Instagram"></a></li></ul>
 </nav>
 <main id="main">
@@ -214,10 +236,10 @@
 <h1 class="rv rv-d1">Website Design</h1>
 <svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg>
 <p class="lead rv rv-d2">Wir übersetzen Markenstrategie in konkrete digitale Gestaltung: klare Nutzerführung, eigenständige Bildwelten und responsive Interfaces. So wird aus dem Konzept eine Website, die eure Marke sichtbar und verständlich macht.</p>
-<div class="page-head__actions rv rv-d2"><a class="button button--solid" href="#website-projekte" data-clarity-event="projects_open">Website-Projekte ansehen</a><a class="link-arrow" href="erstgespraech" data-clarity-event="first_call_open">Projekt anfragen</a></div>
+<div class="page-head__actions rv rv-d2"><a class="button button--solid" href="#website-projekte" data-clarity-event="projects_open">Website-Projekte ansehen</a><a class="button" href="erstgespraech" data-clarity-event="first_call_open">Projekt besprechen</a></div>
 </div></section>
 <section class="situation-visual" data-screen-label="Bildmotiv">
-  <div class="situation-visual__frame rv-media"><img class="plx" data-plx="7" src="assets/website-projects/hero-mockup-medium.webp" alt="Website von medium Architekten auf einem Laptop" loading="eager" width="2600" height="1950"></div>
+  <div class="situation-visual__frame rv-media"><div class="gal" data-gal data-interval="2000"><div class="gal__track"><figure class="gal__slide"><img src="assets/website-projects/galerie/medium-screens.webp" alt="Website von medium Architekten auf Desktop und Smartphone" width="2400" height="1500" loading="eager" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie/noey-laptop.webp" alt="Website von NOEY Solutions auf einem Laptop" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie/lbp-mobile.webp" alt="Website von Little Big Pasta auf einem Smartphone" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie/medium-laptop.webp" alt="Website von medium Architekten auf einem Laptop" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie/bgf-mobile.webp" alt="Website von BGF+ Architekten auf zwei Smartphones" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie/noey-screens.webp" alt="Website von NOEY Solutions auf Tablet und Smartphone" width="2400" height="1500" loading="lazy" decoding="async"></figure></div><div class="gal__nav" role="tablist" aria-label="Website-Projekte"><button type="button" role="tab" aria-selected="true" aria-label="medium Architekten"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="NOEY Solutions"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Little Big Pasta"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="medium Architekten, Laptop"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="BGF+ Architekten"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="NOEY Solutions, Tablet"><span></span></button></div></div></div>
   <img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014">
 </section>
 <section class="wsec wsec--split" id="phase-website-design" data-screen-label="Wie eine relevante Website entsteht"><div class="container">
@@ -228,32 +250,30 @@
 <li><strong>Layouts &amp; Nutzerführung:</strong> Wie Inhalte sichtbar und erlebbar werden.</li>
 <li><strong>Responsive Design:</strong> Ein konsistentes Erlebnis auf allen Geräten.</li>
 </ul>
-<p>Das ist der Schritt, in dem aus Plänen echte Entwürfe werden – die Marke bekommt ein digitales Gesicht.</p>
+<p>Das ist der Schritt, in dem aus Plänen echte Entwürfe werden. Die Marke bekommt ein digitales Gesicht.</p>
 <p class="rv">Enthalten sind Konzeption, Struktur, UX und UI, Texte, Bilder, die Umsetzung, die SEO- und KI-Struktur und der Livegang. Ein Onepager für eine Gründung steht in 2 Wochen, ein mittlerer Auftritt in etwa 3,5 Wochen, ein größerer in 4 bis 6 Wochen.</p></div>
 </div></section>
 
-<section class="wsec voice-bleed" data-screen-label="Unsere Sicht">
-  <div class="container">
-    <div class="personal-voice rv-media">
+<section class="wsec voice-grid" data-screen-label="Unsere Sicht"><div class="container">
+    <div class="personal-voice personal-voice--hoch rv-media plx" data-plx="-4">
       <div class="personal-voice__text">
-        <blockquote>„Ein Konzept zeigt die Idee, Design macht sie sichtbar. Hier entscheidet sich, ob eine Marke digital wirklich funktioniert."</blockquote>
-        <p class="personal-voice__author">Wolfram Stratmann<br><b>Geschäftsführer Kreation<i class="attr-br"> · </i>CONCRETE – Brandbuilding GmbH</b></p>
+        <blockquote>„Die Website ist euer digitales Imagebooklet. Sie hat ein paar Sekunden, um zu zeigen, wie ihr arbeitet, was ihr anbietet und wie es sich anfühlt, mit euch zusammenzuarbeiten."</blockquote>
+        <p class="personal-voice__author">Wolfram Stratmann<br><b>CONCRETE – Brandbuilding GmbH</b></p>
       </div>
       <div class="stimme-media"><img src="assets/team/wolfram-portrait.jpg" alt="Wolfram Stratmann, CONCRETE Brandbuilding" loading="lazy" width="1095" height="1600" decoding="async"></div>
     </div>
-  </div>
-</section>
-<section class="wsec wsec--split" data-screen-label="Warum ist Website Design wichtig?"><div class="container">
+</div></section>
+<section class="wsec wsec--rechts wsec--nachzitat" data-screen-label="Warum ist Website Design wichtig?"><div class="container">
 <h2 class="rv">Warum Design hier über Wirkung entscheidet</h2>
 <div class="rv"><p>Ohne klares Webdesign bleibt ein Konzept abstrakt. Erst durch konkrete Layouts und Bildwelten wird sichtbar, wie sich die Marke digital entfaltet. Diese Phase sorgt dafür, dass Markenidentität und Nutzerführung Hand in Hand gehen, und dass die Programmierung auf einem sauberen, konsistenten Fundament aufsetzt. Website-Design schafft Klarheit für alle Beteiligten und reduziert Brüche zwischen Strategie, Kreativität und Technik.</p></div>
 </div></section>
 <section class="sec website-projects sec--line" id="website-projekte" data-screen-label="Website-Projekte" aria-labelledby="website-projekte-title"><div class="container">
-  <div class="website-projects__intro rv"><h2 id="website-projekte-title">Website-Projekte</h2><p>So wird Marke digital erlebbar: eine Auswahl unserer Website-Projekte – von Robotik über Wein bis zum individuellen Handwerk.</p></div>
+  <div class="website-projects__intro rv"><h2 id="website-projekte-title">Website-Projekte</h2><p>So wird Marke digital erlebbar: eine Auswahl unserer Website-Projekte, von Robotik über Wein bis zum individuellen Handwerk.</p></div>
   <ul class="website-projects__list" aria-label="Ausgewählte Website-Projekte">
     <li class="website-project rv" style="--project-ratio:16/10;--project-delay:0s"><a class="website-project__link" data-plx="-4" href="https://www.noey-solutions.de/" target="_blank" rel="noopener noreferrer">
       <figure class="website-project__media"><video data-lazy-autoplay data-src="assets/website-projects/noey-v2.mp4" poster="assets/website-projects/noey-v2-poster.webp" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture aria-label="NOEY Website im Scroll-Durchlauf – stummer Loop"></video></figure>
 
-      <div class="website-project__head"><h3>NOEY Solutions</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Technologie &amp; Industrie</span><span class="website-project__copy">Robotik verständlich machen – mit dem Nutzen im Mittelpunkt.</span>
+      <div class="website-project__head"><h3>NOEY Solutions</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Technologie &amp; Industrie</span><span class="website-project__copy">Robotik verständlich machen, mit dem Nutzen im Mittelpunkt.</span>
     </a></li>
     <li class="website-project rv" style="--project-ratio:3/2;--project-delay:.06s"><a class="website-project__link" data-plx="4" href="https://www.cansort.wine/de" target="_blank" rel="noopener noreferrer">
       <figure class="website-project__media"><video data-lazy-autoplay data-src="assets/website-projects/cansort-v2.mp4" poster="assets/website-projects/cansort-v2-poster.webp" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture aria-label="CA’N SORT Website im Scroll-Durchlauf – stummer Loop"></video></figure>
@@ -298,7 +318,7 @@
 <h2 class="rv">So arbeiten wir</h2>
 <div class="rv"><p>Im Website Design bündeln wir alle Ergebnisse aus Strategie und Konzept und entwickeln daraus konkrete Screens. Wireframes werden zu vollwertigen Layouts, die Markenidentität, UX und visuelle Ästhetik vereinen. Unsere Entwickler:innen sind frühzeitig eingebunden, damit Design und Technik zusammenpassen und Schnittstellen sauber vorbereitet sind. So entsteht ein digitales Designsystem, das im Alltag funktioniert, für User, für Content-Teams und für die Programmierung.</p></div>
 </div></section>
-<section class="reviews" data-screen-label="Google-Rezensionen">
+<section class="reviews sec--line" data-screen-label="Google-Rezensionen">
     <div class="container">
       <h2 class="reviews__title rv">Das sagen unsere Kunden<br>zu ihren Website-Projekten</h2>
       <div class="reviews__body">
@@ -314,7 +334,7 @@
           <figcaption>Lea Ley<small>goodBytz</small></figcaption>
         </figure>
 <figure class="review">
-          <div class="review__media"><img src="assets/reviews/mdb-markus.jpg" alt="Markus Wiedergrün, Geschäftsführer MDB Finance" loading="lazy" style="object-position:50% 10%" width="932" height="1400" decoding="async"><img class="review__brand" src="assets/clients/mdb.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-mdb-finance">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <div class="review__media"><img src="assets/reviews/mdb-markus.jpg" alt="Markus Wiedergrün, Geschäftsführer MDB Finance" loading="lazy" style="object-position:50% 22%" width="932" height="1400" decoding="async"><img class="review__brand" src="assets/clients/mdb.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-mdb-finance">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
           <blockquote>„Die Zusammenarbeit war von Anfang an äußerst angenehm, konstruktiv und auf Augenhöhe. <b>Das Resultat spiegelt unser Unternehmen und unsere Werte optimal wider.</b><span class="more"> Wir als MDB-Finance GmbH möchten uns herzlich bei Concrete für die hervorragende Arbeit an unserem Rebranding und neuen Markenauftritt bedanken. Die Zusammenarbeit war von Anfang an äußerst angenehm, konstruktiv und auf Augenhöhe. Besonders hervorheben möchten wir, dass sehr individuell auf unsere Wünsche und unsere Identität eingegangen wurde. Farben, Motive und Texte waren perfekt aufeinander abgestimmt, und auch in Momenten, in denen wir uns noch nicht zu 100 % wiedergefunden haben, wurde mit viel Geduld und Professionalität so lange weiterentwickelt, bis das Ergebnis genau unseren Vorstellungen entsprach. Das Resultat überzeugt uns nicht nur optisch, sondern spiegelt auch unser Unternehmen und unsere Werte optimal wider. Wir sind rundum zufrieden, sowohl mit dem Prozess als auch mit dem Endergebnis.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
           <figcaption>Markus Wiedergrün<small>Geschäftsführer · MDB-Finance GmbH</small></figcaption>
         </figure>
@@ -329,9 +349,9 @@
           <figcaption>Lennart Jörn<small>Gründer · Conlivo</small></figcaption>
         </figure>
 <figure class="review">
-          <div class="review__media"><img src="assets/cases/noey/gruender-opt.webp" alt="Die Gründer von NOEY Solutions" loading="lazy" style="object-position:50% 8%" width="1280" height="1920" decoding="async"><img class="review__brand" src="assets/clients/noey.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-noey">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <div class="review__media"><img src="assets/cases/noey/gruender-opt.webp" alt="Tobias Ferch und Timo Schuldt, Gründer NOEY Solutions" loading="lazy" style="object-position:50% 15%" width="1280" height="1920" decoding="async"><img class="review__brand" src="assets/clients/noey.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-noey">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
           <blockquote>„Als junges Unternehmen war Geschwindigkeit für uns entscheidend. <b>CONCRETE hat ein Angebot ausgearbeitet, das genau das ermöglicht: strukturiert, zielgerichtet und ohne Abstriche bei der Qualität.</b><span class="more"> Die Zusammenarbeit mit CONCRETE ist absolut zu empfehlen. Offene Kommunikation, Transparenz und ehrliches Feedback sind genau das, was wir uns von einem Partner gewünscht haben, und genau das haben wir bekommen. Da wir zuvor noch nie eine eigene Marke aufgebaut hatten, war die Zusammenarbeit für uns auch ein echter Lernprozess. Der wichtigste Take-away: Eine Marke ist weit mehr als ein Logo und ein paar Farben. Sie ist vor allem ein Gefühl, das transportiert wird. Der Prozess war von Anfang an durchdacht: Aus einem Fragebogen zu Geschäftsmodell, Kunden und Wettbewerb hat CONCRETE unsere Markenidentität entwickelt, im Design-Kickoff ging es dann explizit um Emotionen. Wie präzise unsere Vorstellungen getroffen und wie facettenreich das Ganze ausgearbeitet wurde, hat uns sehr gefreut. Auch bei Website und Bildentwicklung wurde eng mit uns kommuniziert, nichts ohne Rücksprache und Freigabe umgesetzt.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
-          <figcaption>Timo und Tobias Ferch<small>Gründer · NOEY Solutions</small></figcaption>
+          <figcaption>Tobias Ferch und Timo Schuldt<small>Gründer · NOEY Solutions</small></figcaption>
         </figure>
 <figure class="review">
           <div class="review__media"><img src="assets/cases/can-sort/jochen-lampert.jpg" alt="Jochen Lampert, Director General CA’N SORT" loading="lazy" style="object-position:50% 20%" width="1024" height="1539" decoding="async"><img class="review__brand" src="assets/clients/cansort.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-can-sort">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
@@ -339,12 +359,12 @@
           <figcaption>Jochen Lampert<small>CA’N SORT</small></figcaption>
         </figure>
 <figure class="review">
-          <div class="review__media"><img src="assets/cases/solit/daniel-mensing.jpg" alt="Daniel Mensing, Co-Founder SOLIT Marketing" loading="lazy" style="object-position:50% 16%" width="1024" height="1540" decoding="async"><img class="review__brand" src="assets/clients/solit.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-solit">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <div class="review__media"><img src="assets/cases/solit/daniel-mensing.jpg" alt="Daniel Mensing, Co-Founder SOLIT Marketing" loading="lazy" style="object-position:50% 30%" width="1024" height="1540" decoding="async"><img class="review__brand" src="assets/clients/solit.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-solit">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
           <blockquote>„Klar herausgearbeitete Positionierung, klasse Design, sehr gute Wiedererkennbarkeit. <b>Die Marke und das, was wir tun, wird leicht verstanden.</b><span class="more"> Wir haben mit Concrete eine komplett neue Agenturmarke entwickelt (=> SOLIT Marketing) , um uns strategisch neu auszurichten. Von der ersten Vorbesprechung bis zur Abnahme der Website verlief das Projekt hoch professionell und wir sind mit dem Ergebnis in vielerlei Hinsicht sehr zufrieden. Klar herausgearbeitete Positionierung, klasse Design, sehr gute Wiedererkennbarkeit und Differenzierung von Wettbewerbern. Die Marke und das was wir tun wird von Kundinnen und Kunden leicht verstanden. Wir sind extrem zufrieden.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
           <figcaption>Daniel Mensing<small>Geschäftsführer · SOLIT Marketing</small></figcaption>
         </figure>
 <figure class="review">
-          <div class="review__media"><img src="assets/cases/nextbed/ralph.jpg" alt="Ralph Röhr, Vertriebsleitung NextBed" loading="lazy" style="object-position:50% 15%" width="823" height="1200" decoding="async"><img class="review__brand" src="assets/clients/nextbed.webp" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-nextbed">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <div class="review__media"><img src="assets/reviews/ralph-portrait.webp" alt="Ralph Röhr, Vertriebsleitung NextBed" loading="lazy" style="object-position:50% 22%" width="624" height="790" decoding="async"><img class="review__brand" src="assets/clients/nextbed.webp" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-nextbed">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
           <blockquote>„Die Zusammenarbeit mit Euch war von Anfang bis Ende inspirierend und professionell. <b>Ihr habt es geschafft, unsere neue Marke NextBed mit kreativen Ideen und einer klaren Strategie perfekt zum Leben zu erwecken.</b><span class="more"> Wir sind mit dem Ergebnis mehr als zufrieden und können Concrete uneingeschränkt weiterempfehlen.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
           <figcaption>Ralph Röhr<small>Vertriebsleitung · NextBed</small></figcaption>
         </figure>
@@ -368,11 +388,7 @@
           <blockquote>„Besonders schätzen wir, wie viel Struktur sie in unsere Gedanken- und Ideenwelt gebracht haben. <b>Wir haben bei CONCRETE ein Gesamtpaket bekommen.</b><span class="more"> Das Team von CONCRETE hört zu, versteht einen wirklich und die Zusammenarbeit macht durchgehend Freude. Nachdem wir mehrere Agenturen in Hamburg im Pitch hatten, sind wir bei CONCRETE gelandet und wussten ziemlich schnell, dass wir dort richtig sind. Noch bevor wir uns final entschieden hatten, hat Wolfram uns in einem ausführlichen, aufgezeichneten Video transparent erklärt, welche Schritte realistisch anstehen, wie lange einzelne Phasen dauern und mit welchen Kosten wir rechnen müssen. Genau diese Offenheit war für uns entscheidend. Zum Start gab es Workshops zu Strategie, Zielgruppen und Marktpositionierung, darauf aufbauend wurden Logo, Look, Claim und die gesamte visuelle Welt gemeinsam entwickelt: Logo-Entwicklung, Farbwelt, Corporate Design, Website-Konzept, Präsentationsmaster, Farbauswahl für den Ladenbau, Fotomaterial für die Orderterminals. Wir bauen ein emotionales Produkt in einer schnellen Großstadt wie Hamburg auf, und genau dieses Gefühl hat die Agentur verstanden und in unserer Marke sichtbar gemacht.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
           <figcaption>Eleonora Piu<small>Gründerin · Little Big Pasta</small></figcaption>
         </figure>
-<figure class="review">
-          <div class="review__media"><img src="assets/reviews/kidsbert-anke.jpg" alt="Anke Reincke, Gründerin kidsbert" loading="lazy" style="object-position:50% 0%" width="1024" height="1024" decoding="async"><img class="review__brand" src="assets/clients/kidsbert.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"></div>
-          <blockquote>„Super Team! <b>Das Team war sehr geduldig mit uns, der Austausch stets flexibel und zielführend.</b><span class="more"> Super Team! Das Team hat für unser Startup ein Logo entwickelt. Wir sind mit dem Ergebnis 100% zufrieden. Die beiden waren sehr geduldig mit uns und der Austausch war stets flexibel und zielführend. Concrete ist eine Agentur, die ich definitiv weiterempfehlen würde. Danke! Liebe Grüße, Anke</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
-          <figcaption>Anke Reincke<small>Gründerin · Kidsbert</small></figcaption>
-        </figure>
+
 
 </div>
       </div>
@@ -384,7 +400,7 @@
 <section class="wsec wsec--rechts" data-screen-label="FAQ"><div class="container">
 <figure class="faq-bild rv-media"><img src="assets/team/wolfram-erstgespraech.jpg" alt="Wolfram Stratmann mit einem Buch in der Hand" width="1600" height="1064" loading="lazy" decoding="async"></figure>
 <h2 class="rv" style="margin-bottom:var(--s4);max-width:32ch">Fragen, die uns<br>immer wieder gestellt werden</h2>
-<div class="rv"><ul class="faql"><li>Bekommen wir in dieser Phase schon konkrete Seiten-Designs zu sehen?</li><li>Wie stellen wir sicher, dass die Marke auf Desktop, Tablet und Mobile gleich wirkt?</li><li>Wie eng arbeiten Designer und Entwickler hier wirklich zusammen?</li></ul><div class="pfeil-zeile" style="margin-top:var(--s4)"><svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg><a class="button" href="wissen">Mehr im Wissensbereich</a></div></div>
+<div class="rv"><ul class="faql"><li>Bekommen wir in dieser Phase schon konkrete Seiten-Designs zu sehen?</li><li>Wie stellen wir sicher, dass die Marke auf Desktop, Tablet und Mobile gleich wirkt?</li><li>Wie eng arbeiten Designer und Entwickler hier wirklich zusammen?</li></ul><p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p><div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div></div>
 </div></section>
 <section class="wsec" data-screen-label="Weiterfuehrend"><div class="container">
 <h2 class="rv" style="margin-bottom:var(--s4)">Mehr zum Thema Website</h2>
@@ -398,7 +414,7 @@
 </div>
 </div>
 </div></section>
-<div class="coral-wrap" id="anfrage" data-screen-label="Projekt anfragen">
+<div class="coral-wrap" id="anfrage" data-screen-label="Projekt besprechen">
     <div class="coral-block rv-block-r">
     <img class="tex-lap plx" data-plx="-14" src="assets/beton/beton-ink-alpha-quer.webp" alt="" aria-hidden="true" style="right:-2%;bottom:0;transform:translateY(46%);width:clamp(180px,22vw,380px)" width="1800" height="1014">
     <div class="container inquiry__head">
@@ -414,7 +430,7 @@
           <span class="vteaser__meta"><span>Das Erstgespräch, warum es uns so wichtig ist</span><span class="t">Video</span></span>
         </button>
         <div class="button-row" style="margin-top:clamp(32px,4vw,56px)">
-          <a class="button button--solid" href="erstgespraech">Projekt anfragen</a>
+          <a class="button button--solid" href="erstgespraech">Projekt besprechen</a>
           <a class="button" href="mailto:hallo@concrete-designs.de">E-Mail schreiben</a>
         </div>
       </div>
@@ -490,7 +506,7 @@
       <details class="footer-col" open>
         <summary class="footer-col__label"><span>Agentur</span><span class="footer-col__icon" aria-hidden="true"></span></summary>
         <ul class="footer-col__list">
-          <li><a href="./">Home</a></li><li><a href="projekte">Projekte</a></li><li><a href="situation-marke-nicht-mitgewachsen">Wo wir helfen können</a></li><li><a href="leistungen">Leistungen</a></li><li><a href="ueber-uns">Über CONCRETE</a></li><li><a href="fakten-zu-concrete-brandbuilding-gmbh">Fakten zu CONCRETE</a></li><li><a href="branding-designagentur-hamburg">Branding- &amp; Designagentur Hamburg</a></li><li><a href="branding-designagentur-frankfurt">Branding- &amp; Designagentur Frankfurt</a></li><li><a href="leistungen">Unser Handwerk</a></li><li><a href="phase-verstehen">Verstehen</a></li><li><a href="phase-definieren">Definieren</a></li><li><a href="phase-umsetzen">Umsetzen</a></li><li><a href="phase-begleiten">Begleiten</a></li><li><a href="erstgespraech">Projekt anfragen</a></li>
+          <li><a href="./">Home</a></li><li><a href="projekte">Projekte</a></li><li><a href="situation-marke-nicht-mitgewachsen">Wo wir helfen können</a></li><li><a href="leistungen">Leistungen</a></li><li><a href="ueber-uns">Über CONCRETE</a></li><li><a href="fakten-zu-concrete-brandbuilding-gmbh">Fakten zu CONCRETE</a></li><li><a href="branding-designagentur-hamburg">Branding- &amp; Designagentur Hamburg</a></li><li><a href="branding-designagentur-frankfurt">Branding- &amp; Designagentur Frankfurt</a></li><li><a href="leistungen">Unser Handwerk</a></li><li><a href="phase-verstehen">Verstehen</a></li><li><a href="phase-definieren">Definieren</a></li><li><a href="phase-umsetzen">Umsetzen</a></li><li><a href="phase-begleiten">Begleiten</a></li><li><a href="erstgespraech">Projekt besprechen</a></li>
         </ul>
       </details>
       </nav>
@@ -521,5 +537,6 @@ document.querySelectorAll('.website-project__media video').forEach(function(vide
   b.addEventListener("click",function(){liste.classList.add("offen");b.remove();});
 })();
 </script>
+<script src="galerie.js" defer></script>
 </body>
 </html>

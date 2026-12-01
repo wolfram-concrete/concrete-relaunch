@@ -234,13 +234,13 @@ def main() -> None:
 </div>
 <section class="knowledge-next" data-screen-label="Weiterlesen"><div class="container knowledge-next__grid">
   <span class="eyebrow">Weiterdenken</span>
-  <div class="knowledge-next__links"><a class="link-arrow" href="wissen">Alle FAQs</a><a class="link-arrow" href="leistungen">Unser Handwerk</a><a class="link-arrow" href="erstgespraech">Projekt anfragen</a></div>
+  <div class="knowledge-next__links"><a class="link-arrow" href="wissen">Alle FAQs</a><a class="link-arrow" href="leistungen">Unser Handwerk</a><a class="link-arrow" href="erstgespraech">Projekt besprechen</a></div>
 </div></section>
 <div class="coral-wrap" style="margin-top:clamp(48px,7vw,110px)" data-screen-label="Projekt anfragen">
   <div class="coral-block rv-block-r">
   <img class="tex-lap plx" data-plx="-14" src="assets/beton/beton-ink-alpha-quer.webp" alt="" aria-hidden="true" style="right:-2%;bottom:0;transform:translateY(46%);width:clamp(180px,22vw,380px)" width="1800" height="1014">
   <div class="container inquiry__head"><p class="eyebrow" style="color:rgba(23,21,19,.55)">Nächster Schritt</p><h2>Eure Frage geht tiefer?</h2></div>
-  <div class="container inquiry__grid"><div class="inquiry__media"><img src="assets/magazine/meeting.q.jpg" alt="Das CONCRETE-Team im Gespräch" loading="lazy" width="1400" height="931" decoding="async"></div><div class="inquiry__form"><p class="big-copy">Erzählt uns, was sich in eurem Unternehmen verändern soll. Wir klären gemeinsam, welche strategischen und gestalterischen Schritte dafür wirklich sinnvoll sind.</p><a class="button button--solid" href="erstgespraech" style="margin-top:var(--s4)">Projekt anfragen</a></div></div>
+  <div class="container inquiry__grid"><div class="inquiry__media"><img src="assets/magazine/meeting.q.jpg" alt="Das CONCRETE-Team im Gespräch" loading="lazy" width="1400" height="931" decoding="async"></div><div class="inquiry__form"><p class="big-copy">Erzählt uns, was sich in eurem Unternehmen verändern soll. Wir klären gemeinsam, welche strategischen und gestalterischen Schritte dafür wirklich sinnvoll sind.</p><a class="button button--solid" href="erstgespraech" style="margin-top:var(--s4)">Projekt besprechen</a></div></div>
   </div>
 </div>
 </main>'''

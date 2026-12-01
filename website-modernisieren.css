@@ -7,9 +7,9 @@
 .modern-service__modes article>span{font-family:"Arame";font-size:clamp(32px,4vw,58px);line-height:1;color:var(--ink);margin-bottom:clamp(42px,5vw,72px)}
 .modern-service__modes h2{font-size:clamp(25px,2vw,32px);line-height:1.05;margin:0 0 var(--s2);overflow-wrap:normal;word-break:normal;hyphens:none}
 .modern-service__modes p{margin:0 0 .75em;color:rgba(23,21,19,.68)}
-.modern-service__tech{margin-top:var(--s4);border-block:1px solid var(--rule)}
-.modern-service__tech summary{cursor:pointer;padding:18px 0;font-weight:700}
-.modern-service__tech p{padding-bottom:20px;max-width:68ch}
+.modern-service__tech{margin-top:var(--s4);background:var(--coral);color:var(--ink);border-radius:var(--radius-media);padding:clamp(24px,2.6vw,38px)}
+.modern-service__tech b{display:block;font-family:"Arame";font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.05;margin-bottom:clamp(14px,1.4vw,20px)}
+.modern-service__tech p{margin:0;max-width:none;color:rgba(23,21,19,.72)}
 .modern-service__related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule)}
 .modern-service__related a{display:flex;flex-direction:column;min-height:250px;padding:clamp(24px,3vw,42px);background:var(--paper);text-decoration:none;color:var(--ink)}
 .modern-service__related strong{font-family:"Arame";font-size:clamp(25px,2.8vw,40px);line-height:1.02;max-width:14ch}

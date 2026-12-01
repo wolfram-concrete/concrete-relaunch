@@ -319,7 +319,7 @@ def scan() -> list[str]:
                 'class="cta-avas"',
                 'assets/team/wolfram.jpg',
                 'assets/team/christian.jpg',
-                'Projekt anfragen',
+                'Projekt besprechen',
             }
             if any(part not in cta_markup for part in required_cta_parts):
                 findings.append(f"{page.name}: mobile navigation CTA content inconsistent")
