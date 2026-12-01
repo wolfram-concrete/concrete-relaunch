@@ -1,5 +1,15 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Package Design neu aufgebaut
+
+- Aufbau nach dem Muster von Corporate Design, bedeutet-Block im Zickzack,
+  Zitatmodul stoesst nach oben in die freie Flaeche.
+- Textbestand uebernommen und ausgebaut, 443 auf 810 Woerter.
+- Galerie aus sieben Packshots im Bildmodul (`galerie-pack/`).
+- Projektreferenzen sieben statt fuenf, Rezensionen zwoelf auf sechs.
+- Repariert: abgeschnittenes `</section>` im Rezensionsblock, doppelte
+  Linkzeile unter der Knopfreihe.
+
 ## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
 
 - Betontextur im Hero auf `clamp(340px,40vw,760px)`, Bildmodule liegen darueber
@@ -16,7 +26,8 @@
 
 - Aufbau nach dem Muster von Website Design: Hero mit Markenpfeil, Lead und
   zwei Buttons, Ziffern raus, Zitatmodul, FAQ mit Foto und Pfeil.
-- Textbestand vollstaendig uebernommen und ausgebaut, 502 auf 2.525 Woerter.
+- Textbestand vollstaendig uebernommen, 502 auf 520 Woerter im eigenen Seitentext;
+  der Rest des Zuwachses kommt aus den neuen Modulen, vor allem den Rezensionen.
 - Podcast-Hinweis kompakt in der Sektion „Warum ist Corporate Design wichtig".
 - Hero-Video: aus der NextBed-Bildmarke waechst das Kreisraster der
   Praesentation (Chart 66 bis 70), danach die Kissenkante mit der Typo von

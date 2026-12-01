@@ -1,5 +1,35 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Package Design neu aufgebaut
+
+**Aufbau.** Die Seite folgt dem Muster von Corporate Design und Website Design.
+Hero mit Markenpfeil, Lead und zwei Buttons. Der bedeutet-Block läuft im
+Zickzack: links Headline, Einleitung und Bullets, rechts um rund 280 Pixel
+nach unten versetzt die Headline „So wird die Verpackung Teil des
+Markensystems" mit dem Copytext. Darunter stößt das Zitatmodul nach oben in
+die freie Fläche, danach folgt rechtsbündig „Warum ist Package Design
+wichtig?". Der Textbestand ist vollständig übernommen und ausgebaut, von 443
+auf 810 Wörter im eigenen Seitentext.
+
+**Galerie im Bildmodul.** Sieben Packshots im Zweisekundentakt: CA’N SORT
+Weinbox, Noveltea auf den lila Podesten, Little Big Pasta Take-away-Boxen,
+The Moc Becher, Street Gourmet Foodtruck, Poodlewohl Futterbeutel,
+goSchneider Versandschachtel. Das goSchneider-Motiv hat oben und unten je 80
+Pixel orange Fläche angesetzt bekommen, spaltenweise aus der Randfarbe
+fortgeführt, damit die Schachtel kleiner im Rahmen sitzt.
+
+**Projektreferenzen.** Sieben statt fünf, The Moc und goSchneider dazu.
+
+**Rezensionen.** Von zwölf auf sechs gekürzt. goodBytz, MDB Finance, Conlivo,
+NOEY, SOLIT und SKNMETRICS haben kein Packaging-Projekt. Geblieben sind LINK,
+CA’N SORT, NextBed, Street Gourmet, mine mina und Little Big Pasta.
+
+**Zwei Fehler im Umbau.** Das Skript, das die Rezensionen aus Corporate Design
+kopiert hat, schnitt das schließende Tag zwei Zeichen zu früh ab. Dadurch
+blieb die Section offen, und FAQ, Knopfreihe und Abschluss lagen im DOM
+darin. Die Linkzeile „Teil von Phase 02“ unter der Knopfreihe war doppelt und
+ist raus.
+
 ## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
 
 **Betontextur im Hero.** Sie faehrt von `clamp(240px,30vw,520px)` auf
@@ -35,8 +65,9 @@ Bildmarke wird die Wortbildmarke. Gesamt 18,8 Sekunden, 1,0 Megabyte.
 Markenpfeil, Lead und zwei Buttons, danach Intro, Bildmotiv, Erklärteil,
 Zitatmodul, Projektreferenzen, Arbeitsweise, Google-Rezensionen, FAQ mit Foto
 und Pfeil, Knopfreihe, Abschluss. Die Ziffern 01 bis 04 sind raus. Der
-Textbestand ist vollständig übernommen und ausgebaut, von 502 auf 2.525 Wörter
-im Hauptteil. Das Zitat steht in Arame, der Block „Warum ist Corporate Design
+Textbestand ist vollständig übernommen, 502 auf 520 Wörter im eigenen Seitentext.
+Der Zuwachs auf der Seite kommt aus den Modulen, die dazugekommen sind, vor allem
+aus den Google-Rezensionen. Das Zitat steht in Arame, der Block „Warum ist Corporate Design
 wichtig" ist nach links eingerückt und sitzt bündig bei 693 Pixeln.
 
 **Podcast.** Der Hinweis auf die Folge steht in der Warum-Sektion, zwei
