@@ -52,6 +52,9 @@ def main():
         if f.startswith("_"): continue
         slug=f[:-5]
         h=io.open(f,encoding="utf-8").read()
+        # Der redaktionelle Bereich bringt seine strukturierten Daten selbst mit,
+        # erzeugt von tools/build-brand2030.py. Hier nichts anfassen.
+        if 'data-bereich="' in h: continue
         art=art_von(slug,h)
         t=re.search(r"<title>(.*?)</title>",h,re.S)
         h1=re.search(r"<h1[^>]*>(.*?)</h1>",h,re.S)
