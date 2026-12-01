@@ -19,7 +19,9 @@ FAQ-Akkordeon mit drei Antworten.
 **Bildmodul in der FAQ-Sektion.** Der Container beginnt bei der Hälfte des
 linken Randes statt am Satzspiegel, bei 1600 Pixeln Fensterbreite also bei 50
 statt 128. Er wächst über die volle Spaltenhöhe, dadurch läuft der Markenpfeil
-mit rund 155 Pixeln über das Bild. Gilt auf allen fünf Seiten mit diesem Modul.
+mit rund 155 Pixeln über das Bild. Gilt auf allen fünf Seiten mit diesem
+Modul. Auf Website modernisieren und der Situationsseite steht der
+Markenpfeil jetzt ebenfalls unter den Fragen.
 
 **Zwei Korrekturen im Bauen.** Die Headlines der neuen Spalten liefen in den
 Copytext, weil `.cols--third` Headlines am Umbrechen hindert. Und das

@@ -54,6 +54,9 @@
 @media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
 @media(max-width:860px){.wsec--rechts .container{display:block}}
 @media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4)}}
+.pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
+.pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.pfeil-band{height:auto;margin-top:var(--s4)}.pfeil-band .brand-arrow{position:static;transform:none;width:clamp(96px,22vw,160px);display:block}}
 .page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px)}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(36px,6.2vw,96px);line-height:.9;margin:0;max-width:18ch;font-kerning:normal}
@@ -246,6 +249,7 @@
 <details><summary>Was passiert mit unseren bestehenden Materialien?</summary><p>Wir sortieren, was weiterläuft und was ersetzt wird. Gedrucktes wird meist aufgebraucht, digitale Vorlagen tauschen wir zu einem Stichtag. Den Rollout planen wir so, dass ihr nicht alles gleichzeitig neu produzieren müsst.</p></details>
 </div>
 <p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p>
+<div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div>
 </div>
 </div></section>
 <div class="coral-wrap" style="margin-top:clamp(48px,7vw,110px)" data-screen-label="Projekt besprechen">

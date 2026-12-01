@@ -8,6 +8,8 @@
   Zitatmodul, Rezensionen und FAQ.
 - FAQ-Bildcontainer ragt links aus dem Grid und unterlappt den Markenpfeil,
   auf allen fuenf Seiten mit diesem Modul.
+- Markenpfeil in der FAQ-Sektion jetzt auch auf Website modernisieren und der
+  Situationsseite „Marke nicht mitgewachsen".
 
 ## 01.12.2026 – Fragenlisten verlinkt
 
