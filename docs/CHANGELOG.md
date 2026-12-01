@@ -1,5 +1,34 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Corporate Design neu aufgebaut
+
+**Aufbau.** Die Seite folgt jetzt dem Muster von Website Design: Hero mit
+Markenpfeil, Lead und zwei Buttons, danach Intro, Bildmotiv, Erklärteil,
+Zitatmodul, Projektreferenzen, Arbeitsweise, Google-Rezensionen, FAQ mit Foto
+und Pfeil, Knopfreihe, Abschluss. Die Ziffern 01 bis 04 sind raus. Der
+Textbestand ist vollständig übernommen und ausgebaut, von 502 auf 2.525 Wörter
+im Hauptteil. Das Zitat steht in Arame, der Block „Warum ist Corporate Design
+wichtig" ist nach links eingerückt und sitzt bündig bei 693 Pixeln.
+
+**Podcast.** Der Hinweis auf die Folge steht in der Warum-Sektion, zwei
+Zeilen und der Player. Vorher hatte er einen eigenen Abschnitt.
+
+**Hero-Video.** Aus der NextBed-Bildmarke wächst das Kreisraster der
+Markenpräsentation, Chart 66 bis 70: Schachbrett aus großen Kreisen und dem
+Kissenmodul dazwischen, nachgerechnet aus der Folie. Danach fährt die
+Kissenkante von Chart 62 mit der Typo „Grundform Kissenmodul" herein. 15
+Sekunden, 820 Kilobyte, Schleife. Drei vorherige Fassungen sind verworfen, sie
+hatten Bildfragmente aus den Figma-Screenshots und erfundene Flächen.
+
+**Projektreferenzen.** Acht Kacheln statt fünf, neu dazu Little Big Pasta,
+Immofolia und Conlivo. Immofolia zeigt das Hero-Motiv der Projektseite; das
+vorherige Key Visual hatte einen radialen Spot, der am Containerrand abbrach.
+Der Preflight lässt jetzt bis zu neun Referenzen zu.
+
+**Website Design.** Der Bildcontainer im Hero steht bündig mit der Oberlänge
+der rechten Headline. In den Leistungsseiten sind die Gedankenstriche in der
+Einleitung der Projektreferenzen durch Kommas ersetzt.
+
 ## 01.12.2026 – Galerie im Hero, neuer CTA-Wortlaut, Bildkorrekturen
 
 **Galerie im Bildcontainer.** Auf Website Design laufen jetzt sechs

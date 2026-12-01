@@ -1,5 +1,18 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Corporate Design neu aufgebaut
+
+- Aufbau nach dem Muster von Website Design: Hero mit Markenpfeil, Lead und
+  zwei Buttons, Ziffern raus, Zitatmodul, FAQ mit Foto und Pfeil.
+- Textbestand vollstaendig uebernommen und ausgebaut, 502 auf 2.525 Woerter.
+- Podcast-Hinweis kompakt in der Sektion „Warum ist Corporate Design wichtig".
+- Hero-Video: aus der NextBed-Bildmarke waechst das Kreisraster der
+  Praesentation (Chart 66 bis 70), danach die Kissenkante mit der Typo von
+  Chart 62. 15 Sekunden, 820 Kilobyte.
+- Projektreferenzen auf acht: Little Big Pasta, Immofolia und Conlivo dazu.
+  Immofolia mit dem Hero-Motiv der Projektseite. Preflight laesst neun zu.
+- Website Design: Bildcontainer buendig mit der Oberlaenge der Headline.
+
 ## 01.12.2026 – Galerie im Hero, Projekt besprechen, Bildkorrekturen
 
 - Website Design: Bildcontainer im Hero ist eine Galerie aus sechs
