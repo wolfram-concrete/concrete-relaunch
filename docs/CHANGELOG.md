@@ -1,5 +1,31 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
+
+**FAQ als Akkordeon.** Auf Corporate Design, Website Design und Package Design
+klappen die Fragen jetzt auf und zeigen eine Antwort. Sechs Antworten sind neu
+geschrieben, drei stammen aus dem „Kurz erklärt" der Wissensartikel. Wo ein
+Artikel existiert, steht darunter „Die ganze Antwort" als Link. Die Fragen
+stehen in Arame Regular bei 23 Pixeln, vorher Bold wie die Headline darüber.
+
+**Situationsseite „Marke nicht mitgewachsen".** Von 214 auf 584 Wörter ohne
+Rezensionen. Neu: „Was es kostet, wenn der Auftritt zurückbleibt" mit den
+Folgen in Vertrieb, Ausschreibungen, Recruiting und intern. „Was wir zuerst
+anschauen" mit den drei Orten und den Zeiträumen aus den Leistungsseiten.
+„Wann ein Rebranding nicht die Antwort ist" als Abgrenzung. Dazu das
+Zitatmodul, sechs Google-Rezensionen aus Rebranding-Projekten und ein
+FAQ-Akkordeon mit drei Antworten.
+
+**Bildmodul in der FAQ-Sektion.** Der Container beginnt bei der Hälfte des
+linken Randes statt am Satzspiegel, bei 1600 Pixeln Fensterbreite also bei 50
+statt 128. Er wächst über die volle Spaltenhöhe, dadurch läuft der Markenpfeil
+mit rund 155 Pixeln über das Bild. Gilt auf allen fünf Seiten mit diesem Modul.
+
+**Zwei Korrekturen im Bauen.** Die Headlines der neuen Spalten liefen in den
+Copytext, weil `.cols--third` Headlines am Umbrechen hindert. Und das
+Zitatmodul überdeckte die erste Headline, weil der Hochzug von Corporate Design
+stammt, wo darüber mehr Text steht.
+
 ## 01.12.2026 – Fragenlisten verlinkt
 
 **Was war.** In den Sektionen „Fragen, die uns immer wieder gestellt werden"

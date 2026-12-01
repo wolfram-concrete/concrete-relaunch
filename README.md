@@ -1,5 +1,14 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
+
+- FAQ als Akkordeon auf Corporate Design, Website Design, Package Design und
+  der Situationsseite; Fragen in Arame Regular, Antwort plus Artikel-Link.
+- Situationsseite „Marke nicht mitgewachsen" von 214 auf 584 Woerter, mit
+  Zitatmodul, Rezensionen und FAQ.
+- FAQ-Bildcontainer ragt links aus dem Grid und unterlappt den Markenpfeil,
+  auf allen fuenf Seiten mit diesem Modul.
+
 ## 01.12.2026 – Fragenlisten verlinkt
 
 - 24 Fragen auf 17 Seiten verlinken jetzt auf ihren Wissensartikel,
