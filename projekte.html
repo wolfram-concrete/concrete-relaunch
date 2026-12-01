@@ -23,8 +23,9 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=255">
+<link rel="stylesheet" href="site.css?v=256">
 <style>
+@media(min-width:701px){.situation-visual__frame{height:auto;aspect-ratio:16/9}}
 .page-head{padding-block:clamp(192px,28vw,400px) clamp(60px,7.5vw,108px);position:relative}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(40px,7.6vw,120px);line-height:.88;letter-spacing:0;margin:0;font-kerning:normal}
 .page-head p{margin:var(--s4) 0 0 var(--indent);max-width:60ch;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
@@ -169,11 +170,11 @@
       <div class="ph-body rv rv-d3"><p style="margin:0;max-width:40ch">Erhaltet einen Eindruck, wie sich eure Marke entwickeln kann.</p><a class="button button--solid" href="erstgespraech">Gespräch vereinbaren</a></div>
     </div>
   
-<img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" style="right:-3%;bottom:0;transform:translateY(40%);width:clamp(340px,40vw,760px);z-index:2" width="1800" height="1014">
+<img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" style="right:-3%;bottom:0;transform:translateY(calc(40% + var(--py,0) * 1px));width:clamp(340px,40vw,760px);z-index:2" width="1800" height="1014">
 </section>
 
-  <section class="reel-band rv-media" data-screen-label="Reel" aria-hidden="true" style="margin-bottom:clamp(32px,5vw,64px)">
-    <video data-lazy-autoplay data-src="assets/projects/agentur-reel-720-v2.mp4" muted loop playsinline preload="none" poster="assets/projects/agentur-reel-poster-opt.jpg" style="display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover"></video>
+  <section class="situation-visual" data-screen-label="Reel" aria-hidden="true" style="margin-bottom:clamp(32px,5vw,64px)">
+    <div class="situation-visual__frame rv-media"><video data-lazy-autoplay data-src="assets/projects/agentur-reel-720-v2.mp4" muted loop playsinline preload="none" poster="assets/projects/agentur-reel-poster-opt.jpg" width="1920" height="1080"></video></div>
   </section>
 
   <div class="fbar rv" data-screen-label="Filter">
@@ -334,7 +335,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=255"></script>
+<script src="site.js?v=256"></script>
 <script>
 (function(){
   // Kacheln zeilenweise (neueste zuerst) auf Spalten verteilen

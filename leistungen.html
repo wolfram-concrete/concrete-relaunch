@@ -23,8 +23,10 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=255">
+<link rel="stylesheet" href="site.css?v=256">
 <style>
+@media(min-width:701px){.situation-visual__frame{height:auto;aspect-ratio:16/9}}
+.situation-visual{margin-bottom:clamp(32px,5vw,64px)}
 .budget-teaser{border-top:1px solid var(--rule);padding-block:clamp(40px,5vw,80px)}
 .budget-teaser .inner{display:grid;grid-template-columns:minmax(160px,var(--indent)) 1fr;gap:var(--s3) clamp(24px,3vw,56px)}
 @media(max-width:820px){.budget-teaser .inner{grid-template-columns:1fr}}
@@ -242,6 +244,7 @@
 <p class="lead rv rv-d2">Von Strategie und Positionierung über Corporate Design und Website bis zur laufenden Markenführung: Wir verbinden Erfahrung, Präzision und Umsetzung. Vier Phasen geben Struktur, und wir steigen dort ein, wo ihr gerade steht.</p>
 </div>
 </section>
+<section class="situation-visual" data-screen-label="Bildmotiv"><div class="situation-visual__frame rv-media"><img class="plx" data-plx="7" src="assets/team/werte-individuell.jpg" alt="Wolfram, Christian und Daniel sehen gemeinsam Entwürfe am Tisch durch" loading="eager" width="1800" height="1350"></div></section>
 <section class="service-router" aria-labelledby="service-router-title" data-screen-label="Leistungs-Schnelleinstieg">
   <div class="container">
     <img class="service-router__texture" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014">
@@ -475,7 +478,7 @@
   </div>
 </footer>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=255"></script>
+<script src="site.js?v=256"></script>
 <script>
 (function(){
   var nav=document.querySelector(".phase-nav");if(!nav)return;
