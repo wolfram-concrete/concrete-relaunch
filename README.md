@@ -1,5 +1,12 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Fragenlisten verlinkt
+
+- 24 Fragen auf 17 Seiten verlinken jetzt auf ihren Wissensartikel,
+  erkennbar an dezenter Unterstreichung.
+- Von 130 Teaser-Fragen haben 27 einen Artikel; fuer 103 fehlen Antworten.
+- FAQPage-Schema bringt keine Rich Results mehr (Google, Mai 2026).
+
 ## 01.12.2026 – Standortseiten Hamburg und Frankfurt überarbeitet
 
 - Hero ohne Topline, mit Markenpfeil und zwei Buttons.

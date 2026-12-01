@@ -1,5 +1,29 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Fragenlisten verlinkt
+
+**Was war.** In den Sektionen „Fragen, die uns immer wieder gestellt werden"
+stehen auf 39 Seiten insgesamt 130 Fragen. Keine davon führte irgendwohin, nur
+der Sammelknopf verwies in den Wissensbereich.
+
+**Was jetzt gilt.** Jede Frage, zu der ein Wissensartikel existiert, verlinkt
+darauf. Das sind 24 Fragen auf 17 Seiten. Sie sind an einer dezenten
+Unterstreichung erkennbar, beim Überfahren wechseln sie auf Koralle. Alle
+Linkziele sind gegen die Dateien geprüft.
+
+**Warum nicht die Antworten auf die Leistungsseite.** Wenn dieselbe Antwort auf
+der Leistungsseite und im Artikel steht, konkurrieren beide um dieselbe Frage.
+Der Link mit der Frage als Ankertext stärkt stattdessen den Artikel.
+
+**Was offen bleibt.** Von den 130 Fragen haben 27 einen Artikel. Für die
+übrigen 103 gibt es keine Antwort, weder auf der Seite noch im Wissensbereich.
+Sie bleiben vorerst reine Teaser.
+
+**Zur Einordnung:** FAQPage-Schema ist dafür kein Argument mehr. Google
+beschränkte die FAQ-Rich-Results im August 2023 auf Behörden- und
+Gesundheitsseiten und zeigt sie laut Search Engine Journal seit dem 7. Mai 2026
+gar nicht mehr. Was zählt, ist sichtbarer Antworttext, den KI-Systeme zitieren.
+
 ## 01.12.2026 – Standortseiten Hamburg und Frankfurt überarbeitet
 
 **Hero.** Die Topline ist raus, der Markenpfeil steht zwischen Headline und
