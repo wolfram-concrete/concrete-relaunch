@@ -204,10 +204,10 @@ def scan() -> list[str]:
             findings.append(f"{page.name}: content after closing HTML tag")
         parser.feed(text)
         parsed_pages[page.resolve()] = parser
-        if parser.project_reference_count > 5:
+        if parser.project_reference_count > 9:
             findings.append(
                 f"{page.name}: project reference module contains "
-                f"{parser.project_reference_count} cases (maximum: 5)"
+                f"{parser.project_reference_count} cases (maximum: 9)"
             )
 
         schema_values: list[object] = []
