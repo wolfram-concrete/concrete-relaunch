@@ -1,5 +1,33 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Hamburg-Seite überarbeitet
+
+**Hero.** Die Topline ist raus, der Markenpfeil steht zwischen Headline und
+Copy, die CTAs heißen „Hamburger Projekte ansehen" und „Projekt besprechen",
+beide als Button. Darunter das Bildmodul in den üblichen Maßen, darin läuft
+das Agentur-Reel. Die Betontextur lappt darüber, die zweite aus dem alten
+Hero ist raus.
+
+**Trennlinien.** Die Linien zwischen den Sektionen liefen über die volle
+Fensterbreite, weil `.local-sec` einen `border-top` am Element trug. Jetzt
+zeichnen sie über ein Pseudoelement und enden am Satzspiegel. Unter dem
+Bildmodul entfällt die Linie.
+
+**Eyebrows und Headlines.** Über den Projekten heißt es jetzt „Ausgewählte
+Projekte für Hamburger Brands." statt „Substanz sichtbar gemacht." mit
+Eyebrow. Die Prozess-Sektion trägt „Unser Prozess: Klar in den Schritten.",
+ohne Eyebrow und ohne den zweiten Satz. Die Eyebrow über dem Videoteaser ist
+raus.
+
+**Standortblock.** Eyebrow mit Hausnummer, Headline „In Hamburg gegründet."
+Der Absatz nennt keine Namen mehr und endet bei den Teams, die mit dem
+Ergebnis arbeiten.
+
+**Raster.** Die Prozess-Sektion hat links 1,05 zu rechts 1 statt 0,8 zu 1,2,
+dadurch steht die Headline dreizeilig. Zwischen Copytext und Videoteaser
+liegen 70 Pixel. Die drei Signalkarten brechen alle zweizeilig, Schriftgrad
+von 30 auf 28 Pixel, Spaltenabstand von 60 auf 42.
+
 ## 01.12.2026 – Package Design neu aufgebaut
 
 **Aufbau.** Die Seite folgt dem Muster von Corporate Design und Website Design.

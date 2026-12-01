@@ -1,5 +1,15 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Hamburg-Seite überarbeitet
+
+- Hero ohne Topline, mit Markenpfeil und zwei Buttons.
+- Bildmodul unter dem Hero mit dem Agentur-Reel, Textur lappt darueber.
+- Trennlinien der `local-sec` am Satzspiegel statt ueber volle Breite.
+- Eyebrows raus, Projekt-Headline „Ausgewaehlte Projekte fuer Hamburger
+  Brands.", Prozess-Headline „Unser Prozess: Klar in den Schritten.".
+- Standortblock neu getextet, Headline „In Hamburg gegruendet.".
+- Prozessraster 1,05 zu 1, Signalkarten alle zweizeilig.
+
 ## 01.12.2026 – Package Design neu aufgebaut
 
 - Aufbau nach dem Muster von Corporate Design, bedeutet-Block im Zickzack,
