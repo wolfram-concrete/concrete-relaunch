@@ -1,5 +1,12 @@
 # CONCRETE Relaunch
 
+## 01.12.2026 – Bildergalerie startet im Sichtbereich
+
+- Galerie in Website Design und Package Design laeuft erst, wenn das Modul zu
+  einem Viertel im Bild ist, und pausiert beim Wegscrollen.
+- Alle Slides werden kurz nach dem Seitenaufruf vorgeladen, damit kein
+  Wechsel auf einen Download wartet.
+
 ## 01.12.2026 – Seitenkoepfe vereinheitlicht
 
 - 86 Heroes auf das Muster von Corporate Design gebracht: ohne Eyebrow, mit

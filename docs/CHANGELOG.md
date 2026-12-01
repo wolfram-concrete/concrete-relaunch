@@ -1,5 +1,19 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 01.12.2026 – Bildergalerie startet erst, wenn man sie sieht
+
+Die Galerie im Bildmodul von Website Design und Package Design lief ab dem
+Seitenaufruf. Nach zehn Sekunden stand sie am letzten Bild und blieb dort,
+wer erst dann hinunterscrollte, sah nie eine Bewegung. Dazu wurde jedes Bild
+erst geladen, wenn es an der Reihe war, deshalb hing jeder Wechsel an einem
+Download.
+
+Jetzt beginnt die Galerie, sobald sie zu einem Viertel im Bild ist, und hält
+an, wenn sie den Sichtbereich verlässt. Alle Bilder des Moduls werden 1,2
+Sekunden nach dem Laden der Seite geholt, der erste Wechsel wartet also auf
+nichts mehr. Am letzten Bild bleibt sie weiterhin stehen. Das Skript greift
+jetzt alle Galerien einer Seite statt nur der ersten.
+
 ## 01.12.2026 – Seitenköpfe vereinheitlicht
 
 **86 Heroes nach einem Muster.** Leistungs-, Branchen-, Phasen- und
