@@ -542,7 +542,10 @@ body.intro .site-header{transform:translateY(-110%) !important}
 .person__tex{position:absolute;left:0;right:0;bottom:0;height:52%;background:url("assets/beton/beton-coral-alpha-quer.webp") center/cover;mix-blend-mode:screen;opacity:.9;pointer-events:none}
 /* Der Grunge laeuft vom Foto in den Korallkasten weiter und ist dort schwarz. */
 .person__box{overflow:hidden}
-.person__box::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:url("assets/beton/beton-ink-alpha-quer.webp") center/cover;opacity:.42;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 38%);mask-image:linear-gradient(to bottom,transparent,#000 38%)}
+.person__box::before{content:"";position:absolute;bottom:0;height:52%;width:clamp(24px,3vw,48px);background:url("assets/beton/beton-ink-alpha-quer.webp") right bottom/cover;opacity:.85;pointer-events:none;z-index:0}
+.person--text-left .person__box::before{right:0;left:auto}
+.person--text-right .person__box::before{left:0;right:auto;background-position:left bottom}
+@media (max-width:900px){.person__box::before{display:none}}
 .person__box > *{position:relative;z-index:1}
 @media (max-width:900px){
   .person{grid-template-columns:1fr}
