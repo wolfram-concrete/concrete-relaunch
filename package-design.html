@@ -60,7 +60,7 @@
 .podcast-kompakt p{margin:0 0 var(--s2)}
 .podcast-kompakt .podcast-iframe{border-radius:12px;display:block}
 .voice-grid .plx{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
-@media(max-width:860px){.voice-grid .container{grid-template-columns:minmax(0,1fr)}.voice-grid .personal-voice--hoch{min-width:0}.voice-grid .personal-voice--hoch .stimme-media img{width:100%;height:100%;object-fit:cover}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
+@media(max-width:860px){.voice-grid .container{grid-template-columns:minmax(0,1fr)}.voice-grid .personal-voice--hoch{min-width:0}.voice-grid .personal-voice--hoch .stimme-media img{width:100%;height:100%;object-fit:cover}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0 0 var(--radius-media) var(--radius-media);overflow:hidden}.voice-grid .personal-voice--hoch .stimme-media{border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
 @media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
 .wsec--band{background:var(--paper-deep)}
 .wsec--band .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
@@ -215,7 +215,7 @@
 </div></section>
 <section class="reviews sec--line" data-screen-label="Google-Rezensionen">
     <div class="container">
-      <h2 class="reviews__title rv">Das sagen unsere Kunden<br>zu ihren Markenprojekten.</h2>
+      <h2 class="reviews__title rv">Das sagen unsere Kunden <br>zu ihren Markenprojekten.</h2>
       <div class="reviews__body">
       <div class="reviews__head rv">
         <span class="reviews__score">5,0 <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></span>

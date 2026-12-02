@@ -1064,12 +1064,13 @@ section.sec--line::before{content:"";position:absolute;top:0;height:1px;backgrou
   .page-head>.tex-lap{width:clamp(170px,46vw,280px)}
   /* Was in den Fensterrand laeuft, bleibt dort gerade: nur die Kante im Grid ist rund */
   .situation-visual .situation-visual__frame{border-radius:var(--radius-media) 0 0 var(--radius-media)}
-  /* Aktivierungsmodul: auf dem Telefon laeuft das Bild rechts in den Rand */
-  .coral-block .inquiry__media{border-radius:var(--radius-media) 0 0 var(--radius-media)}
   /* Zeilenabstand in den Fragen */
   .faq-akk summary,.local-sec summary{line-height:1.25}
   /* Keine Linie ueber dem Logo */
   .footer-legal{border-top:0}
+  /* Umbrueche fuer breite Spalten gelten auf dem Telefon nicht, der Text soll
+     die schmalen Zeilen fuellen */
+  main h1 br,main h2 br,main h3 br{display:none}
 }
 
 /* --- Handy: die fuenf Situationen stapeln sich wie die Kompetenzen,

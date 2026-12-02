@@ -1,5 +1,12 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Telefon, dritte Runde
+
+- Zitatmodul unten abgerundet, Foto buendig, keine Koralle mehr an den Ecken.
+- Aktivierungsmodul: links gerade, rechts rund (zweite Runde war gedreht).
+- Headlines ignorieren auf dem Telefon die gesetzten Umbrueche und fuellen
+  die Zeilen; vor jedem `<br>` in einer Headline steht jetzt ein Leerzeichen.
+
 ## 02.12.2026 – Telefon, zweite Runde
 
 - Randabfallende Bild- und Videocontainer sind nur an der Kante im Grid

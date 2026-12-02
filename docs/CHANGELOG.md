@@ -1,5 +1,23 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Telefon, dritte Runde
+
+**Zitatmodul.** Die korallfarbene Flaeche ist unten abgerundet, das Foto
+sitzt buendig darin. Vorher blitzte an den unteren Ecken Koralle hinter dem
+gerundeten Foto hervor. Oben bleibt die Flaeche eckig.
+
+**Aktivierungsmodul.** Die Rundung hatte ich in der zweiten Runde falsch
+herum gesetzt. Das Bild laeuft dort links in den Rand, also ist links gerade
+und rechts rund.
+
+**Headlines fuellen die Zeile.** Die Umbrueche, die fuer breite Spalten
+gesetzt sind, gelten auf dem Telefon nicht mehr. „Das sagen unsere Kunden zu
+ihren Markenprojekten." steht jetzt in zwei vollen Zeilen statt in drei
+angebrochenen. Dafuer steht vor jedem Umbruch in einer Headline ein
+Leerzeichen, 23 Stellen in 12 Dateien, sonst kleben die Woerter aneinander.
+Der Cookie-Hinweis behaelt seine Umbrueche, die Regel gilt nur im
+Seiteninhalt.
+
 ## 02.12.2026 – Telefon, zweite Runde
 
 **Kanten am Fensterrand.** Was rechts oder links in den Browserrand laeuft,
