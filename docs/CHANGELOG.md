@@ -1,5 +1,21 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
+
+**Foto auf der Erstgespraechsseite.** Der Ausschnitt stand mittig, dadurch war
+Christian auf dem Telefon links angeschnitten, Laptop und Bein fehlten.
+Der Fokus steht jetzt links am Bildrand (object-position 0 Prozent). Damit ist
+er ganz zu sehen, dazu Beistelltisch, Lampe und Buecher. Am Schreibtisch
+veraendert sich nichts: dort ist das Bildformat so breit wie der Container,
+senkrecht wird gar nicht beschnitten.
+
+**Geschaeftsfuehrermodule auf Ueber uns.** Zwischen Foto und Korallflaeche
+stand an den unteren Bildecken Papier, weil die Flaeche genau an der Unterkante
+des Fotos anfing und das Foto dort gerundet ist. Die Flaeche zieht sich jetzt um
+den Rundungsradius nach oben hinter das Foto, der Innenabstand oben waechst um
+denselben Wert. In den Rundungen steht damit Koralle. Gilt fuer Wolfram und
+Christian, unterhalb von 860 Pixeln. Am Schreibtisch bleibt das Modul, wie es war.
+
 ## 02.12.2026 – Fokuspunkt der Kundenportraits
 
 **Kopf im goldenen Schnitt.** Im Zitatmodul der Projektseiten sassen einige

@@ -1,5 +1,13 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
+
+- Erstgespraech: Das Foto von Christian steht links am Bildrand, auf dem Telefon
+  wird er nicht mehr angeschnitten.
+- Ueber uns: Die Korallflaeche der Geschaeftsfuehrermodule zieht sich hinter die
+  Rundung des Fotos, die Luecke an den unteren Bildecken ist weg.
+- Beides nur unterhalb von 860 Pixeln, am Schreibtisch unveraendert.
+
 ## 02.12.2026 – Fokuspunkt der Kundenportraits
 
 - Im Zitatmodul der Projektseiten liegt die Augenlinie bei 38 Prozent der

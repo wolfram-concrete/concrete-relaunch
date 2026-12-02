@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=263">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
 .people .person__media{aspect-ratio:1/1}
 .page-head .container{position:relative;z-index:3}
@@ -97,8 +97,10 @@
   /* gestapelt zeigt der Pfeil ins Leere */
   .method-grid .num::after{display:none}
   .person{display:flex;flex-direction:column;align-items:stretch}
-  .person .person__media{order:1;width:100%;aspect-ratio:1/1}
-  .person .person__box{order:2;width:100%;margin:0;padding:clamp(28px,8vw,44px) var(--pad)}
+  .person .person__media{order:1;width:100%;aspect-ratio:1/1;z-index:2}
+  /* Die Korallflaeche zieht sich hinter die Rundung des Fotos, damit an den
+     unteren Ecken Koralle steht statt Papier */
+  .person .person__box{order:2;width:100%;margin:calc(-1 * var(--radius-media)) 0 0;padding:calc(clamp(28px,8vw,44px) + var(--radius-media)) var(--pad) clamp(28px,8vw,44px);border-radius:0;z-index:1}
   .person__mail.button{width:100%;margin-top:var(--s1)}
 }
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
@@ -521,6 +523,6 @@
 <script src="network-mobile-order-v1.js"></script>
 <script src="network-motion-v1.js"></script>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=263"></script>
+<script src="site.js?v=264"></script>
 </body>
 </html>
