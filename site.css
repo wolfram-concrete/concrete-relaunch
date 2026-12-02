@@ -736,8 +736,10 @@ section.case-quote figcaption br{display:none}
 @media(max-width:820px){
 section.case-quote .container{display:block}
 section.case-quote figure::after{display:none}
-section.case-quote .qimg{width:100%;aspect-ratio:4/5;min-height:0;transform:none}
-section.case-quote figure{margin:0;padding:clamp(26px,7vw,40px) clamp(22px,6vw,32px)}
+section.case-quote .qimg{width:100%;aspect-ratio:6/5;min-height:0;transform:none;position:relative;z-index:2}
+/* Die korallfarbene Flaeche bleibt eckig und zieht sich hinter das Foto,
+   damit in dessen Rundungen Koralle steht */
+section.case-quote .container figure{margin:calc(-1 * var(--radius-media)) 0 0;padding:calc(clamp(26px,7vw,40px) + var(--radius-media)) clamp(22px,6vw,32px) clamp(26px,7vw,40px);border-radius:0;z-index:1}
 }
 section.case-quote .qtex{opacity:.55}
 section.case-quote figcaption{color:var(--case-ink,var(--ink));opacity:.72}

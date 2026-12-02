@@ -2,6 +2,11 @@
 
 ## 02.12.2026 – Telefon, dritte Runde
 
+**Kundenzitat auf den Projektseiten.** Das Foto war auf dem Telefon 437
+Pixel hoch, jetzt sind es 292, also zwei Drittel. Die korallfarbene Flaeche
+darunter ist eckig und liegt 12 Pixel hinter dem Foto, dadurch steht in
+dessen Rundungen Koralle statt Papier. Gilt auf allen 44 Projektseiten.
+
 **Zitatmodul.** Die korallfarbene Flaeche ist unten abgerundet, das Foto
 sitzt buendig darin. Vorher blitzte an den unteren Ecken Koralle hinter dem
 gerundeten Foto hervor. Oben bleibt die Flaeche eckig.

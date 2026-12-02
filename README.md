@@ -2,6 +2,9 @@
 
 ## 02.12.2026 – Telefon, dritte Runde
 
+- Kundenzitat auf den Projektseiten: Foto zwei Drittel so hoch, Korallflaeche
+  eckig und hinter dem Foto.
+
 - Zitatmodul unten abgerundet, Foto buendig, keine Koralle mehr an den Ecken.
 - Aktivierungsmodul: links gerade, rechts rund (zweite Runde war gedreht).
 - Headlines ignorieren auf dem Telefon die gesetzten Umbrueche und fuellen
