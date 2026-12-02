@@ -1,5 +1,17 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Sitemap und IndexNow nachgezogen
+
+Die Sitemap stand noch auf dem 28.11., obwohl seit dem 29.11. an fast jeder
+Seite gearbeitet wurde. `tools/update-sitemap.cjs` zieht das Datum aus dem
+letzten Commit je Datei, es war nach dem 28. nicht mehr gelaufen. Jetzt
+tragen alle 164 URLs den 01.12.2026, das Datum des Commits, der die
+Interpunktion aller Headlines gesetzt hat.
+
+IndexNow wurde mit denselben 164 URLs angestossen, die Schnittstelle
+antwortete mit 200. Neue Adressen sind seit der letzten Einreichung keine
+dazugekommen, in der Search Console ist also nichts einzeln anzumelden.
+
 ## 01.12.2026 – Bildergalerie startet erst, wenn man sie sieht
 
 Die Galerie im Bildmodul von Website Design und Package Design lief ab dem

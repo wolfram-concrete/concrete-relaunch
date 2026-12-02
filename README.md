@@ -1,5 +1,11 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Sitemap und IndexNow nachgezogen
+
+- Sitemap neu gebaut, alle 164 URLs tragen das Commit-Datum 01.12.2026.
+  Davor stand dort der 28.11., obwohl seitdem fast jede Seite geaendert wurde.
+- IndexNow mit allen 164 URLs angestossen, Antwort 200.
+
 ## 01.12.2026 – Bildergalerie startet im Sichtbereich
 
 - Galerie in Website Design und Package Design laeuft erst, wenn das Modul zu
