@@ -107,6 +107,22 @@
 @media(max-width:760px){.local-founders{grid-template-columns:1fr;width:min(100%,560px)}.founder-card__box{grid-template-columns:1fr}.founder-card__box h3{white-space:normal}.founder-card__media{aspect-ratio:3/2}}
 @media(max-width:620px){.local-hero h1{font-size:clamp(44px,14vw,66px)}.local-cases{column-count:1}.local-case:nth-child(n) .local-case__media{aspect-ratio:4/3}.cases-head{align-items:flex-start;flex-direction:column}.process-list li{grid-template-columns:54px 1fr}}
 @media(max-width:380px){.cases-head h2{font-size:30px}}
+@media(max-width:700px){
+.local-hero .tex-lap{right:-22%}
+/* Telefon: Sektionslinien weg, der Inhalt darueber endet schon mit einer Linie */
+.local-sec::before{display:none}
+/* Ziffer und Titel gleich gross und auf einer Oberlaenge */
+.process-list li{align-items:start}
+.process-list li:first-child{border-top:0}
+.process-list li::before{font-size:24px;line-height:1}
+.process-list b{line-height:1}
+/* Standort: Eyebrow ueber das Foto */
+.local-sec#team .local-people__copy{display:contents}
+.local-sec#team .local-people__copy>*{grid-column:1}
+.local-sec#team .local-people__copy>.eyebrow{order:-2;margin:0 0 var(--s3)}
+.local-sec#team .local-office{order:-1;margin-bottom:var(--s4)}
+}
+
 </style>
 <script src="consent-v10.js"></script>
 <script src="attribution-v3.js"></script>

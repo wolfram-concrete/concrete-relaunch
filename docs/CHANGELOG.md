@@ -1,5 +1,35 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Telefon, zweite Runde
+
+**Kanten am Fensterrand.** Was rechts oder links in den Browserrand laeuft,
+ist dort nicht mehr abgerundet: Der Videorahmen unter dem Hero hat die
+Rundung nur noch links, das Bild im Aktivierungsmodul nur noch links, die
+Kante am Rand bleibt gerade. Das ist jetzt die Regel fuer alle randabfallenden
+Bild- und Videocontainer.
+
+**Grunge weiter heraus.** Die korallfarbene Textur ragt auf dem Telefon rund
+80 Pixel ueber den Rand statt 12. Die Position steht dafuer im Stylesheet
+statt im Inline-Style der 83 Seiten.
+
+**Weniger Linien.** Auf den Standortseiten sind die Trennlinien der Sektionen
+auf dem Telefon aus, weil der Inhalt darueber schon mit einer Linie endet:
+ueber „Ausgewaehlte Projekte", ueber „Was wir miteinander verbinden", ueber
+„Unser Prozess" und ueber „Was ihr vor einer Zusammenarbeit wissen solltet".
+Die erste Zeile der Prozessliste hat ihre obere Linie verloren, direkt
+darueber endet der Video-Teaser. Im Footer faellt die Linie ueber dem Logo weg.
+
+**Prozessliste.** Ziffer und Titel stehen auf 24 Pixeln und auf einer
+Oberlaenge, vorher war die Ziffer 30 Pixel gross und sass tiefer.
+
+**Standortmodul.** „Schrammsweg 11 · Hamburg" steht jetzt ueber dem Foto, mit
+Abstand dazwischen.
+
+**Fragen.** Zeilenabstand von 1,6 auf 1,25.
+
+Alle 164 Seiten bei 390 Pixeln geprueft, kein Ueberlauf, keine
+Konsolenfehler.
+
 ## 02.12.2026 – Module auf dem Telefon geradegerückt
 
 **Headline passt sich der Breite an.** Auf dem Telefon lag jede Seitenheadline

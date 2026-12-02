@@ -1,5 +1,15 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Telefon, zweite Runde
+
+- Randabfallende Bild- und Videocontainer sind nur an der Kante im Grid
+  gerundet, am Fensterrand gerade.
+- Grunge ragt auf dem Telefon rund 80 statt 12 Pixel ueber den Rand.
+- Sektionslinien auf den Standortseiten, Linie ueber der Prozessliste und
+  Linie ueber dem Footer-Logo auf dem Telefon entfernt.
+- Prozessliste: Ziffer und Titel gleich gross, gleiche Oberlaenge.
+- Standortmodul: Eyebrow ueber dem Foto. FAQ-Zeilenabstand 1,25.
+
 ## 02.12.2026 – Mobile Module geradegerückt
 
 - Seitenheadline auf dem Telefon wird passend zur Breite berechnet (bis 12,5

@@ -218,6 +218,7 @@ body.intro .site-header{transform:translateY(-110%) !important}
 @media(prefers-reduced-motion:reduce){.rv,.rv-media,.rv-block-l,.rv-block-r{opacity:1;transform:none;transition:none}.rv-lines span{opacity:1;transform:none;transition:none}.mask-words .w>span{transform:none;transition:none}.fbar.rv .fchip,.fbar.rv .fchip,.ptile.rv .ptile__head,.ptile.rv .ptile__copy,.crefs a.rv .ctitle,.crefs a.rv em{opacity:1;transform:none;transition:none}.ptile.rv .ptile__media,.crefs a.rv .med{clip-path:none;transition:none}.plx{transform:none}}
 /* Beton-Layer, die Sektionsübergänge überlappen (sparsam) */
 .tex-lap{position:absolute;pointer-events:none;z-index:0}
+.page-head>.tex-lap{right:-3%}
 .vteaser{position:relative;display:flex;align-items:flex-start;gap:var(--s3);width:100%;margin-top:var(--s4);padding:14px 0;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;cursor:pointer;text-align:left}
 .vteaser__thumb{position:relative;flex:0 0 auto;width:clamp(150px,17vw,230px);overflow:hidden;background:var(--paper-deep);transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .vteaser__thumb img,.vteaser__thumb video,.vteaser__thumb iframe{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .8s ease}
@@ -1055,6 +1056,21 @@ section.sec--line::before{content:"";position:absolute;top:0;height:1px;backgrou
 @media(max-width:700px){.situation-visual__frame:has(video){height:auto;aspect-ratio:var(--vid-format,16/9)}
 /* Telefon: auch die Bildergalerie behaelt ihr Format, die Motive sind 16:10. */
 .situation-visual__frame:has(.gal){height:auto;aspect-ratio:16/10}}
+
+/* ===== Telefon: Module am Rand, Linien, Listen (Feedback 02.12.2026) ===== */
+@media(max-width:700px){
+  /* Grunge weiter aus dem Satzspiegel heraus */
+  .page-head>.tex-lap,.local-hero .tex-lap,.situation-visual .tex-lap{right:-22%}
+  .page-head>.tex-lap{width:clamp(170px,46vw,280px)}
+  /* Was in den Fensterrand laeuft, bleibt dort gerade: nur die Kante im Grid ist rund */
+  .situation-visual .situation-visual__frame{border-radius:var(--radius-media) 0 0 var(--radius-media)}
+  /* Aktivierungsmodul: auf dem Telefon laeuft das Bild rechts in den Rand */
+  .coral-block .inquiry__media{border-radius:var(--radius-media) 0 0 var(--radius-media)}
+  /* Zeilenabstand in den Fragen */
+  .faq-akk summary,.local-sec summary{line-height:1.25}
+  /* Keine Linie ueber dem Logo */
+  .footer-legal{border-top:0}
+}
 
 /* --- Handy: die fuenf Situationen stapeln sich wie die Kompetenzen,
    jede bleibt stehen und die naechste schiebt sich darueber --- */
