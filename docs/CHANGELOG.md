@@ -1,5 +1,20 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Kundenzitate zum Aufklappen
+
+**Weiterlesen im Zitatmodul.** Die Kundenzitate auf den Projektseiten zeigen
+zehn Zeilen. Darunter steht ein Knopf „Weiterlesen", der den Rest aufklappt,
+ein zweiter Klick schliesst ihn wieder. Die zehnte Zeile laeuft in einen
+Verlauf der jeweiligen Fallfarbe aus, damit zu sehen ist, dass der Text
+weitergeht. Die Zeilenhoehe wird im Browser gemessen, dadurch stimmt die
+Kappung bei jeder Schriftgroesse, auch nach dem Laden der Hausschrift und
+beim Drehen des Geraets. Der Knopf traegt aria-expanded und zeigt auf das
+Zitat, die Bedienung per Tastatur funktioniert. Ohne JavaScript bleibt das
+Zitat vollstaendig sichtbar.
+
+Auf dem Telefon bekommen 30 der 35 Zitate den Knopf, am Schreibtisch zwei.
+Geaendert sind site.css und site.js, die Projektseiten selbst nicht.
+
 ## 02.12.2026 – Telefon, dritte Runde
 
 **Kundenzitat auf den Projektseiten.** Das Foto war auf dem Telefon 437

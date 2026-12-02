@@ -824,3 +824,84 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Langes Kundenzitat auf den Projektseiten: Ueber zehn Zeilen wird gekappt und
+   bekommt einen Knopf, der den Rest aufklappt. Die Hoehe wird aus der
+   gemessenen Zeilenhoehe berechnet, damit jede Schriftgroesse passt. */
+(function(){
+  var ZEILEN = 10, lauf = 0;
+
+  function pfeil(){
+    return '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">'
+      + '<path d="M1.5 4L6 8.5L10.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
+  }
+
+  function grenze(zitat){
+    var zh = parseFloat(getComputedStyle(zitat).lineHeight);
+    if (!zh) zh = parseFloat(getComputedStyle(zitat).fontSize) * 1.55;
+    return Math.round(zh * ZEILEN);
+  }
+
+  function knopf(figur, zitat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "quote-mehr";
+    b.innerHTML = '<span>Weiterlesen</span>' + pfeil();
+    b.setAttribute("aria-expanded", "false");
+    if (!zitat.id) zitat.id = "zitat-" + (++lauf);
+    b.setAttribute("aria-controls", zitat.id);
+    b.addEventListener("click", function(){
+      var offen = figur.classList.toggle("rv--offen");
+      b.setAttribute("aria-expanded", offen ? "true" : "false");
+      b.firstChild.textContent = offen ? "Zuklappen" : "Weiterlesen";
+      if (offen){
+        zitat.style.maxHeight = zitat.scrollHeight + "px";
+      } else {
+        zitat.style.maxHeight = zitat.scrollHeight + "px";
+        void zitat.offsetHeight;
+        zitat.style.maxHeight = grenze(zitat) + "px";
+      }
+    });
+    zitat.addEventListener("transitionend", function(e){
+      if (e.propertyName === "max-height" && figur.classList.contains("rv--offen")) zitat.style.maxHeight = "none";
+    });
+    var cap = figur.querySelector("figcaption");
+    if (cap) figur.insertBefore(b, cap); else figur.appendChild(b);
+    return b;
+  }
+
+  function pruefen(){
+    var figuren = document.querySelectorAll("section.case-quote figure");
+    for (var i = 0; i < figuren.length; i++){
+      (function(figur){
+        var zitat = figur.querySelector("blockquote");
+        if (!zitat) return;
+        var offen = figur.classList.contains("rv--offen");
+        if (offen) return;
+        zitat.style.maxHeight = "none";
+        var g = grenze(zitat), voll = zitat.scrollHeight;
+        if (voll > g + 4){
+          if (!figur.classList.contains("rv--kappbar")){
+            figur.classList.add("rv--kappbar");
+            knopf(figur, zitat);
+          }
+          zitat.style.maxHeight = g + "px";
+        } else {
+          figur.classList.remove("rv--kappbar");
+          var alt = figur.querySelector(".quote-mehr");
+          if (alt) alt.remove();
+          zitat.style.maxHeight = "";
+        }
+      })(figuren[i]);
+    }
+  }
+
+  function start(){
+    if (!document.querySelector("section.case-quote figure blockquote")) return;
+    pruefen();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pruefen);
+    var t; addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(pruefen, 150); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

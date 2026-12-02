@@ -1,5 +1,13 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Kundenzitate zum Aufklappen
+
+- Kundenzitate auf den Projektseiten zeigen zehn Zeilen, darunter ein Knopf
+  „Weiterlesen", der den Rest aufklappt.
+- Die zehnte Zeile laeuft in einen Verlauf der Fallfarbe aus. Ohne JavaScript
+  bleibt das Zitat vollstaendig sichtbar.
+- Telefon: 30 von 35 Zitaten bekommen den Knopf, am Schreibtisch zwei.
+
 ## 02.12.2026 – Telefon, dritte Runde
 
 - Kundenzitat auf den Projektseiten: Foto zwei Drittel so hoch, Korallflaeche
