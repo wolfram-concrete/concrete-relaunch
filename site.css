@@ -1052,7 +1052,7 @@ section.sec--line::before{content:"";position:absolute;top:0;height:1px;backgrou
    Seiten .page-head h1 in ihrem eigenen <style> setzen und spaeter stehen. */
 @media(max-width:700px){.page-head.page-head h1{font-size:clamp(34px,11vw,52px);overflow-wrap:normal;hyphens:manual}}
 /* Telefon: Rahmen mit Video folgt dem Videoformat, sonst schneidet cover links und rechts ab. */
-@media(max-width:700px){.situation-visual__frame:has(video){height:auto;aspect-ratio:16/9}
+@media(max-width:700px){.situation-visual__frame:has(video){height:auto;aspect-ratio:var(--vid-format,16/9)}
 /* Telefon: auch die Bildergalerie behaelt ihr Format, die Motive sind 16:10. */
 .situation-visual__frame:has(.gal){height:auto;aspect-ratio:16/10}}
 

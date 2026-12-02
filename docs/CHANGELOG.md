@@ -13,9 +13,12 @@ wird mehr mitten durchgeschnitten. Auf Bildschirmen ueber 700 Pixeln bleibt
 alles wie bisher.
 
 **Video und Galerie im Bildmodul.** Der Rahmen war auf dem Telefon 320 Pixel
-hoch, das 16:9-Video wurde deshalb links und rechts um je rund 100 Pixel
-beschnitten. Rahmen mit Video folgen jetzt 16:9, Rahmen mit Bildergalerie
-16:10, dem Format der Motive.
+hoch, das Video wurde deshalb links und rechts um je rund 100 Pixel
+beschnitten. Jeder Rahmen traegt jetzt das Format seines Videos als
+`--vid-format` und folgt ihm auf dem Telefon: 16:9 auf Corporate Design,
+Projekte, Hamburg und Frankfurt, 16:10 auf Website modernisieren, wo das
+Video 1920 zu 1200 ist. Rahmen mit Bildergalerie folgen 16:10, dem Format
+der Motive.
 
 **Zitatmodul.** Die Spalte richtete sich nach der Breite des Portraits, nicht
 nach dem Fenster, dadurch liefen Zitat und Foto rechts aus dem Bild. Die
