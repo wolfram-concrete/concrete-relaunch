@@ -1,5 +1,25 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Fokuspunkt der Kundenportraits
+
+**Kopf im goldenen Schnitt.** Im Zitatmodul der Projektseiten sassen einige
+Gesichter unter der Bildmitte. Jetzt liegt die Augenlinie bei 38 Prozent der
+Containerhoehe. Jedes Portrait hat dafuer einen eigenen Wert.
+
+Gemessen habe ich mit der Vision-Bibliothek von macOS: Gesichtsrahmen und
+Augenposition je Foto, dazu die Kopfoberkante aus einer Personenmaske. Aus
+Bildformat, Ausschnittformat und diesen Werten ergibt sich die object-position.
+Eine Schranke haelt den Scheitel im Bild, damit enge Portraits oben nicht
+angeschnitten werden.
+
+Der Ausschnitt ist am Schreibtisch quadratisch und auf dem Telefon 6 zu 5.
+Deshalb traegt jede Seite zwei Werte, --quote-focus und --quote-focus-m. 29 der
+33 Portraits haben welche. Die vier Querformate werden senkrecht gar nicht
+beschnitten, dort wirkt der Wert nicht.
+
+Nachgesehen habe ich alle 33 Portraits als Kontaktbogen, mobil und am
+Schreibtisch, mit eingezeichneten Linien bei 38 und 50 Prozent.
+
 ## 02.12.2026 – Kundenzitate zum Aufklappen
 
 **Weiterlesen im Zitatmodul.** Die Kundenzitate auf den Projektseiten zeigen

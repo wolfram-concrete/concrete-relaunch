@@ -1,5 +1,14 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Fokuspunkt der Kundenportraits
+
+- Im Zitatmodul der Projektseiten liegt die Augenlinie bei 38 Prozent der
+  Containerhoehe, der Kopf steht ueber der Bildmitte.
+- Der Wert ist je Portrait gemessen, aus Gesichtsrahmen und Kopfoberkante, und
+  getrennt gesetzt fuer Schreibtisch (1:1) und Telefon (6:5).
+- 29 der 33 Portraits tragen --quote-focus und --quote-focus-m. Die vier
+  Querformate werden senkrecht nicht beschnitten.
+
 ## 02.12.2026 – Kundenzitate zum Aufklappen
 
 - Kundenzitate auf den Projektseiten zeigen zehn Zeilen, darunter ein Knopf
