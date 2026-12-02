@@ -148,6 +148,10 @@ def local_path(raw_url: str, page: Path, *, link: bool) -> tuple[Path | None, st
     raw_path = unquote(parsed.path)
     if not raw_path:
         return page if link else None, parsed.fragment
+    # Verweis auf ein Element im Dokument, etwa filter="url(#n)" in einem
+    # eingebetteten SVG. Das ist keine Datei und wird nicht geprueft.
+    if raw_path.startswith("#"):
+        return None, raw_path[1:]
     candidate = ROOT / raw_path.lstrip("/") if raw_path.startswith("/") else page.parent / raw_path
     if link:
         if raw_path.endswith("/"):
