@@ -1,5 +1,37 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 02.12.2026 – Module auf dem Telefon geradegerückt
+
+**Headline passt sich der Breite an.** Auf dem Telefon lag jede Seitenheadline
+bei 36 Pixeln, egal ob dort „Corporate Design" oder
+„Zielgruppen-, Markt- und Wettbewerberanalyse" stand. Die Groesse wird jetzt
+beim Laden berechnet: so gross wie moeglich, bis maximal 12,5 Prozent der
+Fensterbreite, aber nie so gross, dass ein Wort umbricht. Weiche Trennstellen
+im Text zaehlen dabei als erlaubter Umbruch. Corporate Design steht dadurch
+bei 49 Pixeln, die Hamburger Seite mit „Designagentur" bei 46, und kein Wort
+wird mehr mitten durchgeschnitten. Auf Bildschirmen ueber 700 Pixeln bleibt
+alles wie bisher.
+
+**Video und Galerie im Bildmodul.** Der Rahmen war auf dem Telefon 320 Pixel
+hoch, das 16:9-Video wurde deshalb links und rechts um je rund 100 Pixel
+beschnitten. Rahmen mit Video folgen jetzt 16:9, Rahmen mit Bildergalerie
+16:10, dem Format der Motive.
+
+**Zitatmodul.** Die Spalte richtete sich nach der Breite des Portraits, nicht
+nach dem Fenster, dadurch liefen Zitat und Foto rechts aus dem Bild. Die
+Spalte darf jetzt schmaler werden als ihr Inhalt, das Foto skaliert mit.
+
+**Bild ueber der FAQ.** Es ragte 10 Pixel nach links aus dem Satzspiegel und
+stand in einem Container, der 320 Pixel hoch blieb, auch wenn das Bild
+kleiner war. Jetzt sitzt es buendig und der Container endet mit dem Bild.
+
+**Markenpfeil in der FAQ** ist auf dem Telefon ausgeblendet, unter dem Knopf
+trug er nichts bei.
+
+Alle 164 Seiten bei 390 Pixeln Fensterbreite geprueft: kein horizontaler
+Ueberlauf, keine ueberlaufende Headline, keine Konsolenfehler. Cache-Buster
+v=260.
+
 ## 02.12.2026 – Sitemap und IndexNow nachgezogen
 
 Die Sitemap stand noch auf dem 28.11., obwohl seit dem 29.11. an fast jeder

@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=259">
+<link rel="stylesheet" href="site.css?v=260">
 <style>
 .page-head{padding-block:clamp(190px,22vw,330px) clamp(42px,5vw,72px)}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
@@ -64,10 +64,10 @@
 .wsec--rechts h2{font-size:clamp(24px,2.5vw,36px);max-width:none}
 .wsec--rechts .faq-bild{grid-column:1;grid-row:1/span 99;align-self:stretch;margin:0;margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad)) / 2);min-height:clamp(320px,38vw,620px);overflow:hidden;border-radius:var(--radius-media);background:var(--paper-deep)}
 .wsec--rechts .faq-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;display:block}
-@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4)}}
+@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4);margin-left:0;min-height:0}.wsec--rechts .faq-bild img{height:auto}}
 .pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
 .pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
-@media(max-width:860px){.pfeil-band{height:auto;margin-top:var(--s4)}.pfeil-band .brand-arrow{position:static;transform:none;width:clamp(96px,22vw,160px);display:block}}
+@media(max-width:860px){.pfeil-band{display:none}}
 .pfeil-zeile{display:flex;align-items:center;gap:var(--s4)}
 .pfeil-zeile .brand-arrow{width:clamp(72px,8vw,130px);flex:none}
 .themen-zeile{display:grid;grid-template-columns:clamp(96px,11vw,190px) minmax(0,1fr);align-items:start;gap:var(--s4) clamp(24px,4vw,64px)}
@@ -422,6 +422,6 @@ document.querySelectorAll('.website-project__media video').forEach(function(vide
   video.addEventListener('loadedmetadata',slowPlayback);
 });
 </script>
-<script src="site.js?v=259"></script>
+<script src="site.js?v=260"></script>
 </body>
 </html>

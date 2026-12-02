@@ -1,5 +1,13 @@
 # CONCRETE Relaunch
 
+## 02.12.2026 – Mobile Module geradegerückt
+
+- Seitenheadline auf dem Telefon wird passend zur Breite berechnet (bis 12,5
+  Prozent der Fensterbreite), ohne Wortumbruch. Logik in `site.js`.
+- Bildmodul: Rahmen mit Video 16:9, mit Galerie 16:10 statt fester Hoehe.
+- Zitatmodul, FAQ-Bild und Markenpfeil auf dem Telefon korrigiert.
+- Cache-Buster v=260.
+
 ## 02.12.2026 – Sitemap und IndexNow nachgezogen
 
 - Sitemap neu gebaut, alle 164 URLs tragen das Commit-Datum 01.12.2026.

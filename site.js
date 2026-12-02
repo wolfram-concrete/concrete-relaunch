@@ -761,3 +761,66 @@
     var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(layout,80);});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
   });
+
+/* Telefon: Seitenkopf so gross wie moeglich setzen, ohne dass ein Wort umbricht.
+   Kurze Titel wie "Corporate Design" werden so plakativ wie der Home-Hero,
+   lange wie "Designagentur" bekommen genau so viel, wie in eine Zeile passt.
+   Weiche Trennstellen im Text (&shy;) zaehlen als erlaubter Umbruch. */
+(function(){
+  var MIN = 30, MAX_VW = 0.125, MAX_PX = 58;
+  function teile(wort){
+    // an weichen Trennstellen und nach Bindestrichen darf der Browser umbrechen
+    var roh = wort.split(/\u00AD/), stuecke = [];
+    for (var i = 0; i < roh.length; i++) {
+      var teil = roh[i].split("-");
+      for (var j = 0; j < teil.length; j++) {
+        if (teil[j]) stuecke.push(j < teil.length - 1 ? teil[j] + "-" : teil[j]);
+      }
+    }
+    return stuecke.length ? stuecke : [wort];
+  }
+  function anpassen(){
+    var kopf = document.querySelectorAll(".page-head h1, .local-hero h1");
+    if (!kopf.length) return;
+    var schmal = window.innerWidth <= 700;
+    for (var i = 0; i < kopf.length; i++) {
+      var h = kopf[i];
+      h.style.fontSize = "";
+      h.style.overflowWrap = "";
+      h.style.hyphens = "";
+      if (!schmal) continue;
+      var worte = (h.textContent || "").split(/\s+/).filter(Boolean);
+      var breite = h.clientWidth;
+      if (!worte.length || !breite) continue;
+      var basis = parseFloat(getComputedStyle(h).fontSize);
+      var mess = document.createElement("span");
+      mess.setAttribute("aria-hidden", "true");
+      mess.style.cssText = "position:absolute;left:-9999px;top:0;white-space:nowrap;font:inherit;letter-spacing:inherit";
+      h.appendChild(mess);
+      var laengstes = 0;
+      for (var w = 0; w < worte.length; w++) {
+        var stuecke = teile(worte[w]);
+        for (var s = 0; s < stuecke.length; s++) {
+          mess.textContent = stuecke[s];
+          laengstes = Math.max(laengstes, mess.getBoundingClientRect().width);
+        }
+      }
+      h.removeChild(mess);
+      if (!laengstes) continue;
+      var moeglich = basis * (breite / laengstes);
+      var grenze = Math.min(window.innerWidth * MAX_VW, MAX_PX);
+      if (moeglich < MIN) {         // selbst klein gesetzt zu lang: sauber trennen lassen
+        h.style.hyphens = "auto";
+        h.style.overflowWrap = "break-word";
+      }
+      h.style.fontSize = Math.round(Math.max(MIN, Math.min(grenze, moeglich))) + "px";
+    }
+  }
+  function start(){
+    anpassen();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(anpassen);
+    var t; addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(anpassen, 120); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
