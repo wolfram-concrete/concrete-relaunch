@@ -1,5 +1,12 @@
 # CONCRETE Relaunch
 
+## 06.12.2026 – Agentur-Reel auf Corporate Design
+
+- Oberes Bildmodul auf Corporate Design zeigt das Agentur-Reel der
+  Projekteseite, `assets/projects/agentur-reel-720-v2.mp4`.
+- `cd-system.mp4` ist auf keiner Seite mehr eingebunden, die Datei bleibt
+  liegen.
+
 ## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
 
 - Erstgespraech: Das Foto von Christian steht links am Bildrand, auf dem Telefon

@@ -1,5 +1,16 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 06.12.2026 – Agentur-Reel auf Corporate Design
+
+**Oberes Bildmodul.** Auf Corporate Design läuft dort jetzt das Agentur-Reel,
+dasselbe Video wie oben auf der Projekteseite:
+`assets/projects/agentur-reel-720-v2.mp4` mit dem Poster
+`agentur-reel-poster-opt.jpg`. Das Modulformat bleibt unverändert, getauscht
+sind Quelle, Poster und die Beschriftung für Vorlesewerkzeuge.
+
+**NextBed-Logo-Animation.** `assets/website-projects/cd-system.mp4` ist damit
+auf keiner Seite mehr eingebunden. Die Datei und ihr Poster bleiben im Repo.
+
 ## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
 
 **Foto auf der Erstgespraechsseite.** Der Ausschnitt stand mittig, dadurch war
