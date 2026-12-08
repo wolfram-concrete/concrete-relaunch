@@ -6,6 +6,12 @@
   03 „Geht auch einzeln“ mit sechs Bausteinen und Ab-Preisen.
 - Die Kurzantwort nennt die Ab-Preise einzeln. Der Onepager stand faelschlich
   ab 1.950 Euro, er liegt ab 4.250 Euro.
+- Nach dem CD-Review korrigiert: Abschnitt 02 kuendigte „die drei folgenden
+  Beispiele“ an, danach standen sechs Bausteine. Der Satz nennt die Pakete jetzt
+  ohne Positionsangabe, im Text und im FAQ-Schema.
+- Dazu am Modul: Die Flaeche sitzt auf dem Satzspiegel, vorher endete sie 68
+  Pixel davor. Die Felder stehen nach Preis sortiert, Laufweite und Labelabstand
+  folgen `.paket-fakten dt`, mobil stehen zwei Spalten.
 - `tools/build-schema.py` nicht starten: Der Lauf loescht WebPage- und
   Service-Knoten und kuerzt Breadcrumbs.
 
