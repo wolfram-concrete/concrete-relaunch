@@ -106,8 +106,10 @@ def main():
             f"z.B. {lokale_quellen[:3]}"
         )
     for source,target in red.items():
-        if target!="/" and not os.path.exists(target+".html"):
-            fehler.append(f"Redirect {source}: Ziel {target} existiert nicht lokal")
+        # Ein Redirect darf auf einen Abschnitt einer Seite zeigen.
+        ziel=target.split("#",1)[0]
+        if ziel and ziel!="/" and not os.path.exists(ziel+".html"):
+            fehler.append(f"Redirect {source}: Ziel {ziel} existiert nicht lokal")
     # 8 Footer-Ankertexte
     idx=io.open("index.html",encoding="utf-8").read()
     for slug,label in BRANCHEN.items():

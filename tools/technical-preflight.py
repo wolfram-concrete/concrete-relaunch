@@ -21,8 +21,8 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_CACHE_VERSION = "264"
-EXPECTED_CASE_CACHE_VERSION = "264"
+EXPECTED_CACHE_VERSION = "265"
+EXPECTED_CASE_CACHE_VERSION = "265"
 CONSENT_SCRIPT = "consent-v10.js"
 ATTRIBUTION_SCRIPT = "attribution-v3.js"
 # Von Vercel zur Laufzeit ausgeliefert, liegt nicht im Repo.
@@ -186,8 +186,8 @@ def scan() -> list[str]:
         findings.append(f".vercelignore: missing deployment exclusion: {missing}")
 
     pages = sitemap_pages()
-    if len(pages) != 169:
-        findings.append(f"sitemap.xml: expected 169 URLs, found {len(pages)}")
+    if len(pages) != 156:
+        findings.append(f"sitemap.xml: expected 156 URLs, found {len(pages)}")
 
     parsed_pages: dict[Path, PageParser] = {}
     for page in pages:

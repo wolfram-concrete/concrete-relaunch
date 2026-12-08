@@ -45,6 +45,8 @@
 .knowledge-source a{color:var(--ink);font-weight:700}
 .knowledge-inline-link{display:flex;flex-wrap:wrap;gap:12px 28px}
 .knowledge-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:var(--s4)}
+/* Bleibt nur eine Karte uebrig, soll keine leere Rasterzelle als graue Flaeche stehen. */
+.knowledge-related:has(>:only-child){grid-template-columns:minmax(0,1fr)}
 .knowledge-related a{display:flex;flex-direction:column;min-height:190px;padding:24px;background:var(--paper);color:var(--ink);text-decoration:none}
 .knowledge-related strong{font-family:"Arame";font-size:clamp(21px,2.1vw,30px);line-height:1.05}
 .knowledge-related span{margin-top:auto;padding-top:var(--s3);color:var(--ink-60)}

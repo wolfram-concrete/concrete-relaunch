@@ -58,7 +58,8 @@ def gruppen_laden():
     h=io.open("wissen.html",encoding="utf-8").read()
     zu={}
     for m in re.finditer(r'<section class="faqg" data-screen-label="([^"]+)">(.*?)</section>',h,re.S):
-        links=re.findall(r'<li><a href="([a-z0-9-]+)"',m.group(2))
+        links=re.findall(r'<li><a href="([a-z0-9-]+)(?:#[a-z0-9-]+)?"',m.group(2))
+        links=list(dict.fromkeys(links))
         for s in links: zu[s]=links
     return zu
 
@@ -115,7 +116,9 @@ def main():
                '<div class="rv"><h2>Passt dazu</h2>\n<ul class="sym">%s</ul>\n%s</div>\n</div></section>'%(lis,extra))
         anker='\n<section class="sec" data-screen-label="Weiter">'
         if anker in h:
-            h=h.replace(anker,block+anker,1)
+            # Die Nummer zaehlt weiter, statt immer 03 zu sein.
+            nr=len(re.findall(r'<span class="num rv">',h[:h.index(anker)]))+1
+            h=h.replace(anker,block.replace('"num rv">03<','"num rv">%02d<'%nr)+anker,1)
         else:
             # Neuere Seiten tragen faq-deeper, Magazinartikel knowledge-next.
             m=(re.search(r'(<div class="faq-deeper__links rv">)(.*?)(</div>)',h,re.S)
