@@ -25,6 +25,8 @@ EXPECTED_CACHE_VERSION = "264"
 EXPECTED_CASE_CACHE_VERSION = "264"
 CONSENT_SCRIPT = "consent-v10.js"
 ATTRIBUTION_SCRIPT = "attribution-v3.js"
+# Von Vercel zur Laufzeit ausgeliefert, liegt nicht im Repo.
+RUNTIME_RESOURCES = ("/_vercel/",)
 LOCAL_HOSTS = {"concrete-designs.de", "www.concrete-designs.de"}
 URL_RE = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", re.I)
 JSON_LD_RE = re.compile(
@@ -378,6 +380,8 @@ def scan() -> list[str]:
                     findings.append(f"{page.name}: missing fragment target: {href}")
 
         for label, source in parser.resources:
+            if source.startswith(RUNTIME_RESOURCES):
+                continue
             target, _fragment = local_path(source, page, link=False)
             if target is not None and not target.is_file():
                 findings.append(f"{page.name}: missing local resource {label}: {source}")

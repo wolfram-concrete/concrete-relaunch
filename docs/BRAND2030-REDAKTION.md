@@ -51,6 +51,7 @@ Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht
 | `markenkommunikation-der-zukunft/website-ohne-navigation.html` | Eintrag 03, Gedankenspiel |
 | `markenkommunikation-der-zukunft-feed.xml` | RSS mit den drei Einträgen |
 | `brand2030.css` | das gesamte Aussehen des Bereichs |
+| `b30-zaehler-v1.js` | Zähler: zwei eigene Ereignisse für Vercel Web Analytics |
 
 ## Ein neuer Eintrag
 
@@ -169,10 +170,32 @@ in der Spalte „Wissen" an erster Stelle: **Markenkommunikation der Zukunft**, 
 `python3 tools/sync-footer.py`. Das Skript überspringt Seiten mit `data-bereich`, weil der
 Bereich seinen eigenen schmalen Fuß trägt.
 
+## Der Zähler
+
+Der Zähler läuft nur auf den fünf Bereichsseiten. Sie laden zwei
+Skripte: `/_vercel/insights/script.js` liefert Vercel zur Laufzeit aus und zählt die
+Seitenaufrufe mit Herkunft, Land und Gerät. `/b30-zaehler-v1.js` meldet zwei eigene
+Ereignisse:
+
+| Ereignis | Wann | Daten |
+| --- | --- | --- |
+| `beitrag gelesen` | `.w-echo` am Textende war zu 60 Prozent im Bild | `seite` |
+| `weiter im bereich` | Klick auf einen anderen Eintrag des Bereichs | `von`, `nach` |
+
+Das Register und die Reihe haben kein `.w-echo`, dort fällt das erste Ereignis also weg.
+Eine neue Eintragsseite braucht nichts weiter als die beiden Skript-Zeilen im Kopf und das
+`.w-echo` am Ende des Artikels.
+
+Die Messung ist cookiefrei und läuft deshalb ohne Einwilligung, anders als Google Analytics
+hinter `consent-v10.js`. Sie steht in der Datenschutzerklärung in Abschnitt 5.
+
+Ablesen im Vercel-Dashboard unter Analytics, gefiltert auf den Pfad
+`/markenkommunikation-der-zukunft`. Daten kommen erst, wenn Web Analytics im Projekt
+eingeschaltet ist. Eigene Ereignisse zählt Vercel ab dem Pro-Tarif.
+
 ## Was noch nicht gebaut ist
 
 - Der Bereich bekommt keinen Hauptmenüpunkt. Der Footer-Eintrag unter „Wissen" steht seit
   7.12.2026, seit 8.12.2026 an erster Stelle.
-- Ein Zähler für den Bereich. Vercel Web Analytics ist im Projekt noch nicht eingeschaltet.
 - Ein eigenes Zeichen für den Bereich. Bisher gibt es nur die Wortmarke als Schriftzug.
 - Die Übersichtsseite aus den beiden freigegebenen Über-Texten.

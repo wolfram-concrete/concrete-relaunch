@@ -22,6 +22,12 @@ Redaktionsbereiche am `data-bereich` im Body: dort kein `site.js`, kein Agentur-
 Hauptnavigation, Pfade absolut. `sync-footer.py` ueberspringt sie. Der Vorschau-Server
 bevorzugt wie Vercel die Datei vor dem gleichnamigen Ordner.
 
+**Zaehler.** Die fuenf Bereichsseiten laden Vercel Web Analytics und `b30-zaehler-v1.js`
+mit zwei eigenen Ereignissen: `beitrag gelesen`, wenn das Textende im Bild war, und
+`weiter im bereich` beim Klick auf einen anderen Eintrag. Cookiefrei, also ohne Einwilligung,
+dafuer neu in der Datenschutzerklaerung in Abschnitt 5. Der Preflight ueberspringt
+Ressourcen unter `/_vercel/`, die Vercel erst zur Laufzeit ausliefert.
+
 **Kleines.** Die Bereichsseiten tragen jetzt ein Bedienelement fuer die Cookie-Einstellungen
 im Fuss. `brand2030.css` steht auf `?v=10`.
 
