@@ -1,5 +1,14 @@
 # CONCRETE Relaunch
 
+## 08.12.2026 – Einzelne Bausteine auf der Preisseite
+
+- „Was kostet ein Marken-Setup bei euch?“ hat vor dem Markenstart den Abschnitt
+  03 „Geht auch einzeln“ mit sechs Bausteinen und Ab-Preisen.
+- Die Kurzantwort nennt die Ab-Preise einzeln. Der Onepager stand faelschlich
+  ab 1.950 Euro, er liegt ab 4.250 Euro.
+- `tools/build-schema.py` nicht starten: Der Lauf loescht WebPage- und
+  Service-Knoten und kuerzt Breadcrumbs.
+
 ## 06.12.2026 – Agentur-Reel auf Corporate Design
 
 - Oberes Bildmodul auf Corporate Design zeigt das Agentur-Reel der

@@ -32,6 +32,32 @@ den Wegfall einen Kontextlink verloren haben, bekommen einen neuen:
 `was-kostet-eine-veraltete-website` von `/website-relaunch-oder-modernisierung` und
 `koennen-wir-unsere-eigenen-ideen-und-vorlieben-im-branding-prozess-einbringen` von
 `/was-passiert-wenn-uns-mehrere-designrouten-gefallen`.
+## 08.12.2026 – Einzelne Bausteine auf der Preisseite
+
+**Eigener Abschnitt vor dem Markenstart.** Auf der Seite „Was kostet ein
+Marken-Setup bei euch?“ standen die Einzelbausteine nur als Nebensatz am Ende
+der Kurzantwort. Danach kamen vier Absaetze Fliesstext und die drei Pakete mit
+ihren Budgetfeldern, optisch gewannen die 20.000 Euro. Jetzt steht vor dem
+Markenstart der Abschnitt 03 „Geht auch einzeln“ mit sechs Bausteinen und ihren
+Ab-Preisen: Markenstrategie 2.950, Namensentwicklung 1.950, Logoentwicklung
+1.950, Brandvision 9.500, Onepager 4.250, Website mit 8 bis 12 Seiten 9.450.
+Die Felder nutzen dieselbe Sprache wie die Budgetangaben der Pakete, Flaeche auf
+paper-deep, Label in Koralle, Zahl in Arame, zwei Pixel Fuge. Die Nummern der
+folgenden Abschnitte ruecken auf, aus 03 Markenstart wird 04.
+
+**Kurzantwort mit Zahlen.** Sie nennt jetzt jeden Ab-Preis einzeln.
+Der alte Satz liess den Onepager ab 1.950 Euro erscheinen,
+er liegt laut fakten.yaml ab 4.250 Euro. Das FAQ-Schema traegt denselben Satz.
+
+Alle Zahlen aus `~/.claude/concrete-design/geschaeft/fakten.yaml`, Abschnitt
+`preise`. Geaendert ist nur diese eine Seite, der Cache-Buster bleibt auf 264,
+weil site.css unveraendert ist.
+
+**Befund nebenbei:** `tools/build-schema.py` beschaedigt beim Lauf bestehende
+Seiten. Es loescht den WebPage- und den Service-Knoten und kuerzt Breadcrumbs
+von drei auf zwei Stufen, nachgewiesen an corporate-design.html. Der Lauf wurde
+zurueckgenommen, das Schema dieser Seite ist von Hand nachgezogen. Das Skript
+sollte geprueft werden, bevor es jemand wieder startet.
 
 ## 08.12.2026 – BRAND 2030 geht live, Adressen nach Suchbegriffen
 
@@ -826,7 +852,6 @@ Unter 900 Pixeln gilt jetzt nur noch das Seitenverhältnis.
 Praxis-Ticker läuft nach links, also mit der Leserichtung.
 
 Cache-Buster v=211.
-
 
 ## 28.11.2026 – Projektjahre, Kundengrößen korrigiert, Alt-Texte
 
@@ -1635,18 +1660,15 @@ Mausklicks getestet. Cache-Buster auf v=202.
 
 - `medium-v2.mp4` von 55,7 MB auf 38,5 MB reduziert, bei unverändertem 1920×1080-Format und 46,6 Sekunden Laufzeit. Damit bleibt die Datei unter GitHubs empfohlener 50-MB-Grenze.
 
-
 ## 17.09.2026 – PARQ-Galerie: ruhige Slider und kompakter Screencast
 
 - Die vier PARQ-Styleguide-Module wechseln jetzt automatisch als seitlicher Durchlauf von rechts nach links, ohne sichtbare Steuerungselemente. Reduced Motion und Sichtbarkeit bleiben berücksichtigt.
 - Der Website-Screencast sitzt nach dem großen Galerie-Einstieg rechts in einem kleineren Container; die zusätzliche Textbeschriftung wurde entfernt.
 
-
 ## 17.09.2026 – Website-Screencasts erneut aktualisiert
 
 - Die neu abgelegten Website-Videos für PARQ Energy, System 360, medium, LINK, BGF+, NOEY, Conlivo, Banijay, MDB Finance, CA’N SORT und goSchneider in allen Case- und Leistungsdetailseiten ersetzt.
 - Bestehende Poster, Lazy-Loading-Logik und stumme Endlosschleifen beibehalten; die neuen Dateien liegen unter den bisher verknüpften Pfaden.
-
 
 ## 17.09.2026 – PARQ Energy: Vertrauen als Marke für Solarpark-Projekte
 
@@ -1654,7 +1676,6 @@ Mausklicks getestet. Cache-Buster auf v=202.
 - Galerie um einzelne Mockups, vier rotierende Styleguide-Slider und den Website-Screencast ergänzt. Der Screencast startet erst bei Sekunde 2.
 - PARQ Energy auf Position 4 der Projektübersicht gesetzt und in Mega-Menü, „Weitere Projekte“-Karussells sowie passende Strategie-, Corporate-Design-, Bildwelt-, Kommunikations- und Textreferenzen verankert.
 - Sitemap, README und technischer Preflight auf 136 Seiten aktualisiert.
-
 
 ## 17.09.2026 – Schwarmmotiv als großer Galerie-Einstieg
 
@@ -3597,7 +3618,6 @@ Mausklicks getestet. Cache-Buster auf v=202.
 
 Cache-Buster `site.css`/`site.js` auf `v=113`.
 
-
 ## 08.09.2026 – Case-Module ausgerollt, zwei neue Case-Seiten, Karussell mit Shootingfotos
 
 ### Case-Module „Die Herausforderung“ und „Ergebnis der Veränderung“
@@ -3693,7 +3713,6 @@ Cache-Buster `site.css`/`site.js` auf `v=67`.
   SKNMETRICS, mdb finance; Finaplus-Material nur klein (700–1800 px).
 
 Cache-Buster `site.css`/`site.js` auf `v=75`.
-
 
 ## 07.09.2026 – Logoband mit 54 Marken, Header in Papier, Hero-Ausrichtung
 
@@ -3825,14 +3844,12 @@ Cache-Buster `site.css`/`site.js` auf `v=75`.
 
 Cache-Buster `site.css`/`site.js` auf `v=31`.
 
-
 ## 04.09.2026 – Claude-Design-Export als zweite Struktur unter `website/`
 
 Der in Claude Design gebaute Relaunch (80 Seiten, Magazin-Look) liegt jetzt
 neben dem WordPress-Export im Repository, ohne den Bestand anzufassen.
 Details, Änderungen gegenüber dem Export und Prüfstand: `website/README.md`.
 Der Prototyp unter `konzept/` bleibt als Konzeptionsstand erhalten.
-
 
 ## 30.08.2026 – Footer als vollständiger Seitenindex
 
@@ -3885,7 +3902,6 @@ aufbauen, im Footer nur die Wortmarke ohne den Zusatz „Brandbuilding“.
 internen Links. Tastatur: Label am Desktop nicht fokussierbar, im schmalen
 Raster mit Enter bedienbar. Klick auf ein Label am Desktop schließt die
 Spalte nicht.
-
 
 ## 29.08.2026 – Versuch: Referenz André Cândido, Schrifttausch, Case-Wand
 
