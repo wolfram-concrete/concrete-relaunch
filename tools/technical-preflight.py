@@ -184,8 +184,8 @@ def scan() -> list[str]:
         findings.append(f".vercelignore: missing deployment exclusion: {missing}")
 
     pages = sitemap_pages()
-    if len(pages) != 164:
-        findings.append(f"sitemap.xml: expected 164 URLs, found {len(pages)}")
+    if len(pages) != 169:
+        findings.append(f"sitemap.xml: expected 169 URLs, found {len(pages)}")
 
     parsed_pages: dict[Path, PageParser] = {}
     for page in pages:
@@ -261,6 +261,8 @@ def scan() -> list[str]:
         expected_cache_version = (
             EXPECTED_CASE_CACHE_VERSION if page.name.startswith("case-") else EXPECTED_CACHE_VERSION
         )
+        if re.search(r'<body[^>]*\bdata-bereich=', text):
+            js_versions = js_versions or {expected_cache_version}
         if css_versions != {expected_cache_version} or js_versions != {expected_cache_version}:
             findings.append(
                 f"{page.name}: cache version mismatch css={sorted(css_versions)} js={sorted(js_versions)}"
@@ -279,8 +281,12 @@ def scan() -> list[str]:
         )
         if "Fabian Lampert" in attribution_text:
             findings.append(f"{page.name}: incorrect CA’N SORT quote attribution")
-        consent_tag = f'<script src="{CONSENT_SCRIPT}"></script>'
-        attribution_tag = f'<script src="{ATTRIBUTION_SCRIPT}"></script>'
+        # Redaktionsbereiche (data-bereich) tragen eigenes Layout: kein site.js,
+        # kein Agentur-Fuss, keine Hauptnavigation. Pfade dort absolut.
+        is_area = re.search(r'<body[^>]*\bdata-bereich=', text) is not None
+        prefix = "/" if is_area else ""
+        consent_tag = f'<script src="{prefix}{CONSENT_SCRIPT}"></script>'
+        attribution_tag = f'<script src="{prefix}{ATTRIBUTION_SCRIPT}"></script>'
         if text.count(consent_tag) != 1:
             findings.append(f"{page.name}: consent manager missing or duplicated")
         else:
@@ -307,7 +313,7 @@ def scan() -> list[str]:
         if text.count('data-consent-manage') < 1:
             findings.append(f"{page.name}: cookie settings control missing")
         # Das Sortlist-Badge liegt seit 27.11.2026 lokal, es laedt nichts von Sortlist nach.
-        if text.count('src="assets/partners/sortlist-trusted-partner.svg"') != 1:
+        if not is_area and text.count('src="assets/partners/sortlist-trusted-partner.svg"') != 1:
             findings.append(f"{page.name}: Sortlist badge missing or duplicated")
         if 'sortlist.de/api/badge-embed' in text or '<script src="https://www.sortlist.de/' in text:
             findings.append(f"{page.name}: Sortlist badge loads from third party")
@@ -316,7 +322,8 @@ def scan() -> list[str]:
             r'<a class="mobile-nav__cta"[^>]*>.*?</a>', text, flags=re.S
         )
         if mobile_cta is None:
-            findings.append(f"{page.name}: mobile navigation CTA missing or inconsistent")
+            if not is_area:
+                findings.append(f"{page.name}: mobile navigation CTA missing or inconsistent")
         else:
             cta_markup = mobile_cta.group(0)
             required_cta_parts = {
@@ -329,7 +336,8 @@ def scan() -> list[str]:
                 findings.append(f"{page.name}: mobile navigation CTA content inconsistent")
 
         if text.count('class="footer-awards"') != 1:
-            findings.append(f"{page.name}: footer awards missing or duplicated")
+            if not is_area:
+                findings.append(f"{page.name}: footer awards missing or duplicated")
         else:
             required_awards = {
                 'assets/awards/concrete-awards-2026.png',
@@ -350,7 +358,7 @@ def scan() -> list[str]:
             'https://www.designmadeingermany.de/verzeichnis/agenturen/#37172',
             'https://www.sortlist.de/agency/concrete-brandbuilding',
         }
-        if any(part not in text for part in required_partners):
+        if not is_area and any(part not in text for part in required_partners):
             findings.append(f"{page.name}: footer partner content inconsistent")
 
     for page, parser in parsed_pages.items():

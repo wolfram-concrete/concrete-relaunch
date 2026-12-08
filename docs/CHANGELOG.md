@@ -1,5 +1,27 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 08.12.2026 – BRAND 2030 geht live, Adressen nach Suchbegriffen
+
+**Neue Adressen.** Der Eigentitel BRAND 2030 war als Adresse ungeeignet, weil danach
+niemand sucht. Der Bereich liegt jetzt unter `/marken-der-zukunft`, die Reihe unter
+`/marken-der-zukunft/website-der-zukunft`, die drei Eintraege darunter mit je einem
+Suchbegriff als Dateiname. Adresse, Title-Tag und die neue Topline `w-label--thema` sagen
+denselben Begriff, die `h1` bleibt redaktionell. Die alten fuenf Adressen leiten per 301
+weiter, in `tools/redirects.json` und `vercel.json`.
+
+**Livegang.** `noindex,nofollow` ist raus, die fuenf Seiten stehen in `sitemap.xml`
+(jetzt 169 URLs), der RSS-Feed heisst `marken-der-zukunft-feed.xml` und fuehrt die drei
+Eintraege. Der Footer-Eintrag unter „Wissen" heisst **Marken der Zukunft** und steht an
+erster Stelle.
+
+**Werkzeuge.** Preflight und Gauntlet kennen jetzt Seiten in Unterordnern und erkennen
+Redaktionsbereiche am `data-bereich` im Body: dort kein `site.js`, kein Agentur-Fuss, keine
+Hauptnavigation, Pfade absolut. `sync-footer.py` ueberspringt sie. Der Vorschau-Server
+bevorzugt wie Vercel die Datei vor dem gleichnamigen Ordner.
+
+**Kleines.** Die Bereichsseiten tragen jetzt ein Bedienelement fuer die Cookie-Einstellungen
+im Fuss. `brand2030.css` steht auf `?v=10`.
+
 ## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
 
 **Betontextur im Hero.** Sie faehrt von `clamp(240px,30vw,520px)` auf

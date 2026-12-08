@@ -7,7 +7,9 @@ PORT = int(os.environ.get("PORT") or 4455)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         p = super().translate_path(path)
-        if not os.path.exists(p) and not path.endswith("/") and os.path.exists(p + ".html"):
+        # Wie Vercel mit cleanUrls: die Datei schlaegt den gleichnamigen Ordner,
+        # damit /marken-der-zukunft nicht in das Verzeichnis umgeleitet wird.
+        if not path.endswith("/") and os.path.isfile(p + ".html"):
             return p + ".html"
         return p
 

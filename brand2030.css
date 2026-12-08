@@ -1,406 +1,251 @@
-/* Redaktioneller Bereich im Material der CONCRETE-Angebotsboards.
-
-   Die Boards arbeiten mit drei Ebenen: eine warme Sandfläche mit Papierkorn als
-   Arbeitsfläche, darauf Ablagen aus milchigem Weiß, darauf die Bögen, auf denen
-   der Inhalt liegt. Licht kommt von oben, deshalb hat jede Fläche oben eine
-   helle Kante und darunter einen warmen Schatten. Coral ist Fläche, nie Linie.
-   Bewegung läuft langsam aus (cubic-bezier(.16,1,.3,1)).
-
-   Quelle: concrete-studio, brand/tokens.css und apps/board/template/board.mjs.
-   Alle Werte liegen hier unter eigenen Namen, damit site.css unberührt bleibt
-   und der Bereich das einzige Zimmer mit diesem Material ist. */
+/* BRAND 2030 — Arbeitsbereich von CONCRETE.
+   Eigenes Gestaltungssystem, wirkt nur unter body[data-bereich].
+   Prinzip: weisser Grund, sichtbares Zwoelfspaltenraster, drei Schriftrollen
+   (Arame fuer Anzeige, Grotesk fuer Lesetext, Monospace fuer den Apparat)
+   und ein harter Sprung zwischen 11 Pixeln und der Anzeigegroesse.
+   Coral traegt die Ziffern und flutet eine Zeile beim Ueberfahren.
+   Verboten: Kuben vor Wortmarken, senkrechte Striche vor Zitaten. */
 
 body[data-bereich]{
-  --b-canvas:#e9e2d4;
-  --b-tray:rgba(255,253,248,.56);
-  --b-sheet:#faf8f3;
-  --b-sheet-2:#f2ede3;
-  --b-soft:#4f4943;
-  --b-muted:#665f57;
-  --b-line:rgba(23,21,19,.09);
-  --b-tint:rgba(254,189,172,.42);
-  --b-r:20px;--b-r-s:14px;--b-r-t:30px;
-  --b-pad:clamp(18px,2vw,26px);
-  --b-tray-pad:clamp(20px,2.6vw,34px);
-  /* Jede Flaeche hat oben eine helle Kante, unten eine warme, darunter einen
-     Kontaktschatten und einen weiten Schlagschatten. Das ist der Unterschied
-     zwischen einer hellen Flaeche und einem Stueck Papier, das aufliegt. */
-  --b-sh-0:inset 0 1px 0 rgba(255,255,255,.8),0 1px 1px rgba(60,42,24,.05),0 2px 6px -4px rgba(60,42,24,.10);
-  --b-sh-1:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(96,70,44,.07),0 1px 1px rgba(60,42,24,.07),0 3px 6px -3px rgba(60,42,24,.10),0 12px 22px -10px rgba(60,42,24,.16),0 28px 50px -28px rgba(60,42,24,.26);
-  --b-sh-2:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(96,70,44,.07),0 2px 3px rgba(60,42,24,.07),0 10px 18px -8px rgba(60,42,24,.14),0 26px 40px -14px rgba(60,42,24,.20),0 54px 80px -40px rgba(60,42,24,.34);
-  --b-sh-coral:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(140,46,22,.22),0 2px 4px rgba(201,72,42,.18),0 14px 26px -10px rgba(201,72,42,.38),0 34px 56px -28px rgba(201,72,42,.45);
-  --b-sh-tray:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -1px 0 rgba(96,70,44,.05),0 1px 2px rgba(60,42,24,.05),0 14px 30px -22px rgba(60,42,24,.22);
-  /* Mulde: die Gegenrichtung. Was vertieft liegt, ist oben dunkel und unten hell. */
-  --b-sh-mulde:inset 0 0 0 1px rgba(23,21,19,.07),inset 0 2px 5px rgba(60,42,24,.13),inset 0 -1px 0 rgba(255,255,255,.9);
-  --b-sh-druck:inset 0 0 0 1px rgba(23,21,19,.06),inset 0 2px 5px rgba(60,42,24,.16);
-  /* Papier: Korn und Lichtverlauf liegen im Hintergrundbild, damit jede Regel
-     mit background:none beides zugleich abschaltet. */
-  --b-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --b-licht:linear-gradient(177deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 42%,rgba(96,70,44,.045) 100%);
-  --b-ease:cubic-bezier(.16,1,.3,1);
-  background:var(--b-canvas);
+  --w-grund:#ffffff;
+  --w-ton:#f1f1ee;
+  --w-ink:#0d0d0d;
+  --w-grau:rgba(13,13,13,.54);
+  --w-linie:rgba(13,13,13,.2);
+  --w-fein:rgba(13,13,13,.065);
+  --w-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --w-rand:clamp(16px,3.4vw,40px);
+  /* Das Raster steht zwei Parzellen weiter rechts als der Seitenrand. Die Formel
+     rechnet mit der eigenen Breite, deshalb liegen Gitter und Inhalt aufeinander. */
+  --w-einzug:calc((100% - 2 * var(--w-rand)) / 6);
+  --w-spalt:clamp(14px,1.6vw,26px);
+  /* Innenabstand aller weissen und korallfarbenen Flaechen. */
+  --w-polster:clamp(22px,2.6vw,40px);
+  background:var(--w-grund);
+  color:var(--w-ink);
+  font-family:"Grotesk",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:clip;
 }
 
-/* Papierkorn. Liegt fest im Fenster, damit es beim Scrollen nicht mitwandert.
-   Inhalt und Fußzeile stehen darüber, die Ablagen sind durchscheinend und
-   lassen das Korn hindurch. */
-body[data-bereich]::before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;mix-blend-mode:multiply;z-index:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body[data-bereich] main,
-body[data-bereich] .site-footer{position:relative;z-index:1}
+/* Raster */
+.w-bahn{padding:0 var(--w-rand) 0 calc(var(--w-rand) + var(--w-einzug))}
+.w-zwoelf{display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+.w-gitter{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}
+@media(min-width:780px){.w-gitter{display:block}}
+.w-gitter__in{padding:0 var(--w-rand) 0 calc(var(--w-rand) + var(--w-einzug));height:100%;display:grid;grid-template-columns:repeat(12,1fr)}
+.w-gitter i{display:block;border-left:1px solid var(--w-fein)}
+.w-gitter i:last-child{border-right:1px solid var(--w-fein)}
+/* Ohne eigenen z-index bleiben Kopf, Inhalt und Fuss im Wurzelkontext.
+   Nur so sieht die Umkehrung der Copy den weissen Grund und die Buchstaben. */
+body[data-bereich] > header,
+body[data-bereich] > main,
+body[data-bereich] > footer{position:relative}
 
-/* Wärmere Sekundärfarbe und weichere Linie, nur im Inhaltsbereich. Kopf- und
-   Fußzeile behalten die Werte der Website. */
-body[data-bereich] main{--ink-60:#665f57;--rule:rgba(23,21,19,.09)}
+/* Schrift */
+body[data-bereich] h1,
+body[data-bereich] h2,
+body[data-bereich] h3{font-weight:700;margin:0}
+.w-mono,.w-label,.w-kopf,.w-fuss{font-family:var(--w-mono)}
+.w-label{display:block;font-family:var(--w-mono);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau);line-height:1.4}
 
-body[data-bereich] main ::selection{background:var(--coral);color:var(--ink)}
+/* Verweise */
+body[data-bereich] a{color:inherit;text-decoration:none}
+.w-text a,.w-echo a,.w-band a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.w-text a:hover,.w-echo a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);text-decoration-color:transparent;color:var(--w-ink)}
+body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset:3px}
 
-/* ---------- Bausteine ---------- */
+/* Kopfzeile */
+.w-kopf{position:sticky;top:0;z-index:30;background:var(--w-grund);border-bottom:1px solid var(--w-linie)}
+/* Auf den Uebersichtsseiten liegt die Anzeigezeile unter der Kopfzeile.
+   Die Kopfzeile wird dort durchsichtig und kehrt sich ueber den Buchstaben um. */
+body:has(.w-stirn--koloss) .w-kopf{position:absolute;left:0;right:0;background:none;border-bottom:0;
+  mix-blend-mode:difference}
+body:has(.w-stirn--koloss) .w-kopf a,body:has(.w-stirn--koloss) .w-kopf span{color:#fff}
+body:has(.w-stirn--koloss) .w-haus,body:has(.w-stirn--koloss) .w-nav a,body:has(.w-stirn--koloss) .w-raus,
+body:has(.w-stirn--koloss) .w-strich{color:rgba(255,255,255,.62)}
+body:has(.w-stirn--koloss) .w-kopf a:hover{color:#fff}
+.w-kopf__in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(14px,2.6vw,34px);padding:13px var(--w-rand) 13px calc(var(--w-rand) + var(--w-einzug))}
+.w-haus{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
+.w-haus:hover{color:var(--w-ink)}
+.w-strich{color:var(--w-grau);font-size:12px}
+.w-wort{font-family:"Arame",sans-serif;font-weight:700;font-size:16px;letter-spacing:.005em}
+.w-nav{display:flex;gap:clamp(12px,2vw,26px);margin-left:auto;font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.w-nav a{color:var(--w-grau)}
+.w-nav a:hover{color:var(--w-ink)}
+.w-nav a[aria-current="page"]{color:var(--w-ink)}
+.w-raus{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
+.w-raus:hover{color:var(--w-ink)}
+@media(max-width:700px){.w-nav{margin-left:0;width:100%;order:3}.w-raus{order:2;margin-left:auto}}
 
-/* Ablage: trägt eine Sektion. Sie ersetzt die Trennlinie, die der Bereich
-   vorher hatte. */
-.b30-tray>.container{
-  width:min(calc(100% - 2 * var(--pad)),var(--max));
-  margin-inline:auto;padding:var(--b-tray-pad);
-  background:var(--b-tray);border-radius:var(--b-r-t);box-shadow:var(--b-sh-tray)}
+/* Stirn: Anzeigezeile und Lead */
+/* Das Titelfeld ist der Messraum: cqw rechnet gegen seine Breite, also gegen die
+   volle Fensterbreite. Die Faktoren sind gemessene Breiten in Arame Bold bei
+   -.03em Laufweite, die negativen Seitenraender gleichen Vor- und Nachbreite aus. */
+.w-stirn{position:relative;padding:clamp(20px,3vw,48px) 0 clamp(26px,3.6vw,54px)}
+.w-titanfeld{container-type:inline-size;position:relative}
+.w-stirn .w-titan{font-family:"Arame",sans-serif;font-size:var(--w-zeile,18.03cqw);line-height:.84;
+  letter-spacing:-.03em;white-space:nowrap;margin:0 -.0493em 0 -.0498em}
+.w-titan--concierge{--w-zeile:10.897cqw}
+.w-titan--zukunft{--w-zeile:8.325cqw}
+.w-stirn .w-lead{margin:clamp(22px,3vw,40px) 0 0;max-width:68ch}
+.w-stirn .w-lead p{margin:0 0 .9em}
+.w-stirn .w-lead p:last-child{margin-bottom:0}
 
-/* Bogen: trägt ein einzelnes Stück Inhalt. */
-.b30-sheet,.b30-toc,.b30-copy{
-  background-color:var(--b-sheet);background-image:var(--b-grain),var(--b-licht);
-  border-radius:var(--b-r);box-shadow:var(--b-sh-1);
-  transition:transform .45s var(--b-ease),box-shadow .45s var(--b-ease)}
-.b30-sheet--lift{cursor:pointer}
-.b30-sheet--lift:hover,.b30-sheet--lift:focus-visible,.b30-sheet--lift:has(:focus-visible){transform:translateY(-5px);box-shadow:var(--b-sh-2)}
-.b30-sheet--lift:active{transform:translateY(-1px);box-shadow:var(--b-sh-1);transition-duration:.12s}
+/* Koloss: nur das Register. BRAND 2030 steht als SVG im Bildschirm und klebt an
+   allen vier Kanten. preserveAspectRatio="none" laesst die Schrift mit dem Format
+   mitwachsen, sie staucht und zieht sich. Das viewBox-Verhaeltnis 1000 zu 596.3
+   sind die gemessenen Masse in Arame Bold: beide Zeilen gleich breit, Versalhoehe
+   an Versalhoehe, ohne Zeilenabstand, mit -.08em Laufweite. Die Zeile bleibt
+   beim Blaettern stehen, der Inhalt laeuft darueber. */
+.w-koloss{position:sticky;top:0;z-index:0;height:100vh;height:100svh}
+.w-titan--koloss{margin:0;height:100%}
+.w-koloss svg{display:block;width:100%;height:100%}
+.w-koloss text{font-family:"Arame",sans-serif;font-weight:700;fill:var(--w-ink)}
+.w-nurlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w-stirn--koloss{padding-top:clamp(16px,2.2vw,30px)}
+/* Jede Flaeche bringt ihren eigenen weissen Grund mit, sonst stehen die
+   Buchstaben im Text. Das Gitter liegt darueber und bleibt sichtbar. */
+.w-stirn--koloss .w-lead{position:relative;z-index:1;background:var(--w-grund);
+  padding:var(--w-polster);margin:0}
+body[data-bereich] main > *{position:relative;z-index:1}
+body[data-bereich] main > .w-koloss{position:sticky;top:0;z-index:0;height:100svh}
+.w-kap,.w-index,.w-kolophon,.w-band__text{background:var(--w-grund)}
+/* Die weissen Flaechen enden auf der Rasterlinie. Eingerueckt wird ihr Inhalt. */
+.w-kap,.w-index,.w-kolophon{padding-left:var(--w-polster);padding-right:var(--w-polster)}
+.w-band__text{padding:var(--w-polster)}
 
-/* Marke am Sektionskopf: Bogen mit Coral-Symbol. */
-.b30-marke{width:46px;height:46px;flex:none;display:grid;place-items:center;
-  background-color:var(--b-sheet);background-image:var(--b-licht);
-  color:var(--coral);border-radius:14px;box-shadow:var(--b-sh-1)}
-.b30-marke svg{width:22px;height:22px}
-
-/* Sektionskopf: Marke sitzt auf der Versalhöhe der Headline. Arame beginnt
-   0,154 em unter der Zeilenoberkante, genau wie auf den Boards. */
-.b30-sh{--b-h2:clamp(24px,2.6vw,38px);display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.b30-sh>.b30-marke{margin-top:calc(var(--b-h2) * .154)}
-.b30-sh>div{flex:1 1 260px;min-width:0}
-.b30-sh h2{font-family:"Arame",sans-serif;font-size:var(--b-h2);line-height:1;letter-spacing:-.01em}
-.b30-sh__text{margin-top:8px;font-size:var(--fs-meta);line-height:1.45;color:var(--b-muted);max-width:60ch}
-
-/* Einsatz: die kleinste Ebene. Liegt in einer Karte, leicht vertieft. */
-.b30-facts{display:grid;gap:6px;margin-top:var(--s3)}
-.b30-facts div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  padding:10px 14px;border-radius:var(--b-r-s);background:var(--b-sheet-2);
-  box-shadow:var(--b-sh-mulde)}
-.b30-facts span{font-size:12.5px;line-height:1.3;color:var(--b-muted)}
-.b30-facts b{font-family:"Arame",sans-serif;font-size:16px;line-height:1.1;text-align:right;font-weight:700}
-.b30-facts b a{color:inherit;text-decoration:none}
-.b30-facts b a:hover,.b30-facts b a:focus-visible{color:var(--coral)}
-.b30-facts .b30-meta__entwurf{font-family:"Grotesk",Arial,sans-serif;font-size:var(--fs-meta)}
-
-/* Segmentleiste: was steht, woran wir sind, was offen ist. */
-.b30-mini{display:flex;align-items:center;margin-top:var(--s3);padding:5px 6px;border-radius:999px;
-  background:var(--b-sheet-2);box-shadow:var(--b-sh-mulde)}
-.b30-mini i{flex:1;height:5px;border-radius:3px;margin:0 3px;background:var(--b-line)}
-.b30-mini__fertig,.b30-mini__jetzt{box-shadow:0 1px 0 rgba(255,255,255,.7)}
-.b30-mini i:first-child{margin-left:0}
-.b30-mini i:last-child{margin-right:0}
-.b30-mini__fertig{background:var(--coral)}
-.b30-mini__jetzt{background:linear-gradient(90deg,var(--coral) 50%,var(--b-line) 50%)}
-.b30-mini__offen{background:repeating-linear-gradient(90deg,var(--b-line) 0 4px,transparent 4px 7px)}
-
-/* Chip: Filter, Schlagwort, kleine Schaltfläche. */
-.b30-chip{
-  display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 16px;
-  border:0;border-radius:999px;background:var(--b-sheet);box-shadow:var(--b-sh-1);
-  color:var(--b-soft);font:inherit;font-size:var(--fs-meta);letter-spacing:.04em;
-  text-decoration:none;cursor:pointer;
-  transition:box-shadow .35s var(--b-ease),transform .35s var(--b-ease),background .25s ease,color .25s ease}
-.b30-chip:hover,.b30-chip:focus-visible{box-shadow:var(--b-sh-2);color:var(--ink)}
-.b30-chip:active{transform:translateY(1px);box-shadow:var(--b-sh-druck);transition-duration:.1s}
-.b30-chip[aria-pressed="true"]{background:var(--coral);color:var(--ink);box-shadow:var(--b-sh-coral)}
-.b30-chip[aria-pressed="true"]:active{box-shadow:inset 0 2px 5px rgba(140,46,22,.3)}
-.b30-chip:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-
-body[data-bereich] main :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
-
-/* Schaltflächen in Boardform. Sie sind gefüllt, haben oben eine helle Kante
-   und tragen Coral als Fläche. */
-body[data-bereich] main .button{min-height:46px;padding:0 20px;border:0;border-radius:12px;
-  background:var(--b-sheet);color:var(--ink);box-shadow:var(--b-sh-1);letter-spacing:.02em;
-  transition:transform .35s var(--b-ease),box-shadow .35s var(--b-ease),background .25s ease}
-body[data-bereich] main .button::before{display:none}
-body[data-bereich] main .button:hover,body[data-bereich] main .button:focus-visible{color:var(--ink);box-shadow:var(--b-sh-2)}
-body[data-bereich] main .button:active{transform:translateY(1px);box-shadow:var(--b-sh-druck);transition-duration:.1s}
-body[data-bereich] main .button--solid{background:var(--coral);box-shadow:var(--b-sh-coral)}
-body[data-bereich] main .button--solid:hover,body[data-bereich] main .button--solid:focus-visible{background:var(--coral);box-shadow:var(--b-sh-coral);filter:brightness(1.05)}
-
-.b30-eyebrow{font-weight:700;font-size:var(--fs-meta);letter-spacing:.28em;text-transform:uppercase;color:var(--coral)}
-.b30-eyebrow a{color:inherit;text-decoration:none}
-.b30-eyebrow a:hover,.b30-eyebrow a:focus-visible{text-decoration:underline}
-
-/* Kopf einer Seite: Ablage mit grosser Karte und der Karte Auf einen Blick.
-   Das ist die doppelte Modullogik der Boards. */
-.b30-head__grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1000px){
-  .b30-head__grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px);align-items:start}
-  .b30-blick{position:sticky;top:calc(var(--header-height) + var(--s3))}
-}
-.b30-head__card{padding:clamp(24px,3vw,46px)}
-.b30-blick{padding:clamp(20px,2.2vw,30px);align-self:start}
-.b30-blick__titel{font-family:"Arame",sans-serif;font-size:clamp(17px,1.5vw,21px);line-height:1.1;letter-spacing:-.005em}
-.b30-blick .b30-state{margin-top:var(--s3);max-width:none;padding:14px 16px;border-radius:var(--b-r-s);
-  background-image:none;box-shadow:inset 0 0 0 1px rgba(201,72,42,.12),inset 0 2px 4px rgba(140,46,22,.08)}
-.b30-blick .b30-state__label{font-size:12.5px;letter-spacing:.16em}
-.b30-blick .b30-state p{margin-top:6px;font-size:14px;line-height:1.45}
-
-/* Coral-Karte: die eine Handlung, die am Ende eines Abschnitts steht. */
-.b30-cta{margin-top:var(--s4);padding:var(--b-pad);border-radius:var(--b-r);
-  background-color:var(--coral);background-image:var(--b-grain),linear-gradient(177deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 46%,rgba(140,46,22,.12) 100%);
-  color:var(--ink);box-shadow:var(--b-sh-coral);max-width:46ch}
-.b30-cta__titel{font-family:"Arame",sans-serif;font-size:clamp(18px,1.7vw,24px);line-height:1.1}
-.b30-cta__text{margin-top:6px;font-size:14.5px;line-height:1.45}
-.b30-cta__link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:var(--s3);
-  padding:0 18px;border-radius:12px;background:var(--ink);color:var(--b-sheet);
-  font-weight:700;font-size:var(--fs-meta);letter-spacing:.04em;text-decoration:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(90,28,12,.25);
-  transition:transform .35s var(--b-ease),box-shadow .35s var(--b-ease),background .25s ease}
-.b30-cta__link:hover,.b30-cta__link:focus-visible{background:#2c2723;transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -4px rgba(90,28,12,.4)}
-.b30-cta__link:active{transform:translateY(0);box-shadow:inset 0 2px 5px rgba(0,0,0,.35);transition-duration:.1s}
-
-/* ---------- Bereichsübersicht ---------- */
-
-/* Der Einstieg liegt frei auf der Arbeitsfläche, erst danach beginnen die Ablagen. */
-.b30-hero{padding-block:calc(var(--header-height) + var(--s4)) var(--s3)}
-.b30-hero h1{font-family:"Arame",sans-serif;font-size:clamp(36px,4.6vw,76px);line-height:.98;letter-spacing:-.015em;margin-top:var(--s3)}
-.b30-hero__deck{font-size:var(--fs-sub);line-height:1.22;margin-top:var(--s4);max-width:30ch}
-.b30-hero__lead{font-size:var(--fs-body);line-height:1.6;margin-top:var(--s3);max-width:70ch;color:var(--b-muted)}
-
-.b30-series{padding-block:var(--s3)}
-.b30-series__list{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:16px}
-.b30-serie a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:var(--s4);align-items:baseline;padding:var(--b-pad);text-decoration:none;color:inherit}
-.b30-serie__titel{font-family:"Arame",sans-serif;font-size:clamp(20px,2.2vw,30px);line-height:1.06;transition:color .3s ease}
-.b30-serie__text{font-size:var(--fs-body);line-height:1.55;color:var(--b-muted);max-width:52ch}
-.b30-serie__mehr{font-size:var(--fs-meta);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);white-space:nowrap}
-.b30-serie a:hover .b30-serie__titel,.b30-serie a:focus-visible .b30-serie__titel{color:var(--coral)}
-@media(max-width:820px){
-  .b30-serie a{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+@media(min-width:900px){
+  .w-stirn__in{display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+  .w-stirn .w-lead{grid-column:1/8;padding-right:var(--w-spalt)}
 }
 
-.b30-list{padding-block:var(--s3) var(--s6)}
+/* Abschnittskopf */
+.w-kap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--w-ink);padding-top:clamp(12px,1.4vw,18px);padding-bottom:clamp(12px,1.4vw,18px)}
+.w-kap h2{font-family:var(--w-mono);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
 
-/* ---------- Reihenseite ---------- */
-
-.b30-state{margin-top:var(--s5);padding:var(--b-pad);max-width:60ch;
-  background-color:var(--b-tint);background-image:var(--b-grain),var(--b-licht);
-  border-radius:var(--b-r);box-shadow:var(--b-sh-1)}
-.b30-state__label{display:block;font-size:var(--fs-meta);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-.b30-state p{margin-top:var(--s2);font-size:var(--fs-body);line-height:1.6}
-.b30-entry{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.b30-course{padding-block:var(--s3) var(--s6)}
-.b30-steps{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px}
-.b30-step a{display:grid;gap:var(--s2);align-items:baseline;grid-template-columns:auto minmax(0,1fr) auto;padding:14px var(--b-pad);text-decoration:none;color:inherit}
-.b30-step a:hover .b30-step__titel,.b30-step a:focus-visible .b30-step__titel{color:var(--coral)}
-.b30-step__nr{font-family:"Arame",sans-serif;font-size:var(--fs-sub);line-height:1;color:var(--coral)}
-.b30-step__titel{font-size:var(--fs-body);line-height:1.4;transition:color .3s ease}
-.b30-step__datum{font-size:var(--fs-meta);letter-spacing:.14em;text-transform:uppercase;color:var(--b-muted);white-space:nowrap}
-@media(max-width:700px){
-  .b30-step a{grid-template-columns:auto minmax(0,1fr)}
-  .b30-step__datum{grid-column:2;text-align:left}
+/* Register: Eintraege als Anzeigezeilen mit Bildfenstern.
+   Jeder Eintrag sitzt anders im Satz: links, rechts, eingerueckt. */
+.w-index{margin-top:clamp(2px,.4vw,8px)}
+.w-stueck{display:block;border-top:1px solid var(--w-linie);padding:clamp(20px,2.6vw,38px) 0}
+.w-index > .w-stueck:last-child{border-bottom:1px solid var(--w-linie)}
+.w-zeile{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(26px,4.6vw,66px);
+  line-height:1.08;letter-spacing:-.02em;margin:0}
+.w-fenster{display:inline-block;vertical-align:-.24em;height:1.08em;aspect-ratio:16/10;
+  overflow:hidden;background:var(--coral);margin:0 .12em}
+.w-fenster img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .12s linear}
+.w-stueck:hover .w-fenster img,.w-stueck:focus-visible .w-fenster img{opacity:.28}
+.w-nr{font-family:var(--w-mono);font-size:11px;font-weight:400;letter-spacing:.09em;
+  color:var(--coral);vertical-align:super}
+.w-unten{display:grid;grid-template-columns:repeat(12,1fr);gap:0;margin-top:clamp(14px,1.8vw,24px)}
+.w-satz{grid-column:1/13;margin:0;font-size:15.5px;line-height:1.45;color:var(--w-grau);max-width:46ch}
+.w-stand{grid-column:1/13;margin:8px 0 0;font-family:var(--w-mono);font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau)}
+@media(min-width:900px){
+  .w-stueck--rechts .w-zeile{text-align:right}
+  .w-stueck--eingerueckt .w-zeile{padding-left:16.6667%}
+  .w-stueck--links .w-satz{grid-column:1/5}
+  .w-stueck--links .w-stand{grid-column:11/13;grid-row:1;text-align:right;margin-top:0}
+  .w-stueck--rechts .w-satz{grid-column:8/13}
+  .w-stueck--rechts .w-stand{grid-column:1/3;grid-row:1;margin-top:0}
+  .w-stueck--eingerueckt .w-satz{grid-column:3/7}
+  .w-stueck--eingerueckt .w-stand{grid-column:11/13;grid-row:1;text-align:right;margin-top:0}
 }
 
-/* ---------- Filter ---------- */
-
-.b30-filter{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4);align-items:center}
-.b30-filter__group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.b30-filter__label{font-size:var(--fs-meta);letter-spacing:.2em;text-transform:uppercase;color:var(--b-muted);margin-right:4px}
-.b30-empty[hidden],.b30-eintrag[hidden],.b30-filter__reset[hidden]{display:none}
-.b30-empty{margin-top:var(--s4);font-size:var(--fs-body);color:var(--b-muted);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-
-/* ---------- Verzeichnis der Beiträge ----------
-   Kein Kachelraster: der Bereich bleibt ein Verlauf. Der neueste Beitrag liegt
-   auf einem getönten Bogen, die übrigen als gleich breite Bögen darunter. */
-
-.b30-liste{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:16px}
-.b30-eintrag a{display:block;color:inherit;text-decoration:none;padding:var(--b-pad)}
-.b30-eintrag__meta{display:flex;flex-wrap:wrap;gap:var(--s2);font-size:var(--fs-meta);letter-spacing:.16em;text-transform:uppercase;color:var(--b-muted)}
-.b30-eintrag__format{color:var(--coral);font-weight:700}
-
-/* Der Leitbeitrag. Gleicher Bogen wie die uebrigen, nur groesser gesetzt.
-   Coral bleibt dem Format und dem Pfeil vorbehalten, eine ganze Flaeche in
-   Coral waere an dieser Stelle zu laut. */
-.b30-eintrag--leit a{padding:clamp(22px,2.8vw,40px)}
-.b30-eintrag--leit .b30-eintrag__titel{display:block;margin-top:var(--s3);font-family:"Arame",sans-serif;font-size:clamp(28px,3.8vw,56px);line-height:1.02;letter-spacing:-.015em;max-width:22ch;transition:color .3s ease}
-.b30-eintrag--leit .b30-eintrag__text{display:block;margin-top:var(--s3);font-size:var(--fs-body);line-height:1.6;color:var(--b-soft);max-width:62ch}
-.b30-eintrag--leit .link-arrow{margin-top:var(--s4)}
-.b30-eintrag--leit a:hover .b30-eintrag__titel,.b30-eintrag--leit a:focus-visible .b30-eintrag__titel{color:var(--coral)}
-
-/* Die übrigen Einträge */
-.b30-eintrag:not(.b30-eintrag--leit) a{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:var(--s4);align-items:start}
-.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__meta{display:block;padding:10px 14px;
-  border-radius:var(--b-r-s);background:var(--b-sheet-2);box-shadow:var(--b-sh-mulde)}
-.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__format{display:block}
-.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__meta time,.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__meta .b30-meta__entwurf{display:inline-block;margin-top:6px}
-.b30-eintrag__haupt{display:block;max-width:62ch}
-.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__titel{display:block;font-size:var(--fs-sub);line-height:1.18;transition:color .3s ease}
-.b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__text{display:block;margin-top:var(--s2);font-size:var(--fs-body);line-height:1.6;color:var(--b-muted)}
-.b30-eintrag:not(.b30-eintrag--leit) a:hover .b30-eintrag__titel,.b30-eintrag:not(.b30-eintrag--leit) a:focus-visible .b30-eintrag__titel{color:var(--coral)}
-@media(max-width:700px){
-  .b30-eintrag:not(.b30-eintrag--leit) a{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
-  .b30-eintrag:not(.b30-eintrag--leit) .b30-eintrag__meta time{margin-top:0}
+/* These: Coralbahn */
+.w-band{color:var(--w-ink);margin-top:clamp(34px,4.4vw,66px)}
+.w-band__in{padding:0}
+.w-band .w-label{color:rgba(13,13,13,.62)}
+/* Die Coralflaeche traegt den Thesenkopf und endet eckig im Raster. */
+.w-band__kopf{grid-column:1/13;position:relative;background:var(--coral);padding:var(--w-polster)}
+.w-band h2{font-family:"Arame",sans-serif;font-size:clamp(24px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;margin:12px 0 0}
+.w-band__text{grid-column:1/13;margin-top:clamp(18px,2.2vw,28px);max-width:52ch;padding-right:var(--w-spalt)}
+.w-band__text p{margin:0 0 .9em}
+.w-band__text p:last-child{margin-bottom:0}
+.w-band__gehe{display:inline-block;margin-top:4px;font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);text-underline-offset:.22em}
+.w-band a:hover{background:var(--w-ink);box-shadow:0 0 0 .14em var(--w-ink);color:var(--coral);text-decoration-color:transparent}
+@media(min-width:900px){
+  .w-band__kopf{grid-column:1/9}
+  /* Der Text sitzt mit seiner Oberlaenge auf der Oberkante der Coralflaeche:
+     -.46em sind die gemessene Strecke von der Zeilenoberkante bis zur Versalhoehe. */
+  .w-band__text{grid-column:9/13;margin-top:0;align-self:stretch}
 }
 
-/* Die Bögen setzen sich nacheinander ab. */
-/* Die Verzoegerung gilt nur der Bewegung beim Erscheinen. Auf transition-delay
-   liegt sie nicht, sonst wartet auch der Hover. */
-.b30-liste>.b30-eintrag:nth-child(2){animation-delay:.06s}
-.b30-liste>.b30-eintrag:nth-child(3){animation-delay:.12s}
-.b30-liste>.b30-eintrag:nth-child(4){animation-delay:.18s}
-.b30-liste>.b30-eintrag:nth-child(n+5){animation-delay:.24s}
-
-/* ---------- Beitragsseite ---------- */
-
-.b30-head{padding-block:calc(var(--header-height) + var(--s4)) var(--s3)}
-.b30-head h1{font-family:"Arame",sans-serif;font-size:clamp(30px,3.8vw,60px);line-height:1;letter-spacing:-.015em;margin-top:var(--s3);max-width:24ch}
-.b30-reihe{margin-top:var(--s2);font-size:var(--fs-meta);letter-spacing:.14em;text-transform:uppercase;color:var(--b-muted)}
-.b30-reihe a{color:inherit}
-.b30-deck{margin-top:var(--s4);font-size:var(--fs-sub);line-height:1.24;max-width:56ch}
-.b30-meta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4);font-size:var(--fs-meta);letter-spacing:.14em;text-transform:uppercase;color:var(--b-muted)}
-.b30-meta__format{color:var(--coral);font-weight:700}
-.b30-meta__entwurf{display:inline-block;background:var(--coral);color:var(--ink);padding:3px 10px;border-radius:999px;font-weight:700}
-.b30-autoren{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font-size:var(--fs-body);color:var(--b-muted)}
-
-.b30-layout{padding-block:var(--s4) var(--s5)}
-.b30-layout--toc{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
-@media(min-width:1080px){
-  .b30-layout--toc{grid-template-columns:230px minmax(0,1fr);align-items:start}
-  .b30-toc{position:sticky;top:calc(var(--header-height) + var(--s3))}
-}
-.b30-toc{padding:var(--b-pad)}
-.b30-toc__label{display:block;font-size:var(--fs-meta);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--b-muted)}
-.b30-toc ol{margin:var(--s2) 0 0;padding:0 0 0 1.3em;font-size:var(--fs-body);line-height:1.5}
-.b30-toc li{margin-top:var(--s1)}
-.b30-toc a{color:var(--b-soft);text-decoration:none}
-.b30-toc a:hover,.b30-toc a:focus-visible{color:var(--ink);text-decoration:underline}
-
-/* Der Fließtext liegt als Bogen auf der Arbeitsfläche, wie ein Blatt auf dem
-   Tisch. Im Gespräch bekommt stattdessen jeder Beitrag seinen eigenen Bogen,
-   deshalb bleibt die Spalte dort offen. */
-.b30-copy{max-width:min(100%,94ch);font-size:var(--fs-body);line-height:1.68;
-  padding:clamp(22px,3vw,48px)}
-.b30-hero .b30-copy{max-width:70ch;padding:0;background:none;border-radius:0;box-shadow:none}
-.b30-article[data-format="konversation"] .b30-copy{max-width:min(100%,104ch);padding:0;background:none;border-radius:0;box-shadow:none}
-.b30-copy p{margin-top:var(--s3)}
-.b30-copy p:first-child{margin-top:0}
-.b30-copy h2{margin-top:var(--s5);font-family:"Arame",sans-serif;font-size:clamp(22px,2.4vw,34px);line-height:1.08;letter-spacing:-.01em}
-.b30-copy h3{margin-top:var(--s4);font-size:var(--fs-sub);line-height:1.2}
-.b30-copy a{color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:3px}
-.b30-copy a:hover,.b30-copy a:focus-visible{color:var(--coral)}
-.b30-copy ul{list-style:none;margin:var(--s3) 0 0;padding:0}
-.b30-copy ul li{position:relative;padding-left:var(--s4);margin-top:var(--s2)}
-.b30-copy ul li::before{content:"";position:absolute;left:0;top:.56em;width:14px;height:10px;background:var(--coral);-webkit-mask:url(assets/arrow.svg) no-repeat center/contain;mask:url(assets/arrow.svg) no-repeat center/contain}
-.b30-rule{margin-top:var(--s4);border:0;border-top:1px solid var(--b-line)}
-.b30-aside{color:var(--b-muted);font-style:italic}
-.b30-table{margin-top:var(--s4);overflow-x:auto}
-.b30-table table{width:100%;border-collapse:collapse;font-size:var(--fs-body)}
-.b30-table th,.b30-table td{padding:12px var(--s2);text-align:left;vertical-align:top;border-bottom:1px solid var(--b-line)}
-.b30-table th{font-size:var(--fs-meta);letter-spacing:.14em;text-transform:uppercase;color:var(--b-muted)}
-
-/* Dialog. Jeder Beitrag liegt auf einem eigenen Bogen. Das Generierte liegt
-   höher und weiter rechts, damit man beim Scrollen sieht, wer antwortet.
-   Keine Senkrechten vor dem Text, die sind auf dieser Website kein
-   Gestaltungsmittel. */
-.b30-copy .b30-say{margin-top:var(--s4);padding:var(--b-pad);
-  background-color:var(--b-sheet);background-image:var(--b-grain),var(--b-licht);
-  border-radius:var(--b-r);box-shadow:var(--b-sh-1)}
-.b30-copy .b30-say__wer{display:inline-flex;align-items:center;gap:10px;margin:0;padding:6px 14px 6px 6px;border-radius:999px;background:var(--b-sheet-2);box-shadow:var(--b-sh-mulde)}
-.b30-say__bild{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block}
-.b30-say__name{font-size:var(--fs-meta);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--b-muted)}
-.b30-copy .b30-say__text{margin-top:var(--s2)}
-.b30-say--wir{max-width:min(100%,74ch)}
-.b30-say--wir .b30-say__name{color:var(--ink)}
-
-.b30-copy .b30-say--maschine{position:relative;margin-left:clamp(0px,9vw,150px);
-  padding:clamp(20px,2.4vw,32px);border-radius:clamp(18px,1.8vw,28px);
-  background-color:#fdfbf7;
-  background-image:var(--b-grain),linear-gradient(176deg,#fffefc 0%,#fbf8f2 62%,#f8f4ec 100%);
-  box-shadow:var(--b-sh-2)}
-.b30-say--maschine::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(176deg,rgba(255,255,255,.6),rgba(255,255,255,0) 34%);mix-blend-mode:screen}
-.b30-say--maschine .b30-say__wer{padding-left:14px}
-.b30-say__punkt{width:8px;height:8px;border-radius:50%;background:var(--coral);
-  box-shadow:0 0 0 4px rgba(254,126,94,.2);flex:none}
-@media(max-width:700px){
-  .b30-say--maschine{margin-left:var(--s2);padding:var(--s3)}
+/* Kolophon */
+.w-kolophon{border-top:1px solid var(--w-linie);margin-top:clamp(30px,4vw,56px);padding-top:clamp(16px,1.8vw,24px);padding-bottom:clamp(40px,5vw,78px)}
+.w-kolophon dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.w-kolophon dt{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau);margin-top:16px}
+.w-kolophon dd{margin:5px var(--w-spalt) 0 0;font-size:15px;line-height:1.4}
+@media(min-width:900px){
+  .w-kolophon dl{grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;grid-auto-flow:column}
+  .w-kolophon dt{margin-top:0}
 }
 
-/* Die Gesprächspartner im Kopf des Beitrags */
-.b30-faces{display:inline-flex;flex:0 0 auto}
-.b30-faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--b-canvas)}
-.b30-faces img+img{margin-left:-14px;-webkit-mask:radial-gradient(circle 23px at -9px 50%,transparent 22px,#000 23px);mask:radial-gradient(circle 23px at -9px 50%,transparent 22px,#000 23px)}
-
-/* ---------- Fuß des Beitrags ---------- */
-
-.b30-foot{padding-block:var(--s3) var(--s6)}
-.b30-foot__card{padding:var(--b-pad)}
-.b30-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.b30-tags__label{font-size:var(--fs-meta);letter-spacing:.2em;text-transform:uppercase;color:var(--b-muted);margin-right:4px}
-.b30-react{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
-.b30-react__copy[data-kopiert]{background:var(--coral);color:var(--ink);box-shadow:var(--b-sh-coral)}
-.b30-nav{display:grid;gap:16px;margin-top:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.b30-nav a{display:block;padding:var(--b-pad);text-decoration:none;color:inherit}
-.b30-nav__next{text-align:right}
-.b30-nav__label{display:block;font-size:var(--fs-meta);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
-.b30-nav__titel{display:block;margin-top:var(--s1);font-size:var(--fs-body);line-height:1.4}
-.b30-back{margin-top:var(--s4)}
-
-
-/* Besetzung: wer in diesem Beitrag gesprochen hat. Die Maschine bekommt kein
-   Gesicht, nur eine Scheibe, damit sie nicht wie eine Person auftritt. */
-.b30-cast{margin-top:var(--s4);padding:16px 18px;border-radius:var(--b-r-s);background:var(--b-sheet-2);box-shadow:var(--b-sh-mulde)}
-.b30-cast__label{font-size:var(--fs-meta);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--b-muted)}
-.b30-cast__list{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s5);margin:var(--s3) 0 0;padding:0}
-.b30-cast__one{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center}
-.b30-cast__face{grid-row:1 / 3;width:56px;height:56px}
-.b30-cast__face img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block}
-.b30-cast__disc{display:block;width:56px;height:56px;border-radius:50%;background:linear-gradient(176deg,#fffefc,#f1ebe0);box-shadow:inset 0 0 0 1px var(--b-line),0 1px 2px rgba(60,42,24,.08)}
-.b30-cast__name{align-self:end;font-size:var(--fs-body);line-height:1.3}
-.b30-cast__rolle{align-self:start;font-size:var(--fs-meta);letter-spacing:.06em;color:var(--b-muted)}
-@media(max-width:620px){.b30-cast__list{gap:var(--s3)}}
-
-/* Seitennavigation der Übersicht */
-.b30-pager{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--b-line)}
-.b30-pager__stand{font-size:var(--fs-meta);letter-spacing:.14em;text-transform:uppercase;color:var(--b-muted)}
-.b30-pager__prev{order:-1}
-
-/* Bewegung: alles läuft langsam aus. Die Bögen setzen sich dabei auf die
-   Ablage, statt nur hochzurutschen. */
-body[data-bereich] main .rv{transition:opacity .8s var(--b-ease),transform .9s var(--b-ease)}
-
-/* Ein Bogen wird nicht eingeblendet, er wird hingelegt: gekippt und etwas
-   kleiner, kurz angehoben, dann liegt er auf der Ablage. */
-body[data-bereich] main .b30-sheet.rv,body[data-bereich] main .b30-cta.rv{
-  transform:perspective(1100px) translateY(26px) rotateX(4.5deg) scale(.988);
-  transition:transform .45s var(--b-ease),box-shadow .45s var(--b-ease)}
-body[data-bereich] main .b30-sheet.rv.in{transform:none;animation:b30-absetzen .85s var(--b-ease) backwards}
-body[data-bereich] main .b30-cta.rv.in{transform:none;animation:b30-absetzen-coral .85s var(--b-ease) backwards}
-@keyframes b30-absetzen{
-  0%{opacity:0;transform:perspective(1100px) translateY(26px) rotateX(4.5deg) scale(.988);box-shadow:var(--b-sh-0)}
-  60%{box-shadow:var(--b-sh-2)}
-  100%{opacity:1;transform:none;box-shadow:var(--b-sh-1)}
+/* Eintragsseite */
+.w-seite{padding:clamp(22px,3vw,46px) 0 0}
+.w-haupt{grid-column:1/13}
+.w-schiene{grid-column:1/13;margin-top:clamp(34px,4vw,56px)}
+@media(min-width:1040px){
+  .w-schiene{grid-column:1/3;grid-row:1;position:sticky;top:76px;align-self:start;margin-top:0;padding-right:var(--w-spalt)}
+  .w-haupt{grid-column:4/11;grid-row:1}
 }
-@keyframes b30-absetzen-coral{
-  0%{opacity:0;transform:perspective(1100px) translateY(26px) rotateX(4.5deg) scale(.988);box-shadow:var(--b-sh-0)}
-  60%{box-shadow:var(--b-sh-2)}
-  100%{opacity:1;transform:none;box-shadow:var(--b-sh-coral)}
+.w-schiene section{margin-bottom:24px}
+.w-schiene ol,.w-schiene ul{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;line-height:1.35}
+.w-schiene li{margin-bottom:7px;color:var(--w-grau)}
+.w-schiene a:hover{color:var(--w-ink)}
+.w-schiene li[aria-current="true"]{color:var(--w-ink);font-weight:700}
+.w-schiene dl{margin:8px 0 0;font-size:13.5px;line-height:1.35}
+.w-schiene dt{font-family:var(--w-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau);margin-top:9px}
+.w-schiene dd{margin:2px 0 0}
+
+/* Eintragskopf */
+.w-label--thema{margin:0 0 clamp(10px,1.2vw,16px)}
+.w-ziffer{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(40px,6vw,88px);line-height:.9;color:var(--coral);margin:0 0 clamp(6px,1vw,14px)}
+.w-haupt h1{font-family:"Arame",sans-serif;font-size:clamp(32px,4.6vw,66px);line-height:.98;letter-spacing:-.018em;max-width:17ch}
+.w-deck{margin:clamp(14px,1.6vw,22px) 0 0;font-size:clamp(17px,1.3vw,19px);line-height:1.45;color:var(--w-grau);max-width:72ch}
+.w-haupt > hr,.w-text hr{border:0;border-top:1px solid var(--w-linie);margin:clamp(26px,3vw,40px) 0}
+
+/* Lesetext mit Apparat links */
+.w-text{margin-top:clamp(26px,3vw,40px);counter-reset:kap}
+.w-text p{margin:0 0 1.1em;max-width:64ch}
+.w-text h2{font-family:"Arame",sans-serif;font-size:clamp(22px,2.2vw,32px);line-height:1.05;letter-spacing:-.012em;margin:clamp(32px,3.6vw,50px) 0 .6em;position:relative}
+.w-text h3{font-size:clamp(17px,1.4vw,19px);line-height:1.2;margin:clamp(22px,2.4vw,32px) 0 .5em}
+.w-text strong{font-weight:700}
+.w-regie{color:var(--w-grau);font-size:15px;line-height:1.5}
+/* Wer spricht, zeigt der Versatz: Christian steht am Satz, Wolfram eine Spalte
+   weiter innen, die Maschine zwei. Ihre graue Flaeche endet mit ihrem Text. */
+.w-turn{margin:0 0 1.9em;position:relative}
+.w-turn p{margin:0}
+.w-wer{font-family:var(--w-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau);margin:0 0 4px}
+.w-turn--maschine{background:var(--w-ton);padding:clamp(14px,1.6vw,20px)}
+.w-turn--maschine p:not(.w-wer){font-family:var(--w-mono);font-size:14.5px;line-height:1.6}
+@media(min-width:1040px){
+  /* Die Haupt-Spaltengruppe ist sieben Rasterspalten breit, der Apparat genau eine davon. */
+  .w-text{padding-left:14.2857%}
+  .w-text h2{counter-increment:kap}
+  .w-text h2::before{content:counter(kap,decimal-leading-zero);position:absolute;left:-16.6667%;top:.5em;font-family:var(--w-mono);font-size:11px;font-weight:400;letter-spacing:.09em;color:var(--w-grau)}
+  .w-wer{position:absolute;left:-16.6667%;top:.34em;margin:0;width:14%}
+  /* Eine Spalte nach innen je Sprecher. Die Prozente der Sprecherzeile aendern
+     sich mit, weil sie gegen die Breite des eigenen Beitrags rechnen. */
+  .w-turn--wolfram{margin-left:16.6667%}
+  .w-turn--wolfram .w-wer{left:-20%;width:16.8%}
+  .w-turn--maschine{margin-left:33.3334%}
+  .w-turn--maschine .w-wer{left:calc(-25% - clamp(14px,1.6vw,20px));top:calc(.34em + clamp(14px,1.6vw,20px));width:21%}
 }
 
-@media(prefers-reduced-motion:reduce){
-  .b30-sheet,.b30-toc,.b30-copy,.b30-chip{transition:none}
-  body[data-bereich] main .b30-sheet.rv,body[data-bereich] main .b30-cta.rv{transform:none}
-  body[data-bereich] main .b30-sheet.rv.in,body[data-bereich] main .b30-cta.rv.in{animation:none}
-  .b30-liste>.b30-eintrag{animation-delay:0s !important}
-  .b30-sheet--lift:hover,.b30-sheet--lift:focus-visible,.b30-sheet--lift:has(:focus-visible),.b30-sheet--lift:active{transform:none;box-shadow:var(--b-sh-1)}
-}
+/* Nachbarn, Rueckmeldung */
+.w-weiter{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--w-linie);margin-top:clamp(34px,4vw,56px)}
+.w-weiter a{display:block;padding:16px 0;border-bottom:1px solid var(--w-linie)}
+.w-weiter a:hover b{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
+.w-weiter b{display:block;margin-top:5px;font-family:"Arame",sans-serif;font-size:clamp(18px,1.7vw,24px);line-height:1.1;font-weight:700;max-width:30ch}
+.w-echo{margin:clamp(22px,2.6vw,32px) 0 clamp(44px,5vw,80px);font-size:15px;color:var(--w-grau)}
+.w-echo a{color:var(--w-ink)}
+
+/* Fusszeile */
+.w-fuss{border-top:1px solid var(--w-linie);font-family:var(--w-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--w-grau)}
+.w-fuss__in{display:flex;flex-wrap:wrap;gap:10px clamp(16px,2.4vw,34px);padding:16px var(--w-rand) 20px calc(var(--w-rand) + var(--w-einzug))}
+.w-fuss a:hover{color:var(--w-ink)}
+.w-fuss span{margin-right:auto}
+.w-fuss__knopf{appearance:none;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.w-fuss__knopf:hover{color:var(--w-ink)}

@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 FOOTER_RE = re.compile(r'<footer class="site-footer".*?</footer>', re.S)
+AREA_RE = re.compile(r'<body[^>]*\bdata-bereich=')
 
 
 def sitemap_pages() -> list[Path]:
@@ -29,6 +30,9 @@ def main() -> int:
     changed = 0
     for page in sitemap_pages():
         text = page.read_text(encoding="utf-8")
+        # Redaktionsbereiche (data-bereich) tragen einen eigenen, schmalen Fuss.
+        if AREA_RE.search(text):
+            continue
         updated, replacements = FOOTER_RE.subn(footer, text)
         if replacements != 1:
             print(f"{page.name}: expected one footer, found {replacements}", file=sys.stderr)

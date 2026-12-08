@@ -896,6 +896,31 @@
       "source": "/zielgruppen%e2%80%91-markt-und-wettbewerberanalyse",
       "destination": "/zielgruppen-markt-und-wettbewerberanalyse",
       "permanent": true
+    },
+    {
+      "source": "/brand-2030",
+      "destination": "/marken-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/projekt-concierge",
+      "destination": "/marken-der-zukunft/website-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/wie-die-idee-entstand",
+      "destination": "/marken-der-zukunft/wie-die-idee-entstand",
+      "permanent": true
+    },
+    {
+      "source": "/ai-concierge-generative-ui",
+      "destination": "/marken-der-zukunft/conversational-ui",
+      "permanent": true
+    },
+    {
+      "source": "/zukunft-der-website",
+      "destination": "/marken-der-zukunft/website-ohne-navigation",
+      "permanent": true
     }
   ],
   "rewrites": [

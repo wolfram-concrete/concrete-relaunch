@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Prueft die SEO-/GEO-Grundlagen der Seite. Exit 1, wenn etwas fehlt."""
 import io,re,os,glob,json,sys,html
+from pathlib import Path
 BASE="https://www.concrete-designs.de"
 S=os.path.dirname(os.path.abspath(__file__))  # tools/
 BRANCHEN={
@@ -19,7 +20,9 @@ def txt(t): return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",t))).str
 
 def main():
     fehler=[]
-    seiten=sorted(f for f in glob.glob("*.html") if not f.startswith("_"))
+    # Redaktionsbereiche liegen in eigenen Ordnern, z.B. marken-der-zukunft/
+    seiten=sorted(f for f in glob.glob("*.html") + glob.glob("marken-der-zukunft/*.html")
+                  if not Path(f).name.startswith("_"))
     descs={}; titles={}
     for f in seiten:
         s=io.open(f,encoding="utf-8").read()
