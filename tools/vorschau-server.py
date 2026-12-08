@@ -8,7 +8,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         p = super().translate_path(path)
         # Wie Vercel mit cleanUrls: die Datei schlaegt den gleichnamigen Ordner,
-        # damit /marken-der-zukunft nicht in das Verzeichnis umgeleitet wird.
+        # damit /markenkommunikation-der-zukunft nicht in das Verzeichnis umgeleitet wird.
         if not path.endswith("/") and os.path.isfile(p + ".html"):
             return p + ".html"
         return p

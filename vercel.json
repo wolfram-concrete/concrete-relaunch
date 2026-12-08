@@ -899,27 +899,52 @@
     },
     {
       "source": "/brand-2030",
-      "destination": "/marken-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft",
       "permanent": true
     },
     {
       "source": "/projekt-concierge",
-      "destination": "/marken-der-zukunft/website-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
       "permanent": true
     },
     {
       "source": "/wie-die-idee-entstand",
-      "destination": "/marken-der-zukunft/wie-die-idee-entstand",
+      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
       "permanent": true
     },
     {
       "source": "/ai-concierge-generative-ui",
-      "destination": "/marken-der-zukunft/conversational-ui",
+      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
       "permanent": true
     },
     {
       "source": "/zukunft-der-website",
-      "destination": "/marken-der-zukunft/website-ohne-navigation",
+      "destination": "/markenkommunikation-der-zukunft/website-ohne-navigation",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/website-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/wie-die-idee-entstand",
+      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/conversational-ui",
+      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/website-ohne-navigation",
+      "destination": "/markenkommunikation-der-zukunft/website-ohne-navigation",
       "permanent": true
     }
   ],

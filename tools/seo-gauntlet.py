@@ -20,8 +20,8 @@ def txt(t): return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",t))).str
 
 def main():
     fehler=[]
-    # Redaktionsbereiche liegen in eigenen Ordnern, z.B. marken-der-zukunft/
-    seiten=sorted(f for f in glob.glob("*.html") + glob.glob("marken-der-zukunft/*.html")
+    # Redaktionsbereiche liegen in eigenen Ordnern, z.B. markenkommunikation-der-zukunft/
+    seiten=sorted(f for f in glob.glob("*.html") + glob.glob("markenkommunikation-der-zukunft/*.html")
                   if not Path(f).name.startswith("_"))
     descs={}; titles={}
     for f in seiten:

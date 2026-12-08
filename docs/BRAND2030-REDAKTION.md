@@ -1,6 +1,6 @@
 # BRAND 2030: so entsteht ein Eintrag
 
-Stand 8.12.2026. Der Bereich heißt im Kopf BRAND 2030 und liegt unter `/marken-der-zukunft`.
+Stand 8.12.2026. Der Bereich heißt im Kopf BRAND 2030 und liegt unter `/markenkommunikation-der-zukunft`.
 Seit dem 8.12.2026 ist er indexierbar und steht in der Sitemap.
 Er besteht aus fünf HTML-Seiten, die von Hand gepflegt werden, und ist als eigener Ort
 gebaut: eigener Kopf mit `CONCRETE / BRAND 2030`, zwei Navigationspunkte, eine Fußzeile aus
@@ -17,9 +17,9 @@ Drei Ebenen, jede mit einer eigenen Aufgabe:
 
 | Ebene | Adresse | Trägt |
 | --- | --- | --- |
-| Bereich | `/marken-der-zukunft` | das Thema, sammelt die Reihen, Ziel des Footer-Links |
-| Reihe | `/marken-der-zukunft/website-der-zukunft` | das Thema der Reihe, intern Projekt Concierge |
-| Eintrag | `/marken-der-zukunft/<suchbegriff>` | einen Suchbegriff |
+| Bereich | `/markenkommunikation-der-zukunft` | das Thema, sammelt die Reihen, Ziel des Footer-Links |
+| Reihe | `/markenkommunikation-der-zukunft/website-der-zukunft` | das Thema der Reihe, intern Projekt Concierge |
+| Eintrag | `/markenkommunikation-der-zukunft/<suchbegriff>` | einen Suchbegriff |
 
 Pro Eintrag gilt:
 
@@ -31,9 +31,12 @@ Pro Eintrag gilt:
   Ein solcher Eintrag darf dann aber kein Einstieg sein.
 - Die Topline ist `<p class="w-label w-label--thema">`, direkt unter der Ziffer.
 
-Die alten fünf Adressen (`brand-2030`, `projekt-concierge`, `zukunft-der-website`,
-`ai-concierge-generative-ui`, `wie-die-idee-entstand`) leiten per 301 auf die neuen.
-Sie stehen in `tools/redirects.json` und in `vercel.json`.
+Zwei Generationen alter Adressen leiten weiter, beide in `tools/redirects.json` und in
+`vercel.json`: die ursprünglichen fünf (`brand-2030`, `projekt-concierge`,
+`zukunft-der-website`, `ai-concierge-generative-ui`, `wie-die-idee-entstand`) und die
+Zwischenstufe `marken-der-zukunft` mit ihren vier Unterseiten. Der Bereich hiess am
+8.12.2026 für eine Stunde so, bis Wolfram auf Markenkommunikation korrigierte: Es geht um
+Kommunikation, und danach wird auch gesucht.
 
 Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht daran.
 
@@ -41,19 +44,19 @@ Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht
 
 | Datei | Was |
 | --- | --- |
-| `marken-der-zukunft.html` | Register: Stirn, These, Liste der Einträge, Kolophon |
-| `marken-der-zukunft/website-der-zukunft.html` | Die Reihe mit Verlauf und Kolophon |
-| `marken-der-zukunft/wie-die-idee-entstand.html` | Eintrag 01, Gespräch |
-| `marken-der-zukunft/conversational-ui.html` | Eintrag 02, Recherche |
-| `marken-der-zukunft/website-ohne-navigation.html` | Eintrag 03, Gedankenspiel |
-| `marken-der-zukunft-feed.xml` | RSS mit den drei Einträgen |
+| `markenkommunikation-der-zukunft.html` | Register: Stirn, These, Liste der Einträge, Kolophon |
+| `markenkommunikation-der-zukunft/website-der-zukunft.html` | Die Reihe mit Verlauf und Kolophon |
+| `markenkommunikation-der-zukunft/wie-die-idee-entstand.html` | Eintrag 01, Gespräch |
+| `markenkommunikation-der-zukunft/conversational-ui.html` | Eintrag 02, Recherche |
+| `markenkommunikation-der-zukunft/website-ohne-navigation.html` | Eintrag 03, Gedankenspiel |
+| `markenkommunikation-der-zukunft-feed.xml` | RSS mit den drei Einträgen |
 | `brand2030.css` | das gesamte Aussehen des Bereichs |
 
 ## Ein neuer Eintrag
 
 1. Christians Text aus dem Google Doc nehmen.
-2. Eine vorhandene Eintragsseite kopieren. Ein Gespräch nach `marken-der-zukunft/wie-die-idee-entstand.html`,
-   einen durchlaufenden Text nach `marken-der-zukunft/website-ohne-navigation.html`.
+2. Eine vorhandene Eintragsseite kopieren. Ein Gespräch nach `markenkommunikation-der-zukunft/wie-die-idee-entstand.html`,
+   einen durchlaufenden Text nach `markenkommunikation-der-zukunft/website-ohne-navigation.html`.
 3. Dateiname ist die Adresse und bleibt nach der Veröffentlichung unverändert. Er ist der
    Suchbegriff des Eintrags. Der Titel steht in der `h1`. Siehe „Die Namenslogik".
 4. Im Kopf der Datei Titel, Beschreibung, `canonical`, `og:`-Angaben und den Block
@@ -61,8 +64,8 @@ Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht
 5. Inhalt einsetzen: `h1`, `w-deck`, Text in `w-text`. Die Schiene darunter bekommt die
    Angaben, bei längeren Texten das Inhaltsverzeichnis und immer die Liste der Einträge mit
    `aria-current="true"` auf dem eigenen.
-6. Vier Stellen nachziehen: die Zeile im Register von `marken-der-zukunft.html`, dieselbe
-   Zeile im Verlauf von `marken-der-zukunft/website-der-zukunft.html`, die Liste der Einträge
+6. Vier Stellen nachziehen: die Zeile im Register von `markenkommunikation-der-zukunft.html`, dieselbe
+   Zeile im Verlauf von `markenkommunikation-der-zukunft/website-der-zukunft.html`, die Liste der Einträge
    in der Schiene jedes Eintrags und den Feed. Ein Modul auf der Startseite gibt es nicht.
 7. Ansehen, Nebenzweig pushen, Christian den Vercel-Vorschaulink schicken.
 8. Nach seiner Freigabe `sitemap.xml` ergänzen, im Preflight die erwartete Seitenzahl
@@ -161,8 +164,8 @@ Seiten erhöhen. Die Datei steht in der Ausnahmeliste des Preflights.
 ## Der Zugang von der Website
 
 Die Startseite hat kein eigenes Modul, das in den Bereich führt. Der Zugang steht im Footer
-in der Spalte „Wissen" an erster Stelle: **Marken der Zukunft**, verlinkt auf
-`marken-der-zukunft`. Geändert wird der Eintrag in `_footer.partial.html`, danach
+in der Spalte „Wissen" an erster Stelle: **Markenkommunikation der Zukunft**, verlinkt auf
+`markenkommunikation-der-zukunft`. Geändert wird der Eintrag in `_footer.partial.html`, danach
 `python3 tools/sync-footer.py`. Das Skript überspringt Seiten mit `data-bereich`, weil der
 Bereich seinen eigenen schmalen Fuß trägt.
 
