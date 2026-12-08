@@ -1,5 +1,126 @@
 # CONCRETE Relaunch
 
+## 06.12.2026 – Agentur-Reel auf Corporate Design
+
+- Oberes Bildmodul auf Corporate Design zeigt das Agentur-Reel der
+  Projekteseite, `assets/projects/agentur-reel-720-v2.mp4`.
+- `cd-system.mp4` ist auf keiner Seite mehr eingebunden, die Datei bleibt
+  liegen.
+
+## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
+
+- Erstgespraech: Das Foto von Christian steht links am Bildrand, auf dem Telefon
+  wird er nicht mehr angeschnitten.
+- Ueber uns: Die Korallflaeche der Geschaeftsfuehrermodule zieht sich hinter die
+  Rundung des Fotos, die Luecke an den unteren Bildecken ist weg.
+- Beides nur unterhalb von 860 Pixeln, am Schreibtisch unveraendert.
+
+## 02.12.2026 – Fokuspunkt der Kundenportraits
+
+- Im Zitatmodul der Projektseiten liegt die Augenlinie bei 38 Prozent der
+  Containerhoehe, der Kopf steht ueber der Bildmitte.
+- Der Wert ist je Portrait gemessen, aus Gesichtsrahmen und Kopfoberkante, und
+  getrennt gesetzt fuer Schreibtisch (1:1) und Telefon (6:5).
+- 29 der 33 Portraits tragen --quote-focus und --quote-focus-m. Die vier
+  Querformate werden senkrecht nicht beschnitten.
+
+## 02.12.2026 – Kundenzitate zum Aufklappen
+
+- Kundenzitate auf den Projektseiten zeigen zehn Zeilen, darunter ein Knopf
+  „Weiterlesen", der den Rest aufklappt.
+- Die zehnte Zeile laeuft in einen Verlauf der Fallfarbe aus. Ohne JavaScript
+  bleibt das Zitat vollstaendig sichtbar.
+- Telefon: 30 von 35 Zitaten bekommen den Knopf, am Schreibtisch zwei.
+
+## 02.12.2026 – Telefon, dritte Runde
+
+- Kundenzitat auf den Projektseiten: Foto zwei Drittel so hoch, Korallflaeche
+  eckig und hinter dem Foto.
+
+- Zitatmodul unten abgerundet, Foto buendig, keine Koralle mehr an den Ecken.
+- Aktivierungsmodul: links gerade, rechts rund (zweite Runde war gedreht).
+- Headlines ignorieren auf dem Telefon die gesetzten Umbrueche und fuellen
+  die Zeilen; vor jedem `<br>` in einer Headline steht jetzt ein Leerzeichen.
+
+## 02.12.2026 – Telefon, zweite Runde
+
+- Randabfallende Bild- und Videocontainer sind nur an der Kante im Grid
+  gerundet, am Fensterrand gerade.
+- Grunge ragt auf dem Telefon rund 80 statt 12 Pixel ueber den Rand.
+- Sektionslinien auf den Standortseiten, Linie ueber der Prozessliste und
+  Linie ueber dem Footer-Logo auf dem Telefon entfernt.
+- Prozessliste: Ziffer und Titel gleich gross, gleiche Oberlaenge.
+- Standortmodul: Eyebrow ueber dem Foto. FAQ-Zeilenabstand 1,25.
+
+## 02.12.2026 – Mobile Module geradegerückt
+
+- Seitenheadline auf dem Telefon wird passend zur Breite berechnet (bis 12,5
+  Prozent der Fensterbreite), ohne Wortumbruch. Logik in `site.js`.
+- Bildmodul: Rahmen mit Video 16:9, mit Galerie 16:10 statt fester Hoehe.
+- Zitatmodul, FAQ-Bild und Markenpfeil auf dem Telefon korrigiert.
+- Cache-Buster v=260.
+
+## 02.12.2026 – Sitemap und IndexNow nachgezogen
+
+- Sitemap neu gebaut, alle 164 URLs tragen das Commit-Datum 01.12.2026.
+  Davor stand dort der 28.11., obwohl seitdem fast jede Seite geaendert wurde.
+- IndexNow mit allen 164 URLs angestossen, Antwort 200.
+
+## 01.12.2026 – Bildergalerie startet im Sichtbereich
+
+- Galerie in Website Design und Package Design laeuft erst, wenn das Modul zu
+  einem Viertel im Bild ist, und pausiert beim Wegscrollen.
+- Alle Slides werden kurz nach dem Seitenaufruf vorgeladen, damit kein
+  Wechsel auf einen Download wartet.
+
+## 01.12.2026 – Seitenkoepfe vereinheitlicht
+
+- 86 Heroes auf das Muster von Corporate Design gebracht: ohne Eyebrow, mit
+  Markenpfeil, eingerueckter Copy und korallfarbener Textur rechts.
+- Betrifft Leistungs-, Branchen-, Phasen- und Wissensseiten. Ausgenommen sind
+  Magazinartikel, Cases, Hamburg, Frankfurt, Datenschutz und Impressum.
+
+## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
+
+- FAQ als Akkordeon auf Corporate Design, Website Design, Package Design und
+  der Situationsseite; Fragen in Arame Regular, Antwort plus Artikel-Link.
+- Situationsseite „Marke nicht mitgewachsen" von 214 auf 584 Woerter, mit
+  Zitatmodul, Rezensionen und FAQ.
+- FAQ-Bildcontainer ragt links aus dem Grid und unterlappt den Markenpfeil,
+  auf allen fuenf Seiten mit diesem Modul.
+- Markenpfeil in der FAQ-Sektion jetzt auch auf Website modernisieren und der
+  Situationsseite „Marke nicht mitgewachsen".
+
+## 01.12.2026 – Fragenlisten verlinkt
+
+- 24 Fragen auf 17 Seiten verlinken jetzt auf ihren Wissensartikel,
+  erkennbar an dezenter Unterstreichung.
+- Von 130 Teaser-Fragen haben 27 einen Artikel; fuer 103 fehlen Antworten.
+- FAQPage-Schema bringt keine Rich Results mehr (Google, Mai 2026).
+
+## 01.12.2026 – Standortseiten Hamburg und Frankfurt überarbeitet
+
+- Hero ohne Topline, mit Markenpfeil und zwei Buttons.
+- Bildmodul unter dem Hero mit dem Agentur-Reel, Textur lappt darueber.
+- Trennlinien der `local-sec` am Satzspiegel statt ueber volle Breite.
+- Eyebrows raus, Projekt-Headline „Ausgewaehlte Projekte fuer Hamburger
+  Brands.", Prozess-Headline „Unser Prozess: Klar in den Schritten.".
+- Standortblock neu getextet, Headline „In Hamburg gegruendet.".
+- Prozessraster 1,05 zu 1, Signalkarten alle zweizeilig.
+- Frankfurt gleichgezogen: Stage wird Bildmodul mit Reel, Headlines
+  „Ausgewaehlte Projekte fuer Rhein-Main-Brands." und „Nah an Rhein-Main.".
+- Projektlisten auf acht: system 360 in Hamburg, Highr. in Frankfurt.
+
+## 01.12.2026 – Package Design neu aufgebaut
+
+- Aufbau nach dem Muster von Corporate Design, bedeutet-Block im Zickzack,
+  Zitatmodul stoesst nach oben in die freie Flaeche.
+- Textbestand uebernommen und ausgebaut, 443 auf 810 Woerter.
+- Galerie aus sieben Packshots im Bildmodul (`galerie-pack/`).
+- Projektreferenzen sieben statt fuenf, Rezensionen zwoelf auf sechs.
+- Repariert: abgeschnittenes `</section>` im Rezensionsblock, doppelte
+  Linkzeile unter der Knopfreihe.
+
 ## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
 
 - Betontextur im Hero auf `clamp(340px,40vw,760px)`, Bildmodule liegen darueber
@@ -16,7 +137,8 @@
 
 - Aufbau nach dem Muster von Website Design: Hero mit Markenpfeil, Lead und
   zwei Buttons, Ziffern raus, Zitatmodul, FAQ mit Foto und Pfeil.
-- Textbestand vollstaendig uebernommen und ausgebaut, 502 auf 2.525 Woerter.
+- Textbestand vollstaendig uebernommen, 502 auf 520 Woerter im eigenen Seitentext;
+  der Rest des Zuwachses kommt aus den neuen Modulen, vor allem den Rezensionen.
 - Podcast-Hinweis kompakt in der Sektion „Warum ist Corporate Design wichtig".
 - Hero-Video: aus der NextBed-Bildmarke waechst das Kreisraster der
   Praesentation (Chart 66 bis 70), danach die Kissenkante mit der Typo von

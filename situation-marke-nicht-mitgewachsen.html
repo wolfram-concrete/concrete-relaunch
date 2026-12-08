@@ -23,8 +23,40 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
+.cols--kopfumbruch>h2{white-space:normal;max-width:14ch;text-wrap:balance}
+@media(max-width:820px){.cols--kopfumbruch>h2{max-width:none}}
+.wsec{padding-block:clamp(48px,7vw,104px)}
+.wsec h2{font-family:"Arame";font-weight:700;font-size:clamp(26px,3.2vw,46px);line-height:1;margin:0 0 var(--s4);max-width:22ch}
+.voice-grid .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px)}
+.voice-grid .personal-voice--hoch{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;margin-top:clamp(-150px,-7vw,-24px);margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad) + clamp(14px,2.4vw,46px)));border-radius:0;overflow:visible;background:var(--coral)}
+.voice-grid .personal-voice--hoch .personal-voice__text{order:2;border-radius:0;display:flex;flex-direction:column;justify-content:center}
+.voice-grid .personal-voice--hoch .stimme-media{order:1;border-radius:var(--radius-media);overflow:hidden;height:100%;min-height:0}
+.personal-voice blockquote{font-family:"Arame";font-weight:700;font-size:clamp(19px,1.8vw,27px);line-height:1.18;letter-spacing:-.005em}
+.voice-grid .personal-voice--hoch blockquote{font-size:clamp(18px,1.45vw,21px);line-height:1.3;text-wrap:pretty}
+.voice-grid .plx{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+.wsec--rechts .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px)}
+.wsec--rechts .container > *{grid-column:2}
+.wsec--rechts h2{font-size:clamp(24px,2.5vw,36px);max-width:none}
+.wsec--rechts .faq-bild{grid-column:1;grid-row:1/span 99;align-self:stretch;margin:0;margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad)) / 2);min-height:clamp(320px,38vw,620px);overflow:hidden;border-radius:var(--radius-media);background:var(--paper-deep)}
+.wsec--rechts .faq-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px 12px}
+.faq-akk{max-width:80ch}
+.faq-akk details{border-top:1px solid var(--rule)}
+.faq-akk details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-akk summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:18px 0;font-family:"Arame";font-weight:400;font-size:clamp(18px,1.6vw,23px);line-height:1.25;text-wrap:pretty}
+.faq-akk summary::-webkit-details-marker{display:none}
+.faq-akk summary::after{content:"+";color:var(--coral);font-family:"Grotesk";font-weight:700;flex:0 0 auto}
+.faq-akk details[open] summary::after{content:"\2212"}
+.faq-akk details > p{margin:0 0 18px;max-width:72ch;color:var(--ink-60);line-height:1.62;font-size:var(--fs-body)}
+@media(max-width:860px){.voice-grid .container{grid-template-columns:minmax(0,1fr)}.voice-grid .personal-voice--hoch{min-width:0}.voice-grid .personal-voice--hoch .stimme-media img{width:100%;height:100%;object-fit:cover}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0 0 var(--radius-media) var(--radius-media);overflow:hidden}.voice-grid .personal-voice--hoch .stimme-media{border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
+@media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
+@media(max-width:860px){.wsec--rechts .container{display:block}}
+@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4);margin-left:0;min-height:0}.wsec--rechts .faq-bild img{height:auto}}
+.pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
+.pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.pfeil-band{display:none}}
 .page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px)}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(36px,6.2vw,96px);line-height:.9;margin:0;max-width:18ch;font-kerning:normal}
@@ -119,16 +151,106 @@
 </div></section>
 <section class="situation-visual" data-screen-label="Bildmotiv"><div class="situation-visual__frame rv-media"><img class="plx" data-plx="7" src="assets/situationen/01-team-baustelle.jpg" alt="" loading="eager" width="3200" height="2128"></div><img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014"></section>
 <section class="sec sec--line" data-screen-label="Woran ihr es merkt"><div class="container cols cols--third">
-<h2 class="rv">Woran ihr es merkt</h2>
+<h2 class="rv">Woran ihr es merkt.</h2>
 <div class="rv"><ol class="sym sym--num"><li>Der erste Eindruck der Website passt nicht mehr zur tatsächlichen Qualität eurer Arbeit.</li><li>Neue Zielkunden verstehen nicht auf Anhieb, auf welchem Niveau ihr arbeitet.</li><li>Intern ist das Unternehmen weiter als das, was nach außen sichtbar wird.</li><li>Präsentationen und Unterlagen werden vor wichtigen Terminen jedes Mal „schnell aufgehübscht".</li></ol></div>
+</div></section><section class="sec sec--line" data-screen-label="Was es kostet"><div class="container cols cols--third cols--kopfumbruch">
+<h2 class="rv">Was es kostet, wenn der Auftritt zurückbleibt.</h2>
+<div class="rv">
+<p>Der Abstand zwischen Substanz und Auftritt kostet jeden Tag ein wenig. Im Vertrieb erklärt euer Team, was die Unterlagen nicht zeigen, und jedes Gespräch beginnt eine Stufe tiefer.</p>
+<p>Bei Ausschreibungen und Pitches entscheidet oft die Unterlage, bevor jemand mit euch spricht. Im Recruiting vergleichen Bewerber eure Karriereseite mit der von Wettbewerbern, die souveräner auftreten, ohne besser zu arbeiten.</p>
+<p>Intern kostet es Zeit: Vor jedem wichtigen Termin werden Präsentationen neu zusammengebaut, weil es keine Vorlage gibt, die trägt.</p>
+</div>
+</div></section><section class="wsec voice-grid" data-screen-label="Unsere Sicht"><div class="container">
+<div class="personal-voice personal-voice--hoch rv-media plx" data-plx="-4">
+<div class="personal-voice__text">
+<blockquote>„Die meisten, die mit einem Designwunsch zu uns kommen, haben kein Designproblem. Ihr Auftritt ist stehen geblieben, während das Unternehmen weitergegangen ist."</blockquote>
+<p class="personal-voice__author">Wolfram Stratmann<br><b>CONCRETE – Brandbuilding GmbH</b></p>
+</div>
+<div class="stimme-media"><img src="assets/team/wolfram-portrait.jpg" alt="Wolfram Stratmann, CONCRETE Brandbuilding" loading="lazy" width="1095" height="1600" decoding="async"></div>
+</div>
 </div></section>
 <section class="sec" data-screen-label="Wie wir helfen"><div class="container">
-<h2 class="rv">Wie wir helfen</h2>
+<h2 class="rv">Wie wir helfen.</h2>
 <div class="help"><article class="rv"><h3>Marke verstehen</h3><p>Wir messen den Abstand zwischen Substanz und Auftritt: Marken-Check, Zielgruppen- und Wettbewerbsblick, Gespräche mit Team und Kunden.</p></article><article class="rv"><h3>Re&shy;positionierung</h3><p>Positionierung und Brand Story werden auf den heutigen Stand des Unternehmens gehoben, nicht neu erfunden, sondern scharf gestellt.</p></article><article class="rv"><h3>Rebranding</h3><p>Corporate Design, Website und Kommunikationsmittel machen die gewachsene Qualität sichtbar, konsistent an jedem Touchpoint.</p></article></div>
+</div></section><section class="sec sec--line" data-screen-label="Was wir zuerst anschauen"><div class="container cols cols--third cols--kopfumbruch">
+<h2 class="rv">Was wir zuerst anschauen.</h2>
+<div class="rv">
+<p>Wir beginnen an den drei Orten, an denen der Abstand am teuersten ist: eure Website, die Unterlagen im Vertrieb und die Seite, auf der sich Bewerber ein Bild machen. Dort zeigt sich in wenigen Minuten, ob die Gestaltung das Problem ist oder die Positionierung dahinter.</p>
+<p>Bis zur Präsentation der Designrouten vergehen zwei bis drei Wochen. Im Schnitt steht ein fertiges Branding nach vier Wochen, bei kurzen Entscheidungswegen auch nach zwei. Eine neue Website kommt als eigener Abschnitt dazu.</p>
+</div>
+</div></section><section class="sec sec--line" data-screen-label="Wann nicht"><div class="container cols cols--third cols--kopfumbruch">
+<h2 class="rv">Wann ein Rebranding nicht die Antwort ist.</h2>
+<div class="rv">
+<p>Wenn Anfragen ausbleiben, weil das Angebot nicht passt oder im Vertrieb zu wenig Kontakte entstehen, löst ein neuer Auftritt das nicht. Das sagen wir im Erstgespräch, bevor ein Angebot entsteht.</p>
+<p>Oft reicht auch ein Teilschritt: eine geschärfte Positionierung ohne neues Logo, oder eine neue Website auf dem bestehenden Design.</p>
+</div>
 </div></section>
 <section class="sec" data-screen-label="Passende Cases"><div class="container">
 <div class="sec-head-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s4)"><h2 style="margin:0">Passende Projekte</h2><a class="link-arrow" href="projekte">Zu allen Projekten</a></div>
 <div class="crefs"><a class="rv" href="case-medium"><span class="med"><div class="img-plx" data-plx="-4"><img src="assets/cases/refs/medium-architekten.jpg" alt="medium Architekten" loading="lazy" decoding="async" width="1200" height="798"></div></span><span class="ctitle"><b>medium Architekten</b><i>Rebranding</i></span><em>Marke und gewachsene Architekturqualität angleichen.</em></a><a class="rv" style="--d:.09s" href="case-bgf"><span class="med"><div class="img-plx" data-plx="-4"><img src="assets/cases/refs/bgf.jpg" alt="BGF+" loading="lazy" decoding="async" width="1200" height="675"></div></span><span class="ctitle"><b>BGF+</b><i>Rebranding</i></span><em>Gewachsene Architekturqualität im Auftritt sichtbar machen.</em></a><a class="rv" style="--d:.18s" href="case-finaplus"><span class="med"><div class="img-plx" data-plx="-4"><img src="assets/cases/refs/finaplus.jpg" alt="FinaPlus" loading="lazy" decoding="async" width="1200" height="675"></div></span><span class="ctitle"><b>FinaPlus</b><i>Rebranding</i></span><em>Gewachsene WealthTech-Qualität sichtbar und systemfähig machen.</em></a></div>
+</div></section><section class="reviews sec--line" data-screen-label="Google-Rezensionen">
+    <div class="container">
+      <h2 class="reviews__title rv">Das sagen Kunden, <br>deren Marke nachgezogen ist.</h2>
+      <div class="reviews__body">
+      <div class="reviews__head rv">
+        <span class="reviews__score">5,0 <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></span>
+        <span class="reviews__meta">Google-Rezensionen · <a class="link-arrow" href="https://www.google.com/search?q=CONCRETE+Brandbuilding+GmbH+Rezensionen" target="_blank" rel="noopener noreferrer">Alle Rezensionen lesen</a></span>
+        <div class="reviews__nav"><button type="button" class="prev" data-rev-prev aria-label="Vorherige Rezensionen"><i class="icon-arrow"></i></button><button type="button" data-rev-next aria-label="Weitere Rezensionen"><i class="icon-arrow"></i></button></div>
+      </div>
+      <div class="reviews__track rv" data-revtrack>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/goodbytz-lea-opt.webp" alt="Lea Ley, goodBytz" loading="lazy" style="object-position:50% 3%" width="2400" height="3600" decoding="async"><img class="review__brand" src="assets/clients/goodbytz.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"></div>
+          <blockquote>„Aus einer bestehenden Seite wurde ein hochwertiger Markenauftritt mit klarer Struktur, starkem Design und spielerischen Animationen. <b>Trotz des engen Timings wurden alle Deadlines eingehalten.</b><span class="more"> Ich kann CONCRETE von Herzen weiterempfehlen. Wir von goodBytz standen kurz vor einem wichtigen Launch und haben sehr kurzfristig nach einer Agentur gesucht, die unsere Website innerhalb von nur drei Wochen nicht nur technisch überarbeitet, sondern auch gestalterisch auf ein neues Level hebt. Gemeinsam mit Wolfram und seinem Team ist genau das gelungen. Besonders beeindruckt hat uns die Verlässlichkeit im gesamten Prozess: Alle Deadlines wurden eingehalten und gleichzeitig wurde individuell auf unsere Wünsche eingegangen. Wir sind mit dem Endergebnis wirklich sehr zufrieden und freuen uns darauf, auch in Zukunft weitere Projekte gemeinsam umzusetzen.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Lea Ley<small>goodBytz</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/mdb-markus.jpg" alt="Markus Wiedergrün, Geschäftsführer MDB Finance" loading="lazy" style="object-position:50% 22%" width="932" height="1400" decoding="async"><img class="review__brand" src="assets/clients/mdb.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-mdb-finance">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Die Zusammenarbeit war von Anfang an äußerst angenehm, konstruktiv und auf Augenhöhe. <b>Das Resultat spiegelt unser Unternehmen und unsere Werte optimal wider.</b><span class="more"> Wir als MDB-Finance GmbH möchten uns herzlich bei Concrete für die hervorragende Arbeit an unserem Rebranding und neuen Markenauftritt bedanken. Die Zusammenarbeit war von Anfang an äußerst angenehm, konstruktiv und auf Augenhöhe. Besonders hervorheben möchten wir, dass sehr individuell auf unsere Wünsche und unsere Identität eingegangen wurde. Farben, Motive und Texte waren perfekt aufeinander abgestimmt, und auch in Momenten, in denen wir uns noch nicht zu 100 % wiedergefunden haben, wurde mit viel Geduld und Professionalität so lange weiterentwickelt, bis das Ergebnis genau unseren Vorstellungen entsprach. Das Resultat überzeugt uns nicht nur optisch, sondern spiegelt auch unser Unternehmen und unsere Werte optimal wider. Wir sind rundum zufrieden, sowohl mit dem Prozess als auch mit dem Endergebnis.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Markus Wiedergrün<small>Geschäftsführer · MDB-Finance GmbH</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/link.jpg" alt="Link, Icons und interne Kommunikation" loading="lazy" width="1200" height="800" decoding="async"><img class="review__brand" src="assets/clients/link.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-link">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„<b>Das Team versteht sofort, worauf es uns ankommt.</b> Durchdachte Designideen, inklusive Erklärungen, warum welcher Stil gut zu uns passt.<span class="more"> Wir arbeiten seit Kurzem mit concrete brandbuilding zusammen und sind begeistert von der Zusammenarbeit! Gemeinsam haben wir Icons für unsere neue Mitarbeiterkleidung entwickelt, und gleich zu Beginn war klar: Das Team versteht sofort, worauf es uns ankommt. Schon kurz nach dem ersten Austausch haben wir ein passendes Angebot erhalten, das sogar per Video nochmal anschaulich erklärt wurde. In unserem ersten Call zur Feinabstimmung wurden uns durchdachte Designideen vorgestellt, inklusive Erklärungen, warum welcher Stil oder Ansatz gut zu uns passt. Nach unserer internen Entscheidung zum finalen Stil kamen die finalen Entwürfe innerhalb kürzester Zeit, schnell, professionell und absolut hochwertig. Besonders schätzen wir, dass das Team jederzeit offen für unsere Ideen und Anmerkungen war. Das Ergebnis kann sich sehen lassen, und wir freuen uns sehr, nun schon das zweite Projekt gemeinsam zu starten! Vielen Dank für die tolle Zusammenarbeit, absolut empfehlenswert!</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Lena Wilms<small>Head of Human Resources · Waldemar Link GmbH &amp; Co. KG</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/conlivo.jpg" alt="Conlivo, Rebranding von CONCRETE" loading="lazy" width="1200" height="799" decoding="async"><img class="review__brand" src="assets/clients/conlivo.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-conlivo">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Neues Branding, neues Level, dank Concrete. <b>Für den nächsten Wachstumsschritt braucht es ein professionelles Rebranding, von Grund auf und bis ins Detail.</b><span class="more"> Neues Branding, neues Level, dank Concrete In der Pre-Seed-Phase haben wir unser ursprüngliches Markenkonzept mit ChatGPT und begrenzter Kreativität selbst aufgesetzt. Funktional, aber mit Luft nach oben. Deshalb war klar: Für den nächsten Wachstumsschritt braucht es ein professionelles Rebranding, von Grund auf und bis ins Detail. Ziel war es, Farben, Schriften, Designelemente, Logo, Website und Print-Materialien vollständig zu überarbeiten oder überhaupt zu entwickeln. Allerdings ohne unsere bestehende Markenidentität komplett zu verlieren. Schon der Projektstart hat uns beeindruckt: Wolfram hatte sofort ein Gespür für unseren Standpunkt, unsere Herausforderungen und unseren Bedarf. Das daraufhin übermittelte Angebot war nicht nur fair und transparent, sondern auch modular aufgebaut. Eine Zusammenarbeit auf Augenhöhe von Anfang an. Der wichtigste Teil folgte direkt danach: Christian hat sich intensiv mit unserem Produkt, unserem Markt und unseren Zielgruppen auseinandergesetzt. Der von uns ausgefüllte Fragebogen diente ihm als Grundlage und das Ergebnis hat uns ehrlich gesagt überrascht: Auf über 30 Seiten Präsi wurden unsere Vorstellungen zur Kundenansprache und Positionierung so klar und präzise formuliert, wie wir es selbst nie geschafft hätten. Es war genau das, was wir immer im Kopf hatten, aber nie richtig ausdrücken konnten. Was die Umsetzung betrifft: Die Zusammenarbeit war schnell, strukturiert und zuverlässig, mit einem klaren Prozess, professionellen Abstimmungen und reibungslosen Korrekturschleifen. Änderungswünsche wurden direkt umgesetzt und das finale Design hat uns auf Anhieb überzeugt: modern, markant und passgenau zu unserem Produkt und unserer Zielgruppe. Hervorzuheben ist auch das hervorragend organisierte Fotoshooting, bei dem sich nicht nur das Design, sondern auch das Storytelling unseres neuen Auftritts konsequent fortgesetzt hat. Auch das Netzwerk von Concrete hat sich als großer Mehrwert erwiesen: Wir konnten auf geprüfte Partner zurückgreifen, mit denen bereits eine Erfolgreiche Zusammenarbeit besteht. Das betrifft Fotografen, Models und Druckereien bei uns in Hamburg. Für uns war der gesamte Prozess angenehm, effizient und inspirierend, mit einem Ergebnis, das unser Team stolz macht. Beginnend bei dem neuen Logo, über unsere neue Homepage und den Visitenkarten + weiteren Print-Materialien. Eine klare Empfehlung: Nicht nur für das Ergebnis, sondern für die Art der Zusammenarbeit.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Lennart Jörn<small>Gründer · Conlivo</small></figcaption>
+        </figure>
+
+
+<figure class="review">
+          <div class="review__media"><img src="assets/cases/solit/daniel-mensing.jpg" alt="Daniel Mensing, Co-Founder SOLIT Marketing" loading="lazy" style="object-position:50% 30%" width="1024" height="1540" decoding="async"><img class="review__brand" src="assets/clients/solit.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-solit">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Klar herausgearbeitete Positionierung, klasse Design, sehr gute Wiedererkennbarkeit. <b>Die Marke und das, was wir tun, wird leicht verstanden.</b><span class="more"> Wir haben mit Concrete eine komplett neue Agenturmarke entwickelt (=> SOLIT Marketing) , um uns strategisch neu auszurichten. Von der ersten Vorbesprechung bis zur Abnahme der Website verlief das Projekt hoch professionell und wir sind mit dem Ergebnis in vielerlei Hinsicht sehr zufrieden. Klar herausgearbeitete Positionierung, klasse Design, sehr gute Wiedererkennbarkeit und Differenzierung von Wettbewerbern. Die Marke und das was wir tun wird von Kundinnen und Kunden leicht verstanden. Wir sind extrem zufrieden.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Daniel Mensing<small>Geschäftsführer · SOLIT Marketing</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/ralph-portrait.webp" alt="Ralph Röhr, Vertriebsleitung NextBed" loading="lazy" style="object-position:50% 22%" width="624" height="790" decoding="async"><img class="review__brand" src="assets/clients/nextbed.webp" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-nextbed">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Die Zusammenarbeit mit Euch war von Anfang bis Ende inspirierend und professionell. <b>Ihr habt es geschafft, unsere neue Marke NextBed mit kreativen Ideen und einer klaren Strategie perfekt zum Leben zu erwecken.</b><span class="more"> Wir sind mit dem Ergebnis mehr als zufrieden und können Concrete uneingeschränkt weiterempfehlen.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Ralph Röhr<small>Vertriebsleitung · NextBed</small></figcaption>
+        </figure>
+
+
+
+
+
+
+</div>
+      </div>
+    </div>
+  </section><section class="wsec wsec--rechts" data-screen-label="FAQ"><div class="container">
+<figure class="faq-bild rv-media"><img src="assets/team/wolfram-erstgespraech.jpg" alt="Wolfram Stratmann mit einem Buch in der Hand" width="1600" height="1064" loading="lazy" decoding="async"></figure>
+<h2 class="rv" style="margin-bottom:var(--s4);max-width:32ch">Fragen, die uns immer wieder gestellt werden.</h2>
+<div class="rv">
+<div class="faq-akk">
+<details><summary>Reicht es, wenn wir nur die Website erneuern?</summary><p>Oft nicht. Wenn die Positionierung unscharf ist, wird die neue Website schöner und sagt dasselbe. Im Erstgespräch prüfen wir, ob die Substanz schon klar beschrieben ist. Wenn ja, reicht die Website.</p></details>
+<details><summary>Müssen wir unseren Namen ändern?</summary><p>Selten. Ein eingeführter Name trägt Bekanntheit, die ihr nicht noch einmal aufbauen wollt. Wir ändern ihn, wenn er das heutige Geschäft falsch beschreibt oder rechtlich im Weg steht.</p></details>
+<details><summary>Was passiert mit unseren bestehenden Materialien?</summary><p>Wir sortieren, was weiterläuft und was ersetzt wird. Gedrucktes wird meist aufgebraucht, digitale Vorlagen tauschen wir zu einem Stichtag. Den Rollout planen wir so, dass ihr nicht alles gleichzeitig neu produzieren müsst.</p></details>
+</div>
+<p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p>
+<div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div>
+</div>
 </div></section>
 <div class="coral-wrap" style="margin-top:clamp(48px,7vw,110px)" data-screen-label="Projekt besprechen">
     <div class="coral-block rv-block-r">
@@ -233,6 +355,6 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
 </body>
 </html>

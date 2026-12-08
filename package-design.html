@@ -21,10 +21,79 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
+.faq-akk{max-width:80ch}
+.faq-akk details{border-top:1px solid var(--rule)}
+.faq-akk details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-akk summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:18px 0;font-family:"Arame";font-weight:400;font-size:clamp(18px,1.6vw,23px);line-height:1.25;text-wrap:pretty}
+.faq-akk summary::-webkit-details-marker{display:none}
+.faq-akk summary::after{content:"+";color:var(--coral);font-family:"Grotesk";font-weight:700;flex:0 0 auto}
+.faq-akk details[open] summary::after{content:"\2212"}
+.faq-akk details > p{margin:0 0 18px;max-width:72ch;color:var(--ink-60);line-height:1.62;font-size:var(--fs-body)}
+.faq-akk .link-arrow{margin-bottom:20px;display:inline-flex}
+.faql li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(23,21,19,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .25s,text-decoration-color .25s}
+.faql li a:hover,.faql li a:focus-visible{color:var(--coral);text-decoration-color:currentColor}
+.wsec--duo .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
+.wsec--duo h2{margin:0 0 var(--s4)}
+.wsec--duo .duo__rechts{margin-top:clamp(120px,17vw,280px)}
+.wsec--duo .duo__rechts h2{max-width:26ch}
+@media(max-width:860px){.wsec--duo .container{grid-template-columns:1fr}.wsec--duo .duo__rechts{margin-top:0}}
 
-.page-head{padding-block:clamp(120px,18vw,240px) clamp(48px,6vw,88px)}
+.page-head{padding-block:clamp(190px,22vw,330px) clamp(42px,5vw,72px)}
+.wsec{padding-block:clamp(48px,7vw,104px)}
+.wsec h2{font-family:"Arame";font-weight:700;font-size:clamp(26px,3.2vw,46px);line-height:1;margin:0 0 var(--s4);max-width:22ch}
+.wsec--indent .container{padding-left:calc(var(--pad) + var(--indent))}
+.wsec--split .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
+.wsec--split h2{margin:0}
+.voice-grid .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px)}
+.voice-grid .personal-voice--hoch{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;margin-top:clamp(-460px,-27vw,-90px);margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad) + clamp(14px,2.4vw,46px)));border-radius:0;overflow:visible;background:var(--coral)}
+.voice-grid .personal-voice--hoch .personal-voice__text{order:2;border-radius:0;display:flex;flex-direction:column;justify-content:center}
+.voice-grid .personal-voice--hoch .stimme-media{order:1;border-radius:var(--radius-media);overflow:hidden;height:100%;min-height:0}
+.voice-grid .personal-voice--hoch .stimme-media img{object-position:50% 38%}
+.personal-voice blockquote{font-family:"Arame";font-weight:700;font-size:clamp(19px,1.8vw,27px);line-height:1.18;letter-spacing:-.005em}
+.voice-grid .personal-voice--hoch blockquote{font-size:clamp(18px,1.45vw,21px);line-height:1.3;text-wrap:pretty}
+.voice-grid .personal-voice--hoch .personal-voice__text{padding:clamp(24px,2.6vw,38px)}
+.wsec--nachzitat{padding-top:0;margin-top:clamp(-110px,-4.2vw,-20px)}
+.wsec.wsec--rechts.wsec--nachzitat .container{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:clamp(32px,6vw,96px)}
+.podcast-kompakt{margin-top:clamp(20px,2.4vw,34px);max-width:62ch}
+.podcast-kompakt p{margin:0 0 var(--s2)}
+.podcast-kompakt .podcast-iframe{border-radius:12px;display:block}
+.voice-grid .plx{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.voice-grid .container{grid-template-columns:minmax(0,1fr)}.voice-grid .personal-voice--hoch{min-width:0}.voice-grid .personal-voice--hoch .stimme-media img{width:100%;height:100%;object-fit:cover}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0 0 var(--radius-media) var(--radius-media);overflow:hidden}.voice-grid .personal-voice--hoch .stimme-media{border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
+@media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
+.wsec--band{background:var(--paper-deep)}
+.wsec--band .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
+.wsec--band h2{margin:0}
+.wsec--band{background:transparent}
+.wsec--band .container{display:block}
+.wsec--band h2{margin:0 0 var(--s4)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px 12px}
+.btnrow .button{white-space:nowrap}
+.wsec--rechts .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px)}
+.wsec--rechts .container > *{grid-column:2}
+.wsec--rechts h2{font-size:clamp(24px,2.5vw,36px);max-width:none}
+@media(max-width:860px){.wsec--rechts .container{display:block}}
+.wsec--rechts .faq-bild{grid-column:1;grid-row:1/span 99;align-self:stretch;margin:0;margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad)) / 2);min-height:clamp(320px,38vw,620px);overflow:hidden;border-radius:var(--radius-media);background:var(--paper-deep)}
+.wsec--rechts .faq-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;display:block}
+@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4);margin-left:0;min-height:0}.wsec--rechts .faq-bild img{height:auto}}
+.pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
+.pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
+@media(max-width:860px){.pfeil-band{display:none}}
+.themen-zeile{display:grid;grid-template-columns:clamp(96px,11vw,190px) minmax(0,1fr);align-items:start;gap:var(--s4) clamp(24px,4vw,64px)}
+.themen-zeile .brand-arrow{width:100%;margin-top:10px}
+@media(max-width:700px){.themen-zeile{grid-template-columns:1fr}}
+.page-head__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:var(--s5) 0 0 var(--indent)}
+.gal{position:absolute;inset:0;overflow:hidden}
+.gal__track{display:flex;height:100%;transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.gal__slide{flex:0 0 100%;height:100%;margin:0}
+.gal__slide img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block}
+.gal__nav{position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:2;display:flex;gap:8px}
+.gal__nav button{width:34px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.gal__nav span{display:block;height:3px;border-radius:2px;background:rgba(243,239,231,.55);transition:background .3s}
+.gal__nav button[aria-selected="true"] span{background:var(--coral)}
+@media(prefers-reduced-motion:reduce){.gal__track{transition:none}}
+@media(min-width:701px){.situation-visual__frame{height:auto;aspect-ratio:16/9}}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(36px,6vw,92px);line-height:.9;margin:0;max-width:22ch;font-kerning:normal;text-wrap:balance}
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:74ch;text-wrap:pretty;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
@@ -116,42 +185,106 @@
   <ul class="social-links"><li><a class="li" href="https://www.linkedin.com/company/concrete-brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf LinkedIn"></a></li><li><a class="ig" href="https://www.instagram.com/concrete.brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf Instagram"></a></li></ul>
 </nav>
 <main id="main">
-<section class="page-head" data-screen-label="Intro"><div class="container">
-<span class="eyebrow">Leistung · Phase 02 Definieren · ca. 4 Wochen</span>
+<section class="page-head page-head--indent" data-screen-label="Intro"><div class="container">
 <h1 class="rv rv-d1">Package Design</h1>
+<svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg>
 <p class="lead rv rv-d2">Verpackungen und Etiketten sind oft der erste physische Kontakt mit einer Marke. Im Package Design übersetzen wir Strategie und Designsystem in Formen, Materialien und Looks, die mehr sind als Hüllen: Sie transportieren Werte, wecken Emotionen und bleiben im Gedächtnis.</p>
+<div class="page-head__actions rv rv-d2">
+<a class="button button--solid" href="#projekt-referenzen" data-clarity-event="projects_open">Packaging-Projekte ansehen</a>
+<a class="button" href="erstgespraech" data-clarity-event="first_call_open">Projekt besprechen</a>
+</div>
 </div></section>
-<section class="sec sec--line" data-screen-label="Package Design bedeutet"><div class="container grid">
-<div><span class="num rv">01</span></div>
-<div class="rv"><h2>Package Design bedeutet</h2><p>Package Design bedeutet, die Identität einer Marke in ein Produktkleid zu übertragen. Es definiert:</p>
-<ul class="faql design-aspects">
-<li><strong>Form, Materialität und Haptik</strong>, die zur Markenlogik passen</li>
-<li><strong>Farben, Typografie und Bildwelten</strong>, die Wiedererkennung schaffen</li>
-<li><strong>Usability und Funktion</strong>, die Alltagstauglichkeit sichern</li>
-<li><strong>Etiketten-Design</strong> (z. B. für Wein oder Food), das Geschichten erzählt und Differenzierung schafft</li>
-</ul>
-<p>So wird Verpackung zur Bühne der Marke, ein Teil des Systems, nicht nur ein Behältnis.</p>
-<p class="rv">Die Designvision mit ersten Packaging-Entwürfen braucht 1,5 bis 2 Wochen. Das Ausrollen der konkreten Formate dauert noch einmal rund 2 Wochen. Bei drei bis fünf Formaten steht das Packaging damit nach etwa 4 Wochen. Mehr Varianten verlängern diesen Teil.</p></div>
+<section class="situation-visual" data-screen-label="Bildmotiv"><div class="situation-visual__frame rv-media"><div class="gal" data-gal data-interval="2000"><div class="gal__track"><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/cansort-box.webp" alt="CA’N SORT, Weinbox mit blauer Illustration auf korallfarbenem Muster" width="2400" height="1500" loading="eager" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/noveltea-buehne.webp" alt="Noveltea, vier Flaschen und Gläser auf lila Podesten vor grünem Grund" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/lbp-boxen.webp" alt="Little Big Pasta, orange Take-away-Boxen mit Logo und Plakatmotiv" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/themoc-becher.webp" alt="The Moc, gebrandete Becher und Gläser auf weißen Podesten" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/street-gourmet-boxen.webp" alt="Street Gourmet, Foodtruck mit großem Schriftzug" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/poodlewohl-dosen.webp" alt="Poodlewohl, Futterbeutel Großstadtschnauze mit Illustration" width="2400" height="1500" loading="lazy" decoding="async"></figure><figure class="gal__slide"><img src="assets/website-projects/galerie-pack/goschneider-mailing.webp" alt="goSchneider, Versandschachtel für orthopädische Schuheinlagen auf Orange" width="2400" height="1500" loading="lazy" decoding="async"></figure></div><div class="gal__nav" role="tablist" aria-label="Packaging-Motive"><button type="button" role="tab" aria-selected="true" aria-label="Motiv 1"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 2"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 3"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 4"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 5"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 6"><span></span></button><button type="button" role="tab" aria-selected="false" aria-label="Motiv 7"><span></span></button></div></div></div><img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014"></section>
+<section class="wsec wsec--duo" data-screen-label="Package Design bedeutet"><div class="container"><div class="duo__links rv"><h2>Package Design bedeutet</h2><p>Package Design bedeutet, die Identität einer Marke in ein Produktkleid zu übertragen. Es definiert:</p><ul class="faql"><li>Form, Materialität und Haptik, die zur Markenlogik passen</li><li>Farben, Typografie und Bildwelten, die Wiedererkennung schaffen</li><li>Usability und Funktion, die Alltagstauglichkeit sichern</li><li>Etiketten-Design, zum Beispiel für Wein oder Food, das Geschichten erzählt und Differenzierung schafft</li></ul></div><div class="duo__rechts rv"><h2>So wird die Verpackung Teil des Markensystems.</h2><p>Wir arbeiten dabei in zwei Richtungen gleichzeitig. Nach außen entscheidet die Verpackung, ob ein Produkt im Regal oder auf einer Produktseite erkannt wird. Nach innen entscheidet sie, was die Produktion kostet, wie viele Varianten sich ableiten lassen und wie schnell ein neues Format entsteht.</p><p>Ein Packaging-System beschreibt deshalb mehr als ein Motiv. Es legt fest, welche Fläche die Marke trägt, wo Pflichtangaben stehen, wie sich Sorten unterscheiden und welcher Teil des Designs bei jeder Variante gleich bleibt. Bei CA’N SORT trägt der Deckel die Illustration, bei Poodlewohl unterscheidet die Farbfläche die Sorten, bei Noveltea erzählt das Etikett die Geschichte der Spirituose.</p><p>Materialität gehört zur Gestaltung. Ungestrichenes Papier wirkt anders als lackierter Karton, eine Prägung anders als ein Vierfarbdruck auf Folie. Wir legen das früh fest, weil Material, Format und Budget zusammenhängen.</p><p>Die Designvision mit ersten Packaging-Entwürfen braucht 1,5 bis 2 Wochen. Das Ausrollen der konkreten Formate dauert noch einmal rund 2 Wochen. Bei drei bis fünf Formaten steht das Packaging damit nach etwa 4 Wochen. Mehr Varianten verlängern diesen Teil.</p><p>Zur Lieferung gehören die offenen Dateien, die druckfertigen Daten im Format eurer Druckerei und ein Leitfaden, mit dem sich weitere Varianten im System anlegen lassen.</p></div></div></section><section class="wsec voice-grid" data-screen-label="Unsere Sicht"><div class="container">
+<div class="personal-voice personal-voice--hoch rv-media plx" data-plx="-4">
+<div class="personal-voice__text">
+<blockquote>„Verpackung ist der letzte Meter der Marke, und oft der einzige, den jemand wirklich in der Hand hält."</blockquote>
+<p class="personal-voice__author">Wolfram Stratmann<br><b>CONCRETE – Brandbuilding GmbH</b></p>
+</div>
+<div class="stimme-media"><img src="assets/team/wolfram-portrait.jpg" alt="Wolfram Stratmann, CONCRETE Brandbuilding" loading="lazy" width="1095" height="1600" decoding="async"></div>
+</div>
 </div></section>
-<section class="sec website-projects sec--line" id="projekt-referenzen" data-screen-label="Projektreferenzen" aria-labelledby="projekt-referenzen-title"><div class="container"><div class="website-projects__intro rv"><h2 id="projekt-referenzen-title">Packaging-Projekte</h2><p>Eine Auswahl unserer Arbeiten, mit konkreten Anwendungen dieser Leistung.</p></div><ul class="website-projects__list" aria-label="Projektreferenzen"><li class="website-project rv" style="--project-ratio:2133/960;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-can-sort"><figure class="website-project__media"><img src="assets/cases/can-sort/header.jpg" alt="CA’N SORT, Freunde stoßen mit Wein am Meer auf Mallorca an" width="2133" height="960" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>CA’N SORT</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Verpackung und Präsentation als Teil der Weinmarke.</span></a></li><li class="website-project rv" style="--project-ratio:2400/1436;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-noveltea"><figure class="website-project__media"><img src="assets/cases/noveltea/header.jpg" alt="Noveltea, die Range der Tee-Spirituosen auf grünem Grund" width="2400" height="1436" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Noveltea</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Flaschen- und Etikettendesign für Tee-Spirituosen.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1082;--project-delay:0.12s"><a class="website-project__link" data-plx="-4" href="case-poodlewohl"><figure class="website-project__media"><img src="assets/cases/poodlewohl/header.jpg" alt="Poodlewohl, Keyvisual mit Illustration, Muster und Claim „Des Rudels. Der Familie.“" width="1920" height="1082" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Poodlewohl</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Consumer, Retail &amp; Lifestyle</span><span class="website-project__copy">Ein wiedererkennbares Verpackungssystem für Hundefutter.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-baked"><figure class="website-project__media"><img src="assets/cases/baked/header.jpg" alt="Baked, Keyvisual: glutenfreies Brot wird geteilt" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Baked</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Verpackungsdesign für eine neue Teigmarke.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-street-gourmet"><figure class="website-project__media"><img src="assets/cases/street-gourmet/header.jpg" alt="Street Gourmet, Foodtruck im neuen Design mit großformatigem Schriftzug" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Street Gourmet</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Die Food-Marke auf Verpackungen im Alltag.</span></a></li></ul></div></section>
-<section class="sec sec--line" data-screen-label="Warum ist Package Design wichtig?"><div class="container grid">
-<div><span class="num rv">02</span></div>
-<div class="rv"><h2>Warum ist Package Design wichtig?</h2><p>Am Regal entscheidet sich in Sekunden, ob ein Produkt wahrgenommen wird. Eine gute Verpackung schützt nicht nur, sondern erzählt eine Geschichte: Sie vermittelt Wertigkeit, Differenzierung und Vertrauen. Ob Wein-Etikett, Lebensmittelverpackung oder hochwertiges Unboxing, Package Design ist einer der stärksten Touchpoints, um Markenidentität unmittelbar erlebbar zu machen und Kaufentscheidungen positiv zu beeinflussen.</p></div>
+<section class="wsec wsec--rechts wsec--nachzitat" data-screen-label="Warum ist Package Design wichtig?"><div class="container">
+<h2 class="rv">Warum ist Package Design wichtig?</h2>
+<div class="rv"><p>Am Regal entscheidet sich in Sekunden, ob ein Produkt wahrgenommen wird. Eine gute Verpackung schützt nicht nur, sondern erzählt eine Geschichte: Sie vermittelt Wertigkeit, Differenzierung und Vertrauen. Ob Wein-Etikett, Lebensmittelverpackung oder hochwertiges Unboxing, Package Design ist einer der stärksten Touchpoints, um Markenidentität unmittelbar erlebbar zu machen und Kaufentscheidungen positiv zu beeinflussen.</p><p>Diese Entscheidung fällt heute an zwei Orten. Im Laden zählt, was aus zwei Metern Entfernung erkennbar bleibt. Im Online-Shop zählt, was auf einem Produktbild von 400 Pixeln Kantenlänge übrig bleibt. Ein Packaging, das nur in der Großaufnahme funktioniert, fällt im zweiten Fall durch.</p><p>Nach dem Kauf arbeitet die Verpackung weiter. Sie steht in der Küche, sie wird fotografiert und geteilt, sie begleitet das Produkt bis zum letzten Gebrauch. Das ist Markenfläche, für die niemand Mediabudget zahlt.</p><p>Beim Wiederkauf zählt Wiedererkennung. Wer die Dose im Regal sofort findet, trifft keine neue Entscheidung.</p></div>
 </div></section>
-<section class="sec sec--line" data-screen-label="Wie wir arbeiten"><div class="container grid">
-<div><span class="num rv">03</span></div>
-<div class="rv"><h2>Wie wir arbeiten</h2><p>Wir entwickeln Package Designs, die Markenstrategie und Designsystem konsequent fortführen. Von Moodboards über Materialstudien bis zu finalen Reinzeichnungen entstehen Lösungen, die sowohl ästhetisch überzeugen als auch praktisch funktionieren. Dabei denken wir Produktion, Nachhaltigkeit und Usability immer mit, und arbeiten eng mit Druckereien, Herstellern und Abfüllern zusammen, um Qualität und Machbarkeit sicherzustellen.</p></div>
+<section class="sec website-projects sec--line" id="projekt-referenzen" data-screen-label="Projektreferenzen" aria-labelledby="projekt-referenzen-title"><div class="container"><div class="website-projects__intro rv"><h2 id="projekt-referenzen-title">Packaging-Projekte</h2><p>Eine Auswahl unserer Arbeiten, mit konkreten Anwendungen dieser Leistung.</p></div><ul class="website-projects__list" aria-label="Projektreferenzen"><li class="website-project rv" style="--project-ratio:2133/960;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-can-sort"><figure class="website-project__media"><img src="assets/cases/can-sort/header.jpg" alt="CA’N SORT, Freunde stoßen mit Wein am Meer auf Mallorca an" width="2133" height="960" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>CA’N SORT</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Verpackung und Präsentation als Teil der Weinmarke.</span></a></li><li class="website-project rv" style="--project-ratio:2400/1436;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-noveltea"><figure class="website-project__media"><img src="assets/cases/noveltea/header.jpg" alt="Noveltea, die Range der Tee-Spirituosen auf grünem Grund" width="2400" height="1436" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Noveltea</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Flaschen- und Etikettendesign für Tee-Spirituosen.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1082;--project-delay:0.12s"><a class="website-project__link" data-plx="-4" href="case-poodlewohl"><figure class="website-project__media"><img src="assets/cases/poodlewohl/header.jpg" alt="Poodlewohl, Keyvisual mit Illustration, Muster und Claim „Des Rudels. Der Familie.“" width="1920" height="1082" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Poodlewohl</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Consumer, Retail &amp; Lifestyle</span><span class="website-project__copy">Ein wiedererkennbares Verpackungssystem für Hundefutter.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-baked"><figure class="website-project__media"><img src="assets/cases/baked/header.jpg" alt="Baked, Keyvisual: glutenfreies Brot wird geteilt" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Baked</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Verpackungsdesign für eine neue Teigmarke.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-street-gourmet"><figure class="website-project__media"><img src="assets/cases/street-gourmet/header.jpg" alt="Street Gourmet, Foodtruck im neuen Design mit großformatigem Schriftzug" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>Street Gourmet</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Die Food-Marke auf Verpackungen im Alltag.</span></a></li><li class="website-project rv" style="--project-ratio:2400/1600;--project-delay:0.06s"><a class="website-project__link" data-plx="-4" href="case-the-moc"><figure class="website-project__media"><img src="assets/cases/the-moc/becher-podest.jpg" alt="The Moc, gebrandete Becher und Gläser auf weißen Podesten" width="2400" height="1600" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>The Moc</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Food, Beverage &amp; Hospitality</span><span class="website-project__copy">Becher, Gläser und Kiosk als ein Produktauftritt.</span></a></li><li class="website-project rv" style="--project-ratio:2200/1228;--project-delay:0.12s"><a class="website-project__link" data-plx="4" href="case-goschneider"><figure class="website-project__media"><img src="assets/cases/goschneider/branding-mockup-4.webp" alt="goSchneider, Versandschachtel für orthopädische Schuheinlagen auf Orange" width="2200" height="1228" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>goSchneider</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Consumer, Retail &amp; Lifestyle</span><span class="website-project__copy">Mailing und Geschäftsausstattung im Farbsystem der Marke.</span></a></li></ul></div></section>
+<section class="wsec wsec--split" data-screen-label="Wie wir arbeiten"><div class="container">
+<h2 class="rv">Wie wir arbeiten.</h2>
+<div class="rv"><p>Wir entwickeln Package Designs, die Markenstrategie und Designsystem konsequent fortführen. Von Moodboards über Materialstudien bis zu finalen Reinzeichnungen entstehen Lösungen, die sowohl ästhetisch überzeugen als auch praktisch funktionieren. Dabei denken wir Produktion, Nachhaltigkeit und Usability immer mit, und arbeiten eng mit Druckereien, Herstellern und Abfüllern zusammen, um Qualität und Machbarkeit sicherzustellen.</p><p>Der Weg dahin hat vier Schritte. Zuerst klären wir Sortiment, Formate und Pflichtangaben, damit die Gestaltung auf realen Flächen entsteht. Dann entwickeln wir die Designvision an ein bis zwei Leitformaten, bis Haltung und Wirkung stimmen. Danach rollen wir das System auf die übrigen Formate aus. Zum Schluss folgen Reinzeichnung und Druckdatenabnahme, abgestimmt mit eurer Druckerei oder dem Abfüller.</p><p>Wo es möglich ist, arbeiten wir mit Prüfdrucken und Mustern. Ein Farbton auf dem Bildschirm und derselbe Farbton auf Karton sind zwei verschiedene Dinge.</p><p>Bei Sortimenten mit vielen Varianten legen wir eine Vorlage an, in der nur Sortenname, Farbfläche und Pflichtangaben wechseln. Das hält spätere Erweiterungen günstig.</p></div>
 </div></section>
-<section class="sec sec--line" data-screen-label="FAQ"><div class="container grid">
-<div><span class="num rv">04</span></div>
-<div class="rv"><h2>Fragen, die uns immer wieder gestellt werden</h2><ul class="faql"><li>Wie schaffen wir ein Packaging, das im Regal auffällt, aber trotzdem zur Marke passt?</li><li>Können Nachhaltigkeit und Premium-Optik zusammen gedacht werden?</li><li>Wie stellen wir sicher, dass unser Design auch in der Produktion umsetzbar ist?</li></ul><p style="margin-top:var(--s3)"><a class="link-arrow" href="wissen">Mehr im Wissensbereich</a></p></div>
-</div></section>
+<section class="reviews sec--line" data-screen-label="Google-Rezensionen">
+    <div class="container">
+      <h2 class="reviews__title rv">Das sagen unsere Kunden <br>zu ihren Markenprojekten.</h2>
+      <div class="reviews__body">
+      <div class="reviews__head rv">
+        <span class="reviews__score">5,0 <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></span>
+        <span class="reviews__meta">Google-Rezensionen · <a class="link-arrow" href="https://www.google.com/search?q=CONCRETE+Brandbuilding+GmbH+Rezensionen" target="_blank" rel="noopener noreferrer">Alle Rezensionen lesen</a></span>
+        <div class="reviews__nav"><button type="button" class="prev" data-rev-prev aria-label="Vorherige Rezensionen"><i class="icon-arrow"></i></button><button type="button" data-rev-next aria-label="Weitere Rezensionen"><i class="icon-arrow"></i></button></div>
+      </div>
+      <div class="reviews__track rv" data-revtrack>
 
-<section class="sec stmt-band" data-screen-label="Zitat"><img class="stmt-band__tex plx" data-plx="-3" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014"><div class="container grid"><div></div><p class="stmt-q rv">„Verpackung ist der letzte Meter der Marke, und oft der einzige, den jemand wirklich in der Hand hält.“</p></div>
-</section>
-<section class="sec" data-screen-label="Einordnung"><div class="container grid">
-<div></div>
-<div style="display:flex;flex-wrap:wrap;gap:var(--s4)"><a class="link-arrow" href="phase-definieren">Teil von Phase 02: Definieren</a><a class="link-arrow" href="leistungen">Alle Leistungen</a><a class="link-arrow" href="projekte">Unsere Projekte</a></div>
+
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/link.jpg" alt="Link, Icons und interne Kommunikation" loading="lazy" width="1200" height="800" decoding="async"><img class="review__brand" src="assets/clients/link.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-link">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„<b>Das Team versteht sofort, worauf es uns ankommt.</b> Durchdachte Designideen, inklusive Erklärungen, warum welcher Stil gut zu uns passt.<span class="more"> Wir arbeiten seit Kurzem mit concrete brandbuilding zusammen und sind begeistert von der Zusammenarbeit! Gemeinsam haben wir Icons für unsere neue Mitarbeiterkleidung entwickelt, und gleich zu Beginn war klar: Das Team versteht sofort, worauf es uns ankommt. Schon kurz nach dem ersten Austausch haben wir ein passendes Angebot erhalten, das sogar per Video nochmal anschaulich erklärt wurde. In unserem ersten Call zur Feinabstimmung wurden uns durchdachte Designideen vorgestellt, inklusive Erklärungen, warum welcher Stil oder Ansatz gut zu uns passt. Nach unserer internen Entscheidung zum finalen Stil kamen die finalen Entwürfe innerhalb kürzester Zeit, schnell, professionell und absolut hochwertig. Besonders schätzen wir, dass das Team jederzeit offen für unsere Ideen und Anmerkungen war. Das Ergebnis kann sich sehen lassen, und wir freuen uns sehr, nun schon das zweite Projekt gemeinsam zu starten! Vielen Dank für die tolle Zusammenarbeit, absolut empfehlenswert!</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Lena Wilms<small>Head of Human Resources · Waldemar Link GmbH &amp; Co. KG</small></figcaption>
+        </figure>
+
+
+<figure class="review">
+          <div class="review__media"><img src="assets/cases/can-sort/jochen-lampert.jpg" alt="Jochen Lampert, Director General CA’N SORT" loading="lazy" style="object-position:50% 20%" width="1024" height="1539" decoding="async"><img class="review__brand" src="assets/clients/cansort.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-can-sort">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Im aktuellen Projekt hatten wir 13 Agenturen im Pitch und Concrete hat sich gegen alle behaupten können. <b>Wer Design, Strategie und Umsetzung aus einer Hand sucht, ist hier genau richtig.</b><span class="more"> Ich kann Concrete für alle, die kreatives, fundiertes Brandbuilding suchen, nur empfehlen! In meiner Karriere habe ich mit zahlreichen Agenturen weltweit zusammenarbeiten können, und Concrete ist ganz oben mit dabei. Denn was neben der fachlichen Kompetenz und Erfahrung mindestens genauso wichtig ist, ist das Menschliche, und hier punktet Concrete definitiv. Die Zusammenarbeit war von Anfang an auf Augenhöhe und von gegenseitigem Respekt geprägt. Wolfram und Christian haben sich viel Zeit genommen, unser Unternehmen und die Vision des Gründers zu verstehen und diese kreativ sowie strategisch fundiert in einen Markenkern zu übersetzen. Auch im späteren Verlauf hat uns Concrete mit Flexibilität und Professionalität überzeugt, nicht nur beim Entwickeln der Marke, sondern auch beim Go-to-market. Diese Fähigkeit, sowohl Markenkern als auch komplette Umsetzung zu begleiten, macht Concrete zu einem echten Partner mit langfristigem Mehrwert.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Jochen Lampert<small>CA’N SORT</small></figcaption>
+        </figure>
+
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/ralph-portrait.webp" alt="Ralph Röhr, Vertriebsleitung NextBed" loading="lazy" style="object-position:50% 22%" width="624" height="790" decoding="async"><img class="review__brand" src="assets/clients/nextbed.webp" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-nextbed">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Die Zusammenarbeit mit Euch war von Anfang bis Ende inspirierend und professionell. <b>Ihr habt es geschafft, unsere neue Marke NextBed mit kreativen Ideen und einer klaren Strategie perfekt zum Leben zu erwecken.</b><span class="more"> Wir sind mit dem Ergebnis mehr als zufrieden und können Concrete uneingeschränkt weiterempfehlen.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Ralph Röhr<small>Vertriebsleitung · NextBed</small></figcaption>
+        </figure>
+
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/street-gourmet-marco-opt.webp" alt="Marco, Inhaber von Street Gourmet, vor dem Foodtruck" loading="lazy" width="1575" height="1920" decoding="async"><img class="review__brand" src="assets/clients/streetgourmet.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-street-gourmet">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Ihr habt mir eine klare Richtung aufgezeigt und genau verstanden, worauf es in meiner Branche ankommt. <b>Alles fühlt sich rund an und passt einfach.</b><span class="more"> Lieber Wolle, von Anfang an hab ich mich bei euch gut aufgehoben gefühlt. Ich hatte viele Fragen und war mir in einigen Punkten unsicher, aber ihr habt mir eine klare Richtung aufgezeigt und genau verstanden, worauf es in meiner Branche ankommt. Das Markendesign, die Fotos, die Website, alles fühlt sich rund an und passt einfach. Ich freu mich riesig, wenn meine Trucks bald mit dem neuen Look unterwegs sind! Danke dir und dem ganzen Concrete-Team für die starke Arbeit!</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Marco Di Santo<small>Geschäftsführer · Street Gourmet</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/mine-mina.jpg" alt="Maren und Andreas Pfähler, Founder mine mina" loading="lazy" style="object-position:50% 18%" width="656" height="956" decoding="async"><img class="review__brand" src="assets/clients/minemina.svg" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-mine-mina">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Tolles und kreatives Team, freundschaftliches Verhältnis und <b>ein absolut hohes Verständnis für ihre Kunden und deren Produkte.</b><span class="more"> Wir haben wahnsinnig gute Erfahrungen mit Concrete gemacht. Mit einer anfänglichen Idee erweckt Concrete es zum Leben und gibt ihr eine absolute Persönlichkeit. Es macht einfach großen Spaß mit Euch!</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Maren und Andreas Pfähler<small>Founder · mine mina</small></figcaption>
+        </figure>
+<figure class="review">
+          <div class="review__media"><img src="assets/reviews/lbp-eleonora.jpg" alt="Eleonora Piu, Gründerin Little Big Pasta" loading="lazy" style="object-position:0% 50%" width="1024" height="576" decoding="async"><img class="review__brand" src="assets/clients/lbp.png" alt="" aria-hidden="true" width="88" height="32" loading="lazy" decoding="async"><a class="review__link" href="case-little-big-pasta">Zum Projekt<i class="icon-arrow" aria-hidden="true"></i></a></div>
+          <blockquote>„Besonders schätzen wir, wie viel Struktur sie in unsere Gedanken- und Ideenwelt gebracht haben. <b>Wir haben bei CONCRETE ein Gesamtpaket bekommen.</b><span class="more"> Das Team von CONCRETE hört zu, versteht einen wirklich und die Zusammenarbeit macht durchgehend Freude. Nachdem wir mehrere Agenturen in Hamburg im Pitch hatten, sind wir bei CONCRETE gelandet und wussten ziemlich schnell, dass wir dort richtig sind. Noch bevor wir uns final entschieden hatten, hat Wolfram uns in einem ausführlichen, aufgezeichneten Video transparent erklärt, welche Schritte realistisch anstehen, wie lange einzelne Phasen dauern und mit welchen Kosten wir rechnen müssen. Genau diese Offenheit war für uns entscheidend. Zum Start gab es Workshops zu Strategie, Zielgruppen und Marktpositionierung, darauf aufbauend wurden Logo, Look, Claim und die gesamte visuelle Welt gemeinsam entwickelt: Logo-Entwicklung, Farbwelt, Corporate Design, Website-Konzept, Präsentationsmaster, Farbauswahl für den Ladenbau, Fotomaterial für die Orderterminals. Wir bauen ein emotionales Produkt in einer schnellen Großstadt wie Hamburg auf, und genau dieses Gefühl hat die Agentur verstanden und in unserer Marke sichtbar gemacht.</span>"<button class="rd" type="button" data-readmore aria-expanded="false">Weiterlesen</button></blockquote>
+          <figcaption>Eleonora Piu<small>Gründerin · Little Big Pasta</small></figcaption>
+        </figure>
+
+
+</div>
+      </div>
+    </div>
+  </section>
+<section class="wsec wsec--rechts" data-screen-label="FAQ"><div class="container">
+<figure class="faq-bild rv-media"><img src="assets/team/wolfram-erstgespraech.jpg" alt="Wolfram Stratmann mit einem Buch in der Hand" width="1600" height="1064" loading="lazy" decoding="async"></figure>
+<h2 class="rv" style="margin-bottom:var(--s4);max-width:32ch">Fragen, die uns immer wieder gestellt werden.</h2>
+<div class="rv">
+<div class="faq-akk"><details><summary>Wie schaffen wir ein Packaging, das im Regal auffällt, aber trotzdem zur Marke passt?</summary><p>Indem wir das Packaging aus der Marke heraus entwickeln: auffällig durch klare Gestaltung, immer im Einklang mit eurer Identität.</p><p><a class="link-arrow" href="wie-schaffen-wir-ein-packaging-das-im-regal-auffaellt-aber-trotzdem-zur-marke-passt">Die ganze Antwort</a></p></details><details><summary>Können Nachhaltigkeit und Premium-Optik zusammen gedacht werden?</summary><p>Ja, wenn die Wertigkeit aus Material und Verarbeitung kommt. Ungestrichene Papiere, eine Prägung ohne Folie und wenige Farben im Druck wirken hochwertig und lassen sich recyceln. Schwierig wird es bei Schichten, die sich später nicht trennen lassen, etwa kaschierte Folien auf Karton.</p></details><details><summary>Wie stellen wir sicher, dass unser Design auch in der Produktion umsetzbar ist?</summary><p>Wir klären Format, Material und Druckverfahren, bevor wir gestalten, und stimmen uns früh mit eurer Druckerei oder dem Abfüller ab. Vor der Freigabe gibt es einen Prüfdruck oder ein Muster, damit ihr Farbe und Haptik in der Hand hattet, bevor die Auflage läuft.</p></details></div>
+<p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p>
+<div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div>
+</div>
+</div></section>
+<section class="wsec" data-screen-label="Weiterfuehrend"><div class="container">
+<h2 class="rv" style="margin-bottom:var(--s4)">Mehr zum Thema Marke</h2>
+<div class="themen-zeile rv">
+<svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg>
+<div class="btnrow">
+<a class="button" href="phase-definieren">Phase 02: Definieren</a>
+<a class="button" href="corporate-design">Corporate Design</a>
+<a class="button" href="leistungen">Alle Leistungen</a>
+<a class="button" href="projekte">Unsere Projekte</a>
+</div>
+</div>
 </div></section>
 <div class="coral-wrap" style="margin-top:clamp(48px,7vw,110px)" data-screen-label="Projekt besprechen">
     <div class="coral-block rv-block-r">
@@ -253,6 +386,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
+<script src="galerie-v2.js" defer></script>
 </body>
 </html>

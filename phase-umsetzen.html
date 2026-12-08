@@ -23,9 +23,12 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
-.page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px)}
+.page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative}
+.page-head .container{position:relative;z-index:1}
+.page-head>.tex-lap{width:clamp(340px,40vw,760px)}
+@media(max-width:900px){.page-head>.tex-lap{width:clamp(170px,46vw,280px)}}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(38px,6.8vw,104px);line-height:.9;margin:0;max-width:16ch;font-kerning:normal}
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:68ch;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
 @media(max-width:900px){.page-head .lead{margin-left:0}}
@@ -131,14 +134,14 @@
   <ul class="social-links"><li><a class="li" href="https://www.linkedin.com/company/concrete-brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf LinkedIn"></a></li><li><a class="ig" href="https://www.instagram.com/concrete.brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf Instagram"></a></li></ul>
 </nav>
 <main id="main">
-<section class="page-head" data-screen-label="Intro"><div class="container">
-<p class="eyebrow" style="margin:0 0 var(--s3)">Phase 03 von 04 · ca. 8 Wochen</p>
+<section class="page-head page-head--indent" data-screen-label="Intro"><img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" style="bottom:0;transform:translateY(calc(var(--py,0) * 1px));z-index:0" width="1800" height="1014"><div class="container">
 <h1 class="rv rv-d1">Marke umsetzen.</h1>
+<svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg>
 <p class="lead rv rv-d2">Jetzt wird es konkret: Wir setzen euer Corporate Design um und produzieren Website, Content und alle zugehörigen Assets, vom Text über Bildwelten bis zu Animationen. Printmaterial, Messestände oder digitale Touchpoints gehören genauso dazu. Für jedes Spezialthema holen wir die richtigen Expert:innen aus unserem Netzwerk, handverlesen und eingespielt.</p>
 </div></section>
 <section class="sec sec--line" data-screen-label="Leistungen"><div class="container cols">
 <div><span class="num rv">03</span></div>
-<div class="rv"><h2>Was in dieser Phase passiert</h2><ul class="svc-list"><li><a href="reinzeichnung">Reinzeichnung & detaillierte Ausarbeitung aller Designelemente</a></li><li><a href="corporate-design">Finalisierung Corporate Design Manual</a></li><li><a href="headlines-und-textkonzept">Headlines & Textkonzepte, Tonality, Leitbotschaften</a></li><li><a href="website-konzept">Umsetzung Website (Design-to-Code, Content-Integration, Testing)</a></li><li><a href="website-modernisieren">Website-Modernisierung &amp; CMS-Migration</a></li><li><a href="fotoproduktion">Content-Produktion (Foto, Video, Animationen)</a></li><li><a href="retail-design">Retail Design (Umsetzung von Messemodulen, POS etc.)</a></li><li><a href="bildwelten-artworks-visual-looks">Artworks & Visual Looks (Serienproduktion, Kampagnen-Assets)</a></li><li><a href="icons-und-illustration-sets">Icon- & Illustration-Sets (fertig ausgearbeitete Sets)</a></li><li><a href="animationen-motion-design">Motion Design & Animation</a></li><li><a href="kommunikationsstrategie">Kommunikationskonzept (intern & extern, Kampagnen-Roadmap)</a></li><li><a href="internes-rollout">Employer Branding & interne Kommunikation, Maßnahmen & Kanäle</a></li></ul>
+<div class="rv"><h2>Was in dieser Phase passiert.</h2><ul class="svc-list"><li><a href="reinzeichnung">Reinzeichnung & detaillierte Ausarbeitung aller Designelemente</a></li><li><a href="corporate-design">Finalisierung Corporate Design Manual</a></li><li><a href="headlines-und-textkonzept">Headlines & Textkonzepte, Tonality, Leitbotschaften</a></li><li><a href="website-konzept">Umsetzung Website (Design-to-Code, Content-Integration, Testing)</a></li><li><a href="website-modernisieren">Website-Modernisierung &amp; CMS-Migration</a></li><li><a href="fotoproduktion">Content-Produktion (Foto, Video, Animationen)</a></li><li><a href="retail-design">Retail Design (Umsetzung von Messemodulen, POS etc.)</a></li><li><a href="bildwelten-artworks-visual-looks">Artworks & Visual Looks (Serienproduktion, Kampagnen-Assets)</a></li><li><a href="icons-und-illustration-sets">Icon- & Illustration-Sets (fertig ausgearbeitete Sets)</a></li><li><a href="animationen-motion-design">Motion Design & Animation</a></li><li><a href="kommunikationsstrategie">Kommunikationskonzept (intern & extern, Kampagnen-Roadmap)</a></li><li><a href="internes-rollout">Employer Branding & interne Kommunikation, Maßnahmen & Kanäle</a></li></ul>
 <p style="margin-top:var(--s3);font-weight:700">Produktion & Realisierung, wir bauen die Marke.</p>
 <p class="eyebrow" style="margin:var(--s5) 0 var(--s2)">Persönlich erklärt</p>
 <button class="vteaser rv" type="button" data-vteaser data-mux-playback-id="00bnGuCx87KqH00WTtu02nPwwZX1GZTuPG9ylrnutTwaOE" data-video-title="Ist Brandbuilding messbar?" style="margin-top:0">
@@ -251,6 +254,6 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
 </body>
 </html>

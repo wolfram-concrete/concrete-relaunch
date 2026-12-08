@@ -21,8 +21,17 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
+.faq-akk{max-width:80ch}
+.faq-akk details{border-top:1px solid var(--rule)}
+.faq-akk details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-akk summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:18px 0;font-family:"Arame";font-weight:400;font-size:clamp(18px,1.6vw,23px);line-height:1.25;text-wrap:pretty}
+.faq-akk summary::-webkit-details-marker{display:none}
+.faq-akk summary::after{content:"+";color:var(--coral);font-family:"Grotesk";font-weight:700;flex:0 0 auto}
+.faq-akk details[open] summary::after{content:"\2212"}
+.faq-akk details > p{margin:0 0 18px;max-width:72ch;color:var(--ink-60);line-height:1.62;font-size:var(--fs-body)}
+.faq-akk .link-arrow{margin-bottom:20px;display:inline-flex}
 
 .page-head{padding-block:clamp(190px,22vw,330px) clamp(42px,5vw,72px)}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
@@ -102,7 +111,7 @@
 .wsec--nachzitat{padding-top:0;margin-top:clamp(-110px,-4.2vw,-20px)}
 .wsec.wsec--rechts.wsec--nachzitat .container{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:clamp(32px,6vw,96px)}
 .voice-grid .plx{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
-@media(max-width:860px){.voice-grid .container{grid-template-columns:1fr}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
+@media(max-width:860px){.voice-grid .container{grid-template-columns:minmax(0,1fr)}.voice-grid .personal-voice--hoch{min-width:0}.voice-grid .personal-voice--hoch .stimme-media img{width:100%;height:100%;object-fit:cover}.voice-grid .personal-voice--hoch{grid-template-columns:1fr;margin-top:0;margin-left:0;border-radius:0 0 var(--radius-media) var(--radius-media);overflow:hidden}.voice-grid .personal-voice--hoch .stimme-media{border-radius:0}.voice-grid .personal-voice--hoch .stimme-media{order:1;aspect-ratio:16/10;min-height:0}.voice-grid .personal-voice--hoch .personal-voice__text{order:2}.wsec--nachzitat{margin-top:0;padding-top:var(--s5)}}
 @media(max-width:860px){.wsec--split .container{grid-template-columns:1fr}}
 .wsec--band{background:var(--paper-deep)}
 .wsec--band .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s4) clamp(32px,6vw,96px);align-items:start}
@@ -144,9 +153,9 @@
 .wp-more{margin-top:var(--s3)}
 .website-projects__list.offen ~ .wp-more{display:none}
 
-.wsec--rechts .faq-bild{grid-column:1;grid-row:1/span 99;align-self:start;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-media);background:var(--paper-deep)}
+.wsec--rechts .faq-bild{grid-column:1;grid-row:1/span 99;align-self:stretch;margin:0;margin-left:calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--pad)) / 2);min-height:clamp(320px,38vw,620px);overflow:hidden;border-radius:var(--radius-media);background:var(--paper-deep)}
 .wsec--rechts .faq-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;display:block}
-@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4)}}
+@media(max-width:860px){.wsec--rechts .faq-bild{margin-bottom:var(--s4);margin-left:0;min-height:0}.wsec--rechts .faq-bild img{height:auto}}
 
 [data-screen-label="Weiterfuehrend"]{padding-bottom:clamp(88px,11vw,180px)}
 
@@ -154,7 +163,7 @@
 
 .pfeil-band{position:relative;height:clamp(70px,8vw,140px);margin-top:clamp(24px,3.5vw,60px);pointer-events:none}
 .pfeil-band .brand-arrow{position:absolute;left:clamp(-700px,-48vw,-300px);top:50%;width:clamp(420px,64vw,1020px);z-index:3;color:var(--coral);transform:translateY(calc(-50% + var(--py,0) * 1px));will-change:transform}
-@media(max-width:860px){.pfeil-band{height:auto;margin-top:var(--s4)}.pfeil-band .brand-arrow{position:static;transform:none;width:clamp(96px,22vw,160px);display:block}}
+@media(max-width:860px){.pfeil-band{display:none}}
 .themen-zeile{display:grid;grid-template-columns:clamp(96px,11vw,190px) minmax(0,1fr);align-items:start;gap:var(--s4) clamp(24px,4vw,64px)}
 .themen-zeile .brand-arrow{width:100%;margin-top:10px}
 @media(max-width:700px){.themen-zeile{grid-template-columns:1fr}}
@@ -264,7 +273,7 @@
     </div>
 </div></section>
 <section class="wsec wsec--rechts wsec--nachzitat" data-screen-label="Warum ist Website Design wichtig?"><div class="container">
-<h2 class="rv">Warum Design hier über Wirkung entscheidet</h2>
+<h2 class="rv">Warum Design hier über Wirkung entscheidet.</h2>
 <div class="rv"><p>Ohne klares Webdesign bleibt ein Konzept abstrakt. Erst durch konkrete Layouts und Bildwelten wird sichtbar, wie sich die Marke digital entfaltet. Diese Phase sorgt dafür, dass Markenidentität und Nutzerführung Hand in Hand gehen, und dass die Programmierung auf einem sauberen, konsistenten Fundament aufsetzt. Website-Design schafft Klarheit für alle Beteiligten und reduziert Brüche zwischen Strategie, Kreativität und Technik.</p></div>
 </div></section>
 <section class="sec website-projects sec--line" id="website-projekte" data-screen-label="Website-Projekte" aria-labelledby="website-projekte-title"><div class="container">
@@ -315,12 +324,12 @@
 </ul>
 <button class="button wp-more" type="button" data-wp-more>Weitere Projekte zeigen</button></div></section>
 <section class="wsec wsec--split" data-screen-label="Wie wir arbeiten."><div class="container">
-<h2 class="rv">So arbeiten wir</h2>
+<h2 class="rv">So arbeiten wir.</h2>
 <div class="rv"><p>Im Website Design bündeln wir alle Ergebnisse aus Strategie und Konzept und entwickeln daraus konkrete Screens. Wireframes werden zu vollwertigen Layouts, die Markenidentität, UX und visuelle Ästhetik vereinen. Unsere Entwickler:innen sind frühzeitig eingebunden, damit Design und Technik zusammenpassen und Schnittstellen sauber vorbereitet sind. So entsteht ein digitales Designsystem, das im Alltag funktioniert, für User, für Content-Teams und für die Programmierung.</p></div>
 </div></section>
 <section class="reviews sec--line" data-screen-label="Google-Rezensionen">
     <div class="container">
-      <h2 class="reviews__title rv">Das sagen unsere Kunden<br>zu ihren Website-Projekten</h2>
+      <h2 class="reviews__title rv">Das sagen unsere Kunden <br>zu ihren Website-Projekten.</h2>
       <div class="reviews__body">
       <div class="reviews__head rv">
         <span class="reviews__score">5,0 <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></span>
@@ -399,8 +408,8 @@
 
 <section class="wsec wsec--rechts" data-screen-label="FAQ"><div class="container">
 <figure class="faq-bild rv-media"><img src="assets/team/wolfram-erstgespraech.jpg" alt="Wolfram Stratmann mit einem Buch in der Hand" width="1600" height="1064" loading="lazy" decoding="async"></figure>
-<h2 class="rv" style="margin-bottom:var(--s4);max-width:32ch">Fragen, die uns<br>immer wieder gestellt werden</h2>
-<div class="rv"><ul class="faql"><li>Bekommen wir in dieser Phase schon konkrete Seiten-Designs zu sehen?</li><li>Wie stellen wir sicher, dass die Marke auf Desktop, Tablet und Mobile gleich wirkt?</li><li>Wie eng arbeiten Designer und Entwickler hier wirklich zusammen?</li></ul><p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p><div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div></div>
+<h2 class="rv" style="margin-bottom:var(--s4);max-width:32ch">Fragen, die uns <br>immer wieder gestellt werden.</h2>
+<div class="rv"><div class="faq-akk"><details><summary>Bekommen wir in dieser Phase schon konkrete Seiten-Designs zu sehen?</summary><p>Ja. Wir zeigen zuerst die Startseite und eine Unterseite im fertigen Design, nicht als Drahtgerüst. Daran entscheidet ihr über Haltung, Typografie, Farbe und Bildsprache. Erst danach bauen wir die übrigen Seitentypen aus. Das spart Schleifen, weil die Grundsatzfragen an zwei Seiten fallen und nicht an zwanzig.</p></details><details><summary>Wie stellen wir sicher, dass die Marke auf Desktop, Tablet und Mobile gleich wirkt?</summary><p>Wir gestalten jede Seite in mindestens zwei Breiten und prüfen die kritischen Stellen auf echten Geräten. Entscheidend sind Headlines, Bildausschnitte und Abstände: Was auf dem großen Schirm ruhig wirkt, wird auf dem Handy schnell eng. Für Schriftgrößen und Abstände legen wir deshalb Spannen fest, die mit der Fensterbreite mitwachsen.</p></details><details><summary>Wie eng arbeiten Designer und Entwickler hier wirklich zusammen?</summary><p>Bei uns liegt beides in einer Hand. Wir gestalten im Browser und nicht nur im Layoutprogramm. Damit entfällt die Übergabe, bei der aus dem Entwurf etwas anderes wird, und wir sehen sofort, was eine Idee an Ladezeit kostet.</p></details></div><p class="btnrow" style="margin-top:var(--s4)"><a class="button" href="wissen">Mehr im Wissensbereich</a></p><div class="pfeil-band" aria-hidden="true"><svg class="brand-arrow plx" data-plx="6" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg></div></div>
 </div></section>
 <section class="wsec" data-screen-label="Weiterfuehrend"><div class="container">
 <h2 class="rv" style="margin-bottom:var(--s4)">Mehr zum Thema Website</h2>
@@ -529,7 +538,7 @@ document.querySelectorAll('.website-project__media video').forEach(function(vide
   video.addEventListener('loadedmetadata',slowPlayback);
 });
 </script>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
 <script>
 (function(){
   var b=document.querySelector("[data-wp-more]");if(!b)return;
@@ -537,6 +546,6 @@ document.querySelectorAll('.website-project__media video').forEach(function(vide
   b.addEventListener("click",function(){liste.classList.add("offen");b.remove();});
 })();
 </script>
-<script src="galerie.js" defer></script>
+<script src="galerie-v2.js" defer></script>
 </body>
 </html>

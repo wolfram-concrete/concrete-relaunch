@@ -23,10 +23,14 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
-@media(min-width:701px){.situation-visual__frame{height:auto;aspect-ratio:16/9}}
-.situation-visual{margin-bottom:clamp(32px,5vw,64px)}
+.situation-visual{margin-bottom:clamp(48px,6vw,96px)}
+.situation-visual .tex-lap{z-index:0}
+.situation-visual__frame{position:relative;z-index:1}
+.service-router{z-index:4}
+.service-router__texture{z-index:5}
+.page-head .container{position:relative;z-index:3}
 .budget-teaser{border-top:1px solid var(--rule);padding-block:clamp(40px,5vw,80px)}
 .budget-teaser .inner{display:grid;grid-template-columns:minmax(160px,var(--indent)) 1fr;gap:var(--s3) clamp(24px,3vw,56px)}
 @media(max-width:820px){.budget-teaser .inner{grid-template-columns:1fr}}
@@ -52,7 +56,7 @@
 @media(max-width:1000px){.budget-felder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.budget-felder{grid-template-columns:1fr}}
 
-.page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative;box-sizing:border-box;min-height:100svh}
+.page-head{padding-block:clamp(120px,18vw,260px) clamp(48px,6vw,88px);position:relative;box-sizing:border-box}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(38px,6.8vw,104px);line-height:.9;margin:0;max-width:16ch;font-kerning:normal}
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:68ch;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
 @media(max-width:900px){.page-head .lead{margin-left:0}}
@@ -244,12 +248,12 @@
 <p class="lead rv rv-d2">Von Strategie und Positionierung über Corporate Design und Website bis zur laufenden Markenführung: Wir verbinden Erfahrung, Präzision und Umsetzung. Vier Phasen geben Struktur, und wir steigen dort ein, wo ihr gerade steht.</p>
 </div>
 </section>
-<section class="situation-visual" data-screen-label="Bildmotiv"><div class="situation-visual__frame rv-media"><img class="plx" data-plx="7" src="assets/team/werte-individuell.jpg" alt="Wolfram, Christian und Daniel sehen gemeinsam Entwürfe am Tisch durch" loading="eager" width="1800" height="1350"></div></section>
+<section class="situation-visual" data-screen-label="Bildmotiv"><div class="situation-visual__frame rv-media"><img class="plx" data-plx="7" src="assets/team/werte-individuell.jpg" alt="Wolfram, Christian und Daniel sehen gemeinsam Entwürfe am Tisch durch" loading="eager" width="1800" height="1350" style="object-position:50% 28%"></div><img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014"></section>
 <section class="service-router" aria-labelledby="service-router-title" data-screen-label="Leistungs-Schnelleinstieg">
   <div class="container">
     <img class="service-router__texture" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014">
     <div class="service-router__head">
-      <h2 id="service-router-title">Wobei können wir<br>euch helfen?</h2>
+      <h2 id="service-router-title">Wobei können wir <br>euch helfen?</h2>
     </div>
     <div class="service-router__grid">
       <a class="service-router__link" href="#verstehen" data-track-jump="strategie-analyse"><span class="service-router__num">01</span><span class="service-router__label">Strategie &amp; Analyse<small>Markt verstehen, Position schärfen, Richtung festlegen.</small></span></a>
@@ -478,7 +482,7 @@
   </div>
 </footer>
 <script src="values-stack-v1.js"></script>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
 <script>
 (function(){
   var nav=document.querySelector(".phase-nav");if(!nav)return;

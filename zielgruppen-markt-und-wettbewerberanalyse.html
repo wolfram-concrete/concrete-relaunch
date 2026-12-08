@@ -21,9 +21,14 @@
 <link rel="preload" href="fonts/arame-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rocgrotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=256">
+<link rel="stylesheet" href="site.css?v=264">
 <style>
-.page-head{padding-block:clamp(120px,18vw,240px) clamp(48px,6vw,88px)}
+.faql li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(23,21,19,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .25s,text-decoration-color .25s}
+.faql li a:hover,.faql li a:focus-visible{color:var(--coral);text-decoration-color:currentColor}
+.page-head{padding-block:clamp(120px,18vw,240px) clamp(48px,6vw,88px);position:relative}
+.page-head .container{position:relative;z-index:1}
+.page-head>.tex-lap{width:clamp(340px,40vw,760px)}
+@media(max-width:900px){.page-head>.tex-lap{width:clamp(170px,46vw,280px)}}
 .page-head .eyebrow{display:block;margin:0 0 var(--s3)}
 .page-head h1{font-family:"Arame";font-weight:700;font-size:clamp(36px,6vw,92px);line-height:.9;margin:0;max-width:22ch;font-kerning:normal;text-wrap:balance}
 .page-head .lead{margin:var(--s4) 0 0 var(--indent);max-width:74ch;text-wrap:pretty;font-size:clamp(18px,1.5vw,22px);line-height:1.42}
@@ -115,14 +120,14 @@
   <ul class="social-links"><li><a class="li" href="https://www.linkedin.com/company/concrete-brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf LinkedIn"></a></li><li><a class="ig" href="https://www.instagram.com/concrete.brandbuilding/" target="_blank" rel="noopener noreferrer" aria-label="CONCRETE auf Instagram"></a></li></ul>
 </nav>
 <main id="main">
-<section class="page-head" data-screen-label="Intro"><div class="container">
-<span class="eyebrow">Leistung · Phase 01 Verstehen</span>
+<section class="page-head page-head--indent" data-screen-label="Intro"><img class="tex-lap plx" data-plx="-12" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" style="bottom:0;transform:translateY(calc(var(--py,0) * 1px));z-index:0" width="1800" height="1014"><div class="container">
 <h1 class="rv rv-d1">Zielgruppen‑, Markt- und Wettbewerber&shy;analyse</h1>
+<svg class="brand-arrow" viewBox="0 0 300 52" aria-hidden="true"><path d="M6 8 L22 25.95 H284" stroke="currentColor" stroke-width="11.3" fill="none"/><g transform="translate(259.32,0)"><path fill="currentColor" d="M40.39,20.29h-6.82l.03-.03C27.49,14.1,21.37,7.95,15.24,1.82,14.25,.73,12.86,.09,11.39,.03c-3.79-.03-7.58-.03-11.39-.03V11.31c2.59,0,5.17,0,7.76,.02,.49,0,.96,.18,1.33,.5,4.73,4.68,9.45,9.38,14.15,14.1-4.71,4.71-9.43,9.41-14.15,14.1-.37,.32-.84,.5-1.33,.5-2.59,.02-5.17,.02-7.76,.02v11.3c3.81,0,7.6,0,11.39-.03,1.47-.05,2.86-.7,3.85-1.79,6.12-6.14,12.23-12.28,18.33-18.42h7.11v-11.32h-.29Z"/></g></svg>
 <p class="lead rv rv-d2">Kein Design, keine Strategie und keine Kampagne funktioniert ohne ein solides Fundament. Bevor wir gestalten, wollen wir verstehen: Wer sind eure Zielgruppen? Wie bewegt sich der Markt? Und was machen eure Wettbewerber? Erst wenn diese Fragen klar beantwortet sind, können wir Kreativität in Bahnen lenken, die Wirkung entfalten.</p>
 </div></section>
 <section class="sec sec--line" data-screen-label="Warum eine Analyse so wichtig ist"><div class="container grid">
 <div><span class="num rv">01</span></div>
-<div class="rv"><h2>Warum eine Analyse so wichtig ist</h2><p>Jede kreative Entscheidung braucht eine solide Basis. Analysen sind kein Hindernis, sondern die Grundlage für wirksame Markenarbeit.</p>
+<div class="rv"><h2>Warum eine Analyse so wichtig ist.</h2><p>Jede kreative Entscheidung braucht eine solide Basis. Analysen sind kein Hindernis, sondern die Grundlage für wirksame Markenarbeit.</p>
 <ul class="faql design-aspects">
 <li>Sie zeigen <strong>Chancen und Potenziale</strong>, die ohne Daten unsichtbar bleiben.</li>
 <li>Sie <strong>verhindern Fehler</strong>, die durch reines Bauchgefühl entstehen würden.</li>
@@ -149,7 +154,7 @@
 <section class="sec website-projects sec--line" id="projekt-referenzen" data-screen-label="Projektreferenzen" aria-labelledby="projekt-referenzen-title"><div class="container"><div class="website-projects__intro rv"><h2 id="projekt-referenzen-title">Von der Analyse zur Marke</h2><p>Eine Auswahl unserer Arbeiten – von der strategischen Grundlage bis zur sichtbaren Anwendung.</p></div><ul class="website-projects__list" aria-label="Projektreferenzen"><li class="website-project rv" style="--project-ratio:2400/1600;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-parq-energy"><figure class="website-project__media"><img src="assets/cases/parq-energy/dscf7744-hero-w1280.webp" srcset="assets/cases/parq-energy/dscf7744-hero-w640.webp 640w, assets/cases/parq-energy/dscf7744-hero-w1280.webp 1280w, assets/cases/parq-energy/dscf7744-hero-w2400.webp 2400w" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" width="2400" height="1600" alt="PARQ Energy, persönliche Begegnung vor Ort mit gebrandeter Bildwelt" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>PARQ Energy</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Erneuerbare Energien</span><span class="website-project__copy">B2B-Struktur und B2C-Vertrauen als strategische Herausforderung.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-noey"><figure class="website-project__media"><img src="assets/cases/noey/header.jpg" alt="NOEY, Robotik für B2B-Automatisierung" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>NOEY Solutions</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Technologie &amp; Industrie</span><span class="website-project__copy">Strategische Klarheit als Grundlage eines eigenständigen Markenauftritts.</span></a></li><li class="website-project rv" style="--project-ratio:1920/1080;--project-delay:0.12s"><a class="website-project__link" data-plx="-4" href="case-nextbed"><figure class="website-project__media"><img src="assets/cases/nextbed/header-opt.webp" alt="Nextbed, modulares Schlafsystem" width="1920" height="1080" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>NextBed</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Consumer, Retail &amp; Lifestyle</span><span class="website-project__copy">Strategische Klarheit als Grundlage eines eigenständigen Markenauftritts.</span></a></li><li class="website-project rv" style="--project-ratio:1653/1100;--project-delay:0.00s"><a class="website-project__link" data-plx="-4" href="case-medium"><figure class="website-project__media"><img src="assets/cases/medium/header.jpg" alt="medium Architekten, Team am Planungstisch" width="2560" height="1703" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>medium Architekten</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Architektur, Immobilien &amp; Räume</span><span class="website-project__copy">Strategische Klarheit als Grundlage eines eigenständigen Markenauftritts.</span></a></li><li class="website-project rv" style="--project-ratio:2400/1350;--project-delay:0.06s"><a class="website-project__link" data-plx="4" href="case-mdb-finance"><figure class="website-project__media"><img src="assets/cases/mdb-finance/header.jpg" alt="mdb finance, Keyvisual: Familie am See mit Logo und roter Wellenform" width="2400" height="1350" sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy" decoding="async"></figure><div class="website-project__head"><h3>MDB Finance</h3><span aria-hidden="true"></span></div><span class="website-project__industry">Finance &amp; Professional Services</span><span class="website-project__copy">Strategische Klarheit als Grundlage eines eigenständigen Markenauftritts.</span></a></li></ul></div></section>
 <section class="sec sec--line" data-screen-label="FAQ"><div class="container grid">
 <div><span class="num rv">06</span></div>
-<div class="rv"><h2>Fragen, die uns immer wieder gestellt werden</h2><ul class="faql"><li>Wie tief muss so eine Analyse gehen, damit sie wirklich nützt?</li><li>Brauchen wir eigene Umfragen oder reichen vorhandene Daten?</li><li>Wie stellen wir sicher, dass wir nicht nur Daten haben, sondern auch klare Entscheidungen treffen?</li></ul><p style="margin-top:var(--s3)"><a class="link-arrow" href="wissen">Mehr im Wissensbereich</a></p></div>
+<div class="rv"><h2>Fragen, die uns immer wieder gestellt werden.</h2><ul class="faql"><li>Wie tief muss so eine Analyse gehen, damit sie wirklich nützt?</li><li><a href="brauchen-wir-eigene-umfragen-oder-reichen-vorhandene-daten">Brauchen wir eigene Umfragen oder reichen vorhandene Daten?</a></li><li>Wie stellen wir sicher, dass wir nicht nur Daten haben, sondern auch klare Entscheidungen treffen?</li></ul><p style="margin-top:var(--s3)"><a class="link-arrow" href="wissen">Mehr im Wissensbereich</a></p></div>
 </div></section>
 <section class="sec stmt-band" data-screen-label="Zitat"><img class="stmt-band__tex plx" data-plx="-3" src="assets/beton/beton-coral-alpha-quer.webp" alt="" aria-hidden="true" width="1800" height="1014"><div class="container grid"><div></div><p class="stmt-q rv">„Wer seine Zielgruppe nur vermutet, gestaltet am Ende für sich selbst. Analyse macht aus Vermutung eine belastbare Entscheidung.“</p></div>
 </section>
@@ -257,6 +262,6 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=256"></script>
+<script src="site.js?v=264"></script>
 </body>
 </html>

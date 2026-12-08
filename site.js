@@ -761,3 +761,147 @@
     var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(layout,80);});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
   });
+
+/* Telefon: Seitenkopf so gross wie moeglich setzen, ohne dass ein Wort umbricht.
+   Kurze Titel wie "Corporate Design" werden so plakativ wie der Home-Hero,
+   lange wie "Designagentur" bekommen genau so viel, wie in eine Zeile passt.
+   Weiche Trennstellen im Text (&shy;) zaehlen als erlaubter Umbruch. */
+(function(){
+  var MIN = 30, MAX_VW = 0.125, MAX_PX = 58;
+  function teile(wort){
+    // an weichen Trennstellen und nach Bindestrichen darf der Browser umbrechen
+    var roh = wort.split(/\u00AD/), stuecke = [];
+    for (var i = 0; i < roh.length; i++) {
+      var teil = roh[i].split("-");
+      for (var j = 0; j < teil.length; j++) {
+        if (teil[j]) stuecke.push(j < teil.length - 1 ? teil[j] + "-" : teil[j]);
+      }
+    }
+    return stuecke.length ? stuecke : [wort];
+  }
+  function anpassen(){
+    var kopf = document.querySelectorAll(".page-head h1, .local-hero h1");
+    if (!kopf.length) return;
+    var schmal = window.innerWidth <= 700;
+    for (var i = 0; i < kopf.length; i++) {
+      var h = kopf[i];
+      h.style.fontSize = "";
+      h.style.overflowWrap = "";
+      h.style.hyphens = "";
+      if (!schmal) continue;
+      var worte = (h.textContent || "").split(/\s+/).filter(Boolean);
+      var breite = h.clientWidth;
+      if (!worte.length || !breite) continue;
+      var basis = parseFloat(getComputedStyle(h).fontSize);
+      var mess = document.createElement("span");
+      mess.setAttribute("aria-hidden", "true");
+      mess.style.cssText = "position:absolute;left:-9999px;top:0;white-space:nowrap;font:inherit;letter-spacing:inherit";
+      h.appendChild(mess);
+      var laengstes = 0;
+      for (var w = 0; w < worte.length; w++) {
+        var stuecke = teile(worte[w]);
+        for (var s = 0; s < stuecke.length; s++) {
+          mess.textContent = stuecke[s];
+          laengstes = Math.max(laengstes, mess.getBoundingClientRect().width);
+        }
+      }
+      h.removeChild(mess);
+      if (!laengstes) continue;
+      var moeglich = basis * (breite / laengstes);
+      var grenze = Math.min(window.innerWidth * MAX_VW, MAX_PX);
+      if (moeglich < MIN) {         // selbst klein gesetzt zu lang: sauber trennen lassen
+        h.style.hyphens = "auto";
+        h.style.overflowWrap = "break-word";
+      }
+      h.style.fontSize = Math.round(Math.max(MIN, Math.min(grenze, moeglich))) + "px";
+    }
+  }
+  function start(){
+    anpassen();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(anpassen);
+    var t; addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(anpassen, 120); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+/* Langes Kundenzitat auf den Projektseiten: Ueber zehn Zeilen wird gekappt und
+   bekommt einen Knopf, der den Rest aufklappt. Die Hoehe wird aus der
+   gemessenen Zeilenhoehe berechnet, damit jede Schriftgroesse passt. */
+(function(){
+  var ZEILEN = 10, lauf = 0;
+
+  function pfeil(){
+    return '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">'
+      + '<path d="M1.5 4L6 8.5L10.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
+  }
+
+  function grenze(zitat){
+    var zh = parseFloat(getComputedStyle(zitat).lineHeight);
+    if (!zh) zh = parseFloat(getComputedStyle(zitat).fontSize) * 1.55;
+    return Math.round(zh * ZEILEN);
+  }
+
+  function knopf(figur, zitat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "quote-mehr";
+    b.innerHTML = '<span>Weiterlesen</span>' + pfeil();
+    b.setAttribute("aria-expanded", "false");
+    if (!zitat.id) zitat.id = "zitat-" + (++lauf);
+    b.setAttribute("aria-controls", zitat.id);
+    b.addEventListener("click", function(){
+      var offen = figur.classList.toggle("rv--offen");
+      b.setAttribute("aria-expanded", offen ? "true" : "false");
+      b.firstChild.textContent = offen ? "Zuklappen" : "Weiterlesen";
+      if (offen){
+        zitat.style.maxHeight = zitat.scrollHeight + "px";
+      } else {
+        zitat.style.maxHeight = zitat.scrollHeight + "px";
+        void zitat.offsetHeight;
+        zitat.style.maxHeight = grenze(zitat) + "px";
+      }
+    });
+    zitat.addEventListener("transitionend", function(e){
+      if (e.propertyName === "max-height" && figur.classList.contains("rv--offen")) zitat.style.maxHeight = "none";
+    });
+    var cap = figur.querySelector("figcaption");
+    if (cap) figur.insertBefore(b, cap); else figur.appendChild(b);
+    return b;
+  }
+
+  function pruefen(){
+    var figuren = document.querySelectorAll("section.case-quote figure");
+    for (var i = 0; i < figuren.length; i++){
+      (function(figur){
+        var zitat = figur.querySelector("blockquote");
+        if (!zitat) return;
+        var offen = figur.classList.contains("rv--offen");
+        if (offen) return;
+        zitat.style.maxHeight = "none";
+        var g = grenze(zitat), voll = zitat.scrollHeight;
+        if (voll > g + 4){
+          if (!figur.classList.contains("rv--kappbar")){
+            figur.classList.add("rv--kappbar");
+            knopf(figur, zitat);
+          }
+          zitat.style.maxHeight = g + "px";
+        } else {
+          figur.classList.remove("rv--kappbar");
+          var alt = figur.querySelector(".quote-mehr");
+          if (alt) alt.remove();
+          zitat.style.maxHeight = "";
+        }
+      })(figuren[i]);
+    }
+  }
+
+  function start(){
+    if (!document.querySelector("section.case-quote figure blockquote")) return;
+    pruefen();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pruefen);
+    var t; addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(pruefen, 150); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

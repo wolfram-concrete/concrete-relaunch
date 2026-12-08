@@ -21,6 +21,319 @@ bevorzugt wie Vercel die Datei vor dem gleichnamigen Ordner.
 
 **Kleines.** Die Bereichsseiten tragen jetzt ein Bedienelement fuer die Cookie-Einstellungen
 im Fuss. `brand2030.css` steht auf `?v=10`.
+## 06.12.2026 – Agentur-Reel auf Corporate Design
+
+**Oberes Bildmodul.** Auf Corporate Design läuft dort jetzt das Agentur-Reel,
+dasselbe Video wie oben auf der Projekteseite:
+`assets/projects/agentur-reel-720-v2.mp4` mit dem Poster
+`agentur-reel-poster-opt.jpg`. Das Modulformat bleibt unverändert, getauscht
+sind Quelle, Poster und die Beschriftung für Vorlesewerkzeuge.
+
+**NextBed-Logo-Animation.** `assets/website-projects/cd-system.mp4` ist damit
+auf keiner Seite mehr eingebunden. Die Datei und ihr Poster bleiben im Repo.
+
+## 02.12.2026 – Erstgespraech und Geschaeftsfuehrermodule auf dem Telefon
+
+**Foto auf der Erstgespraechsseite.** Der Ausschnitt stand mittig, dadurch war
+Christian auf dem Telefon links angeschnitten, Laptop und Bein fehlten.
+Der Fokus steht jetzt links am Bildrand (object-position 0 Prozent). Damit ist
+er ganz zu sehen, dazu Beistelltisch, Lampe und Buecher. Am Schreibtisch
+veraendert sich nichts: dort ist das Bildformat so breit wie der Container,
+senkrecht wird gar nicht beschnitten.
+
+**Geschaeftsfuehrermodule auf Ueber uns.** Zwischen Foto und Korallflaeche
+stand an den unteren Bildecken Papier, weil die Flaeche genau an der Unterkante
+des Fotos anfing und das Foto dort gerundet ist. Die Flaeche zieht sich jetzt um
+den Rundungsradius nach oben hinter das Foto, der Innenabstand oben waechst um
+denselben Wert. In den Rundungen steht damit Koralle. Gilt fuer Wolfram und
+Christian, unterhalb von 860 Pixeln. Am Schreibtisch bleibt das Modul, wie es war.
+
+## 02.12.2026 – Fokuspunkt der Kundenportraits
+
+**Kopf im goldenen Schnitt.** Im Zitatmodul der Projektseiten sassen einige
+Gesichter unter der Bildmitte. Jetzt liegt die Augenlinie bei 38 Prozent der
+Containerhoehe. Jedes Portrait hat dafuer einen eigenen Wert.
+
+Gemessen habe ich mit der Vision-Bibliothek von macOS: Gesichtsrahmen und
+Augenposition je Foto, dazu die Kopfoberkante aus einer Personenmaske. Aus
+Bildformat, Ausschnittformat und diesen Werten ergibt sich die object-position.
+Eine Schranke haelt den Scheitel im Bild, damit enge Portraits oben nicht
+angeschnitten werden.
+
+Der Ausschnitt ist am Schreibtisch quadratisch und auf dem Telefon 6 zu 5.
+Deshalb traegt jede Seite zwei Werte, --quote-focus und --quote-focus-m. 29 der
+33 Portraits haben welche. Die vier Querformate werden senkrecht gar nicht
+beschnitten, dort wirkt der Wert nicht.
+
+Nachgesehen habe ich alle 33 Portraits als Kontaktbogen, mobil und am
+Schreibtisch, mit eingezeichneten Linien bei 38 und 50 Prozent.
+
+## 02.12.2026 – Kundenzitate zum Aufklappen
+
+**Weiterlesen im Zitatmodul.** Die Kundenzitate auf den Projektseiten zeigen
+zehn Zeilen. Darunter steht ein Knopf „Weiterlesen", der den Rest aufklappt,
+ein zweiter Klick schliesst ihn wieder. Die zehnte Zeile laeuft in einen
+Verlauf der jeweiligen Fallfarbe aus, damit zu sehen ist, dass der Text
+weitergeht. Die Zeilenhoehe wird im Browser gemessen, dadurch stimmt die
+Kappung bei jeder Schriftgroesse, auch nach dem Laden der Hausschrift und
+beim Drehen des Geraets. Der Knopf traegt aria-expanded und zeigt auf das
+Zitat, die Bedienung per Tastatur funktioniert. Ohne JavaScript bleibt das
+Zitat vollstaendig sichtbar.
+
+Auf dem Telefon bekommen 30 der 35 Zitate den Knopf, am Schreibtisch zwei.
+Geaendert sind site.css und site.js, die Projektseiten selbst nicht.
+
+## 02.12.2026 – Telefon, dritte Runde
+
+**Kundenzitat auf den Projektseiten.** Das Foto war auf dem Telefon 437
+Pixel hoch, jetzt sind es 292, also zwei Drittel. Die korallfarbene Flaeche
+darunter ist eckig und liegt 12 Pixel hinter dem Foto, dadurch steht in
+dessen Rundungen Koralle statt Papier. Gilt auf allen 44 Projektseiten.
+
+**Zitatmodul.** Die korallfarbene Flaeche ist unten abgerundet, das Foto
+sitzt buendig darin. Vorher blitzte an den unteren Ecken Koralle hinter dem
+gerundeten Foto hervor. Oben bleibt die Flaeche eckig.
+
+**Aktivierungsmodul.** Die Rundung hatte ich in der zweiten Runde falsch
+herum gesetzt. Das Bild laeuft dort links in den Rand, also ist links gerade
+und rechts rund.
+
+**Headlines fuellen die Zeile.** Die Umbrueche, die fuer breite Spalten
+gesetzt sind, gelten auf dem Telefon nicht mehr. „Das sagen unsere Kunden zu
+ihren Markenprojekten." steht jetzt in zwei vollen Zeilen statt in drei
+angebrochenen. Dafuer steht vor jedem Umbruch in einer Headline ein
+Leerzeichen, 23 Stellen in 12 Dateien, sonst kleben die Woerter aneinander.
+Der Cookie-Hinweis behaelt seine Umbrueche, die Regel gilt nur im
+Seiteninhalt.
+
+## 02.12.2026 – Telefon, zweite Runde
+
+**Kanten am Fensterrand.** Was rechts oder links in den Browserrand laeuft,
+ist dort nicht mehr abgerundet: Der Videorahmen unter dem Hero hat die
+Rundung nur noch links, das Bild im Aktivierungsmodul nur noch links, die
+Kante am Rand bleibt gerade. Das ist jetzt die Regel fuer alle randabfallenden
+Bild- und Videocontainer.
+
+**Grunge weiter heraus.** Die korallfarbene Textur ragt auf dem Telefon rund
+80 Pixel ueber den Rand statt 12. Die Position steht dafuer im Stylesheet
+statt im Inline-Style der 83 Seiten.
+
+**Weniger Linien.** Auf den Standortseiten sind die Trennlinien der Sektionen
+auf dem Telefon aus, weil der Inhalt darueber schon mit einer Linie endet:
+ueber „Ausgewaehlte Projekte", ueber „Was wir miteinander verbinden", ueber
+„Unser Prozess" und ueber „Was ihr vor einer Zusammenarbeit wissen solltet".
+Die erste Zeile der Prozessliste hat ihre obere Linie verloren, direkt
+darueber endet der Video-Teaser. Im Footer faellt die Linie ueber dem Logo weg.
+
+**Prozessliste.** Ziffer und Titel stehen auf 24 Pixeln und auf einer
+Oberlaenge, vorher war die Ziffer 30 Pixel gross und sass tiefer.
+
+**Standortmodul.** „Schrammsweg 11 · Hamburg" steht jetzt ueber dem Foto, mit
+Abstand dazwischen.
+
+**Fragen.** Zeilenabstand von 1,6 auf 1,25.
+
+Alle 164 Seiten bei 390 Pixeln geprueft, kein Ueberlauf, keine
+Konsolenfehler.
+
+## 02.12.2026 – Module auf dem Telefon geradegerückt
+
+**Headline passt sich der Breite an.** Auf dem Telefon lag jede Seitenheadline
+bei 36 Pixeln, egal ob dort „Corporate Design" oder
+„Zielgruppen-, Markt- und Wettbewerberanalyse" stand. Die Groesse wird jetzt
+beim Laden berechnet: so gross wie moeglich, bis maximal 12,5 Prozent der
+Fensterbreite, aber nie so gross, dass ein Wort umbricht. Weiche Trennstellen
+im Text zaehlen dabei als erlaubter Umbruch. Corporate Design steht dadurch
+bei 49 Pixeln, die Hamburger Seite mit „Designagentur" bei 46, und kein Wort
+wird mehr mitten durchgeschnitten. Auf Bildschirmen ueber 700 Pixeln bleibt
+alles wie bisher.
+
+**Video und Galerie im Bildmodul.** Der Rahmen war auf dem Telefon 320 Pixel
+hoch, das Video wurde deshalb links und rechts um je rund 100 Pixel
+beschnitten. Jeder Rahmen traegt jetzt das Format seines Videos als
+`--vid-format` und folgt ihm auf dem Telefon: 16:9 auf Corporate Design,
+Projekte, Hamburg und Frankfurt, 16:10 auf Website modernisieren, wo das
+Video 1920 zu 1200 ist. Rahmen mit Bildergalerie folgen 16:10, dem Format
+der Motive.
+
+**Zitatmodul.** Die Spalte richtete sich nach der Breite des Portraits, nicht
+nach dem Fenster, dadurch liefen Zitat und Foto rechts aus dem Bild. Die
+Spalte darf jetzt schmaler werden als ihr Inhalt, das Foto skaliert mit.
+
+**Bild ueber der FAQ.** Es ragte 10 Pixel nach links aus dem Satzspiegel und
+stand in einem Container, der 320 Pixel hoch blieb, auch wenn das Bild
+kleiner war. Jetzt sitzt es buendig und der Container endet mit dem Bild.
+
+**Markenpfeil in der FAQ** ist auf dem Telefon ausgeblendet, unter dem Knopf
+trug er nichts bei.
+
+Alle 164 Seiten bei 390 Pixeln Fensterbreite geprueft: kein horizontaler
+Ueberlauf, keine ueberlaufende Headline, keine Konsolenfehler. Cache-Buster
+v=260.
+
+## 02.12.2026 – Sitemap und IndexNow nachgezogen
+
+Die Sitemap stand noch auf dem 28.11., obwohl seit dem 29.11. an fast jeder
+Seite gearbeitet wurde. `tools/update-sitemap.cjs` zieht das Datum aus dem
+letzten Commit je Datei, es war nach dem 28. nicht mehr gelaufen. Jetzt
+tragen alle 164 URLs den 01.12.2026, das Datum des Commits, der die
+Interpunktion aller Headlines gesetzt hat.
+
+IndexNow wurde mit denselben 164 URLs angestossen, die Schnittstelle
+antwortete mit 200. Neue Adressen sind seit der letzten Einreichung keine
+dazugekommen, in der Search Console ist also nichts einzeln anzumelden.
+
+## 01.12.2026 – Bildergalerie startet erst, wenn man sie sieht
+
+Die Galerie im Bildmodul von Website Design und Package Design lief ab dem
+Seitenaufruf. Nach zehn Sekunden stand sie am letzten Bild und blieb dort,
+wer erst dann hinunterscrollte, sah nie eine Bewegung. Dazu wurde jedes Bild
+erst geladen, wenn es an der Reihe war, deshalb hing jeder Wechsel an einem
+Download.
+
+Jetzt beginnt die Galerie, sobald sie zu einem Viertel im Bild ist, und hält
+an, wenn sie den Sichtbereich verlässt. Alle Bilder des Moduls werden 1,2
+Sekunden nach dem Laden der Seite geholt, der erste Wechsel wartet also auf
+nichts mehr. Am letzten Bild bleibt sie weiterhin stehen. Das Skript greift
+jetzt alle Galerien einer Seite statt nur der ersten.
+
+## 01.12.2026 – Seitenköpfe vereinheitlicht
+
+**86 Heroes nach einem Muster.** Leistungs-, Branchen-, Phasen- und
+Wissensseiten haben jetzt denselben Kopf wie Corporate Design und Website
+Design: keine Eyebrow, Markenpfeil unter der Headline, Copy auf den Einzug
+gerückt, korallfarbene Betontextur rechts. Die Textur liegt hinter dem Text
+und endet bündig an der Trennlinie zur ersten Sektion. Unter 900 Pixeln
+Fensterbreite misst sie 170 bis 280 Pixel, darüber bis 760.
+
+**Was mit der Eyebrow wegfällt.** Auf den vier Phasenseiten die Angabe
+„Phase 01 von 04 · ca. 2 Wochen", auf den Fragenseiten „Wissen · Ihr fragt,
+wir antworten", auf den Leistungsseiten die Phasenzuordnung.
+
+**Nicht umgebaut.** Die Magazinartikel mit zweispaltigem Kopf, die Cases,
+Hamburg und Frankfurt, Datenschutz und Impressum. Auf Evaluierung &
+Optimierung und Reinzeichnung bleibt der Kopf ohne Textur, weil direkt
+darunter schon eine korallfarbene sitzt. Family & Kids Brands bekommt Pfeil
+und Einzug, aber keine Textur, dort steht ein Foto im Kopf.
+
+## 01.12.2026 – FAQ mit Antworten, Situationsseite ausgebaut
+
+**FAQ als Akkordeon.** Auf Corporate Design, Website Design und Package Design
+klappen die Fragen jetzt auf und zeigen eine Antwort. Sechs Antworten sind neu
+geschrieben, drei stammen aus dem „Kurz erklärt" der Wissensartikel. Wo ein
+Artikel existiert, steht darunter „Die ganze Antwort" als Link. Die Fragen
+stehen in Arame Regular bei 23 Pixeln, vorher Bold wie die Headline darüber.
+
+**Situationsseite „Marke nicht mitgewachsen".** Von 214 auf 584 Wörter ohne
+Rezensionen. Neu: „Was es kostet, wenn der Auftritt zurückbleibt" mit den
+Folgen in Vertrieb, Ausschreibungen, Recruiting und intern. „Was wir zuerst
+anschauen" mit den drei Orten und den Zeiträumen aus den Leistungsseiten.
+„Wann ein Rebranding nicht die Antwort ist" als Abgrenzung. Dazu das
+Zitatmodul, sechs Google-Rezensionen aus Rebranding-Projekten und ein
+FAQ-Akkordeon mit drei Antworten.
+
+**Bildmodul in der FAQ-Sektion.** Der Container beginnt bei der Hälfte des
+linken Randes statt am Satzspiegel, bei 1600 Pixeln Fensterbreite also bei 50
+statt 128. Er wächst über die volle Spaltenhöhe, dadurch läuft der Markenpfeil
+mit rund 155 Pixeln über das Bild. Gilt auf allen fünf Seiten mit diesem
+Modul. Auf Website modernisieren und der Situationsseite steht der
+Markenpfeil jetzt ebenfalls unter den Fragen.
+
+**Zwei Korrekturen im Bauen.** Die Headlines der neuen Spalten liefen in den
+Copytext, weil `.cols--third` Headlines am Umbrechen hindert. Und das
+Zitatmodul überdeckte die erste Headline, weil der Hochzug von Corporate Design
+stammt, wo darüber mehr Text steht.
+
+## 01.12.2026 – Fragenlisten verlinkt
+
+**Was war.** In den Sektionen „Fragen, die uns immer wieder gestellt werden"
+stehen auf 39 Seiten insgesamt 130 Fragen. Keine davon führte irgendwohin, nur
+der Sammelknopf verwies in den Wissensbereich.
+
+**Was jetzt gilt.** Jede Frage, zu der ein Wissensartikel existiert, verlinkt
+darauf. Das sind 24 Fragen auf 17 Seiten. Sie sind an einer dezenten
+Unterstreichung erkennbar, beim Überfahren wechseln sie auf Koralle. Alle
+Linkziele sind gegen die Dateien geprüft.
+
+**Warum nicht die Antworten auf die Leistungsseite.** Wenn dieselbe Antwort auf
+der Leistungsseite und im Artikel steht, konkurrieren beide um dieselbe Frage.
+Der Link mit der Frage als Ankertext stärkt stattdessen den Artikel.
+
+**Was offen bleibt.** Von den 130 Fragen haben 27 einen Artikel. Für die
+übrigen 103 gibt es keine Antwort, weder auf der Seite noch im Wissensbereich.
+Sie bleiben vorerst reine Teaser.
+
+**Zur Einordnung:** FAQPage-Schema ist dafür kein Argument mehr. Google
+beschränkte die FAQ-Rich-Results im August 2023 auf Behörden- und
+Gesundheitsseiten und zeigt sie laut Search Engine Journal seit dem 7. Mai 2026
+gar nicht mehr. Was zählt, ist sichtbarer Antworttext, den KI-Systeme zitieren.
+
+## 01.12.2026 – Standortseiten Hamburg und Frankfurt überarbeitet
+
+**Hero.** Die Topline ist raus, der Markenpfeil steht zwischen Headline und
+Copy, die CTAs heißen „Hamburger Projekte ansehen" und „Projekt besprechen",
+beide als Button. Darunter das Bildmodul in den üblichen Maßen, darin läuft
+das Agentur-Reel. Die Betontextur lappt darüber, die zweite aus dem alten
+Hero ist raus.
+
+**Trennlinien.** Die Linien zwischen den Sektionen liefen über die volle
+Fensterbreite, weil `.local-sec` einen `border-top` am Element trug. Jetzt
+zeichnen sie über ein Pseudoelement und enden am Satzspiegel. Unter dem
+Bildmodul entfällt die Linie.
+
+**Eyebrows und Headlines.** Über den Projekten heißt es jetzt „Ausgewählte
+Projekte für Hamburger Brands." statt „Substanz sichtbar gemacht." mit
+Eyebrow. Die Prozess-Sektion trägt „Unser Prozess: Klar in den Schritten.",
+ohne Eyebrow und ohne den zweiten Satz. Die Eyebrow über dem Videoteaser ist
+raus.
+
+**Standortblock.** Eyebrow mit Hausnummer, Headline „In Hamburg gegründet."
+Der Absatz nennt keine Namen mehr und endet bei den Teams, die mit dem
+Ergebnis arbeiten.
+
+**Raster.** Die Prozess-Sektion hat links 1,05 zu rechts 1 statt 0,8 zu 1,2,
+dadurch steht die Headline dreizeilig. Zwischen Copytext und Videoteaser
+liegen 70 Pixel. Die drei Signalkarten brechen alle zweizeilig, Schriftgrad
+von 30 auf 28 Pixel, Spaltenabstand von 60 auf 42.
+
+**Frankfurt.** Dieselben Änderungen, zwei davon sinngemäß. Die vorhandene
+Stage mit dem Teamfoto ist zum Bildmodul im Standardformat geworden, darin
+läuft jetzt ebenfalls das Agentur-Reel. Über den Projekten steht
+„Ausgewählte Projekte für Rhein-Main-Brands.", der Standortblock trägt
+„Nah an Rhein-Main." statt der Gründungsgeschichte, die nach Hamburg gehört.
+
+**Projektlisten.** Hamburg bekommt system 360 dazu, Frankfurt Highr.
+Beide stehen jetzt bei acht Projekten.
+
+## 01.12.2026 – Package Design neu aufgebaut
+
+**Aufbau.** Die Seite folgt dem Muster von Corporate Design und Website Design.
+Hero mit Markenpfeil, Lead und zwei Buttons. Der bedeutet-Block läuft im
+Zickzack: links Headline, Einleitung und Bullets, rechts um rund 280 Pixel
+nach unten versetzt die Headline „So wird die Verpackung Teil des
+Markensystems" mit dem Copytext. Darunter stößt das Zitatmodul nach oben in
+die freie Fläche, danach folgt rechtsbündig „Warum ist Package Design
+wichtig?". Der Textbestand ist vollständig übernommen und ausgebaut, von 443
+auf 810 Wörter im eigenen Seitentext.
+
+**Galerie im Bildmodul.** Sieben Packshots im Zweisekundentakt: CA’N SORT
+Weinbox, Noveltea auf den lila Podesten, Little Big Pasta Take-away-Boxen,
+The Moc Becher, Street Gourmet Foodtruck, Poodlewohl Futterbeutel,
+goSchneider Versandschachtel. Das goSchneider-Motiv hat oben und unten je 80
+Pixel orange Fläche angesetzt bekommen, spaltenweise aus der Randfarbe
+fortgeführt, damit die Schachtel kleiner im Rahmen sitzt.
+
+**Projektreferenzen.** Sieben statt fünf, The Moc und goSchneider dazu.
+
+**Rezensionen.** Von zwölf auf sechs gekürzt. goodBytz, MDB Finance, Conlivo,
+NOEY, SOLIT und SKNMETRICS haben kein Packaging-Projekt. Geblieben sind LINK,
+CA’N SORT, NextBed, Street Gourmet, mine mina und Little Big Pasta.
+
+**Zwei Fehler im Umbau.** Das Skript, das die Rezensionen aus Corporate Design
+kopiert hat, schnitt das schließende Tag zwei Zeichen zu früh ab. Dadurch
+blieb die Section offen, und FAQ, Knopfreihe und Abschluss lagen im DOM
+darin. Die Linkzeile „Teil von Phase 02“ unter der Knopfreihe war doppelt und
+ist raus.
 
 ## 01.12.2026 – Betontextur, Quote-Kanten, Bildmodule
 
@@ -57,8 +370,9 @@ Bildmarke wird die Wortbildmarke. Gesamt 18,8 Sekunden, 1,0 Megabyte.
 Markenpfeil, Lead und zwei Buttons, danach Intro, Bildmotiv, Erklärteil,
 Zitatmodul, Projektreferenzen, Arbeitsweise, Google-Rezensionen, FAQ mit Foto
 und Pfeil, Knopfreihe, Abschluss. Die Ziffern 01 bis 04 sind raus. Der
-Textbestand ist vollständig übernommen und ausgebaut, von 502 auf 2.525 Wörter
-im Hauptteil. Das Zitat steht in Arame, der Block „Warum ist Corporate Design
+Textbestand ist vollständig übernommen, 502 auf 520 Wörter im eigenen Seitentext.
+Der Zuwachs auf der Seite kommt aus den Modulen, die dazugekommen sind, vor allem
+aus den Google-Rezensionen. Das Zitat steht in Arame, der Block „Warum ist Corporate Design
 wichtig" ist nach links eingerückt und sitzt bündig bei 693 Pixeln.
 
 **Podcast.** Der Hinweis auf die Folge steht in der Warum-Sektion, zwei
