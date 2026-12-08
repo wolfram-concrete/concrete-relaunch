@@ -53,6 +53,22 @@ Alle Zahlen aus `~/.claude/concrete-design/geschaeft/fakten.yaml`, Abschnitt
 `preise`. Geaendert ist nur diese eine Seite, der Cache-Buster bleibt auf 264,
 weil site.css unveraendert ist.
 
+**Nach dem CD-Review ueberarbeitet.** Der Creative Director fand einen Fehler,
+den der neue Abschnitt erzeugt hat: Abschnitt 02 endete mit „zeigen die drei
+folgenden Beispiele“, danach standen sechs Bausteine. Der Satz heisst jetzt
+„stehen unten drei typische Gesamtumfaenge mit Budget und Dauer“, im Text und im
+FAQ-Schema. Dazu sechs Korrekturen am Modul: Die Flaeche endete 68 Pixel vor dem
+Satzspiegel (`max-width:940px` gestrichen), die Felder stehen nach Preis sortiert
+von 1.950 bis 9.500, Laufweite und Labelabstand sind an `.paket-fakten dt`
+angeglichen (.2em statt .14em, 10 statt 14 Pixel), mobil stehen zwei Spalten statt
+einer (Blockhoehe 272 statt 536 Pixel), der Einleitungssatz wiederholt nicht mehr
+„abgeschlossene Leistung“ aus Abschnitt 02, und `data-screen-label` traegt wie
+ueberall den H2-Text.
+
+Nicht uebernommen: die Bausteinzahlen kleiner zu setzen als die Paketzahlen, weil
+das die Plakativitaet kostet, um die es Wolfram ging. Die Hierarchie entsteht
+ueber die Feldgroesse. Offen: die Felder einzeln zu verlinken.
+
 **Befund nebenbei:** `tools/build-schema.py` beschaedigt beim Lauf bestehende
 Seiten. Es loescht den WebPage- und den Service-Knoten und kuerzt Breadcrumbs
 von drei auf zwei Stufen, nachgewiesen an corporate-design.html. Der Lauf wurde
