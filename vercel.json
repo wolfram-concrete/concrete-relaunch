@@ -118,6 +118,11 @@
       "permanent": true
     },
     {
+      "source": "/ai-concierge-generative-ui",
+      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
+      "permanent": true
+    },
+    {
       "source": "/arbeiten-sie-auch-mit-mallorquinischen-unternehmen-mit-fokus-auf-deutsche-kunden",
       "destination": "/b2b-marken-mallorca",
       "permanent": true
@@ -178,6 +183,11 @@
       "permanent": true
     },
     {
+      "source": "/brand-2030",
+      "destination": "/markenkommunikation-der-zukunft",
+      "permanent": true
+    },
+    {
       "source": "/brand-building-fuer-anspruchsvolle-b2b-marken-auf-mallorca",
       "destination": "/b2b-marken-mallorca",
       "permanent": true
@@ -185,6 +195,11 @@
     {
       "source": "/brandbuilding-good-humor",
       "destination": "/case-good-humor",
+      "permanent": true
+    },
+    {
+      "source": "/brauche-ich-nach-der-website-migration-noch-eine-agentur",
+      "destination": "/website-modernisieren#brauche-ich-nach-der-website-migration-noch-eine-agentur",
       "permanent": true
     },
     {
@@ -205,6 +220,11 @@
     {
       "source": "/braucht-brand-building-auf-mallorca-eine-andere-herangehensweise-als-in-deutschland",
       "destination": "/b2b-marken-mallorca",
+      "permanent": true
+    },
+    {
+      "source": "/braucht-eine-mit-ki-entwickelte-website-ein-cms",
+      "destination": "/website-mit-ki-erstellen#braucht-eine-mit-ki-entwickelte-website-ein-cms",
       "permanent": true
     },
     {
@@ -318,13 +338,13 @@
       "permanent": true
     },
     {
-      "source": "/health-und-education-brands",
-      "destination": "/family-und-kids-brands",
+      "source": "/headlines-textkonzept",
+      "destination": "/headlines-und-textkonzept",
       "permanent": true
     },
     {
-      "source": "/headlines-textkonzept",
-      "destination": "/headlines-und-textkonzept",
+      "source": "/health-und-education-brands",
+      "destination": "/family-und-kids-brands",
       "permanent": true
     },
     {
@@ -353,6 +373,11 @@
       "permanent": true
     },
     {
+      "source": "/ist-eine-website-nach-der-migration-wartungsfrei",
+      "destination": "/website-modernisieren#ist-eine-website-nach-der-migration-wartungsfrei",
+      "permanent": true
+    },
+    {
       "source": "/ist-lokales-marktverstaendnis-auf-mallorca-wichtiger-als-strategische-distanz",
       "destination": "/b2b-marken-mallorca",
       "permanent": true
@@ -363,8 +388,33 @@
       "permanent": true
     },
     {
+      "source": "/kann-eine-mit-ki-entwickelte-website-spaeter-weiterentwickelt-werden",
+      "destination": "/website-mit-ki-erstellen#kann-eine-mit-ki-entwickelte-website-spaeter-weiterentwickelt-werden",
+      "permanent": true
+    },
+    {
       "source": "/kann-ich-meine-brand-auch-mit-ki-aufbauen",
       "destination": "/ki-tools-analyse-strategie",
+      "permanent": true
+    },
+    {
+      "source": "/kann-ich-meine-website-nach-der-migration-selbst-bearbeiten",
+      "destination": "/website-modernisieren#kann-ich-meine-website-nach-der-migration-selbst-bearbeiten",
+      "permanent": true
+    },
+    {
+      "source": "/kann-man-eine-typo3-website-auf-ein-neues-system-migrieren",
+      "destination": "/website-modernisieren#kann-man-eine-typo3-website-auf-ein-neues-system-migrieren",
+      "permanent": true
+    },
+    {
+      "source": "/kann-man-eine-wordpress-website-auf-ein-neues-system-umziehen",
+      "destination": "/website-modernisieren#kann-man-eine-wordpress-website-auf-ein-neues-system-umziehen",
+      "permanent": true
+    },
+    {
+      "source": "/kann-man-einen-website-relaunch-in-mehreren-schritten-umsetzen",
+      "destination": "/website-relaunch-oder-modernisierung#kann-man-einen-website-relaunch-in-mehreren-schritten-umsetzen",
       "permanent": true
     },
     {
@@ -375,6 +425,11 @@
     {
       "source": "/klang2",
       "destination": "/case-klang2",
+      "permanent": true
+    },
+    {
+      "source": "/koennen-bestehende-inhalte-bei-einem-website-relaunch-uebernommen-werden",
+      "destination": "/website-relaunch-oder-modernisierung#koennen-bestehende-inhalte-bei-einem-website-relaunch-uebernommen-werden",
       "permanent": true
     },
     {
@@ -433,6 +488,31 @@
       "permanent": true
     },
     {
+      "source": "/marken-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/conversational-ui",
+      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/website-der-zukunft",
+      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/website-ohne-navigation",
+      "destination": "/markenkommunikation-der-zukunft/website-ohne-navigation",
+      "permanent": true
+    },
+    {
+      "source": "/marken-der-zukunft/wie-die-idee-entstand",
+      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
+      "permanent": true
+    },
+    {
       "source": "/mdb-finance",
       "destination": "/case-mdb-finance",
       "permanent": true
@@ -460,6 +540,11 @@
     {
       "source": "/muss-ein-textkonzept-fuer-alle-kanaele-gleich-sein-oder-darf-es-unterschiede-geben",
       "destination": "/headlines-und-textkonzept",
+      "permanent": true
+    },
+    {
+      "source": "/muss-meine-website-nach-der-technischen-modernisierung-anders-aussehen",
+      "destination": "/website-modernisieren#muss-meine-website-nach-der-technischen-modernisierung-anders-aussehen",
       "permanent": true
     },
     {
@@ -495,6 +580,11 @@
     {
       "source": "/project-haya",
       "destination": "/case-project-haya",
+      "permanent": true
+    },
+    {
+      "source": "/projekt-concierge",
+      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
       "permanent": true
     },
     {
@@ -643,6 +733,11 @@
       "permanent": true
     },
     {
+      "source": "/wer-prueft-ki-generierten-code-bei-einer-website",
+      "destination": "/website-mit-ki-erstellen#wer-prueft-ki-generierten-code-bei-einer-website",
+      "permanent": true
+    },
+    {
       "source": "/wie-anonym-koennen-kunden-und-mitarbeiterbefragungen-gestaltet-werden",
       "destination": "/kunden-und-mitarbeiterbefragungen",
       "permanent": true
@@ -678,6 +773,11 @@
       "permanent": true
     },
     {
+      "source": "/wie-die-idee-entstand",
+      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
+      "permanent": true
+    },
+    {
       "source": "/wie-eng-arbeiten-designer-und-entwickler-hier-wirklich-zusammen",
       "destination": "/website-design",
       "permanent": true
@@ -685,6 +785,11 @@
     {
       "source": "/wie-finden-wir-eine-sprache-die-zu-uns-passt-ohne-austauschbar-zu-wirken",
       "destination": "/headlines-und-textkonzept",
+      "permanent": true
+    },
+    {
+      "source": "/wie-gewinnen-wir-fachkraefte-die-sich-mit-unserer-marke-identifizieren",
+      "destination": "/employer-branding#wie-gewinnen-wir-fachkraefte-die-sich-mit-unserer-marke-identifizieren",
       "permanent": true
     },
     {
@@ -740,6 +845,11 @@
     {
       "source": "/wie-schaffen-wir-es-dass-aus-vielen-ideen-am-ende-eine-klare-richtung-wird",
       "destination": "/headlines-und-textkonzept",
+      "permanent": true
+    },
+    {
+      "source": "/wie-schaffen-wir-es-dass-sich-unsere-mitarbeitenden-mit-der-arbeitgebermarke-identifizieren",
+      "destination": "/employer-branding#wie-schaffen-wir-es-dass-sich-unsere-mitarbeitenden-mit-der-arbeitgebermarke-identifizieren",
       "permanent": true
     },
     {
@@ -898,52 +1008,7 @@
       "permanent": true
     },
     {
-      "source": "/brand-2030",
-      "destination": "/markenkommunikation-der-zukunft",
-      "permanent": true
-    },
-    {
-      "source": "/projekt-concierge",
-      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
-      "permanent": true
-    },
-    {
-      "source": "/wie-die-idee-entstand",
-      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
-      "permanent": true
-    },
-    {
-      "source": "/ai-concierge-generative-ui",
-      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
-      "permanent": true
-    },
-    {
       "source": "/zukunft-der-website",
-      "destination": "/markenkommunikation-der-zukunft/website-ohne-navigation",
-      "permanent": true
-    },
-    {
-      "source": "/marken-der-zukunft",
-      "destination": "/markenkommunikation-der-zukunft",
-      "permanent": true
-    },
-    {
-      "source": "/marken-der-zukunft/website-der-zukunft",
-      "destination": "/markenkommunikation-der-zukunft/website-der-zukunft",
-      "permanent": true
-    },
-    {
-      "source": "/marken-der-zukunft/wie-die-idee-entstand",
-      "destination": "/markenkommunikation-der-zukunft/wie-die-idee-entstand",
-      "permanent": true
-    },
-    {
-      "source": "/marken-der-zukunft/conversational-ui",
-      "destination": "/markenkommunikation-der-zukunft/conversational-ui",
-      "permanent": true
-    },
-    {
-      "source": "/marken-der-zukunft/website-ohne-navigation",
       "destination": "/markenkommunikation-der-zukunft/website-ohne-navigation",
       "permanent": true
     }

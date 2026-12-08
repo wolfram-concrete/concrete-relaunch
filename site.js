@@ -905,3 +905,19 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Eine Frage, die aus einer alten URL als #anker kommt, wird aufgeklappt.
+   Browser springen zwar an das <details>, oeffnen es aber nicht von selbst. */
+(function(){
+  function frageOeffnen(){
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || el.tagName !== "DETAILS" || el.open) return;
+    el.open = true;
+    el.scrollIntoView();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frageOeffnen);
+  else frageOeffnen();
+  addEventListener("hashchange", frageOeffnen);
+})();

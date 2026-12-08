@@ -1,5 +1,38 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 08.12.2026 – 13 dünne FAQ-Seiten in vier Hubs zusammengelegt
+
+**Befund.** Von 44 FAQ-Seiten waren 20 indexiert und 24 nicht. Technik, Alter und
+Schema unterscheiden die beiden Gruppen nicht. Zwei andere Dinge tun es. Die sieben
+indexierten Seiten aus der Fußzeilen-Spalte „Wissen" haben 121 interne Links, die 24
+übrigen zwei bis drei. Und 13 der 24 standen in drei Gruppen, die dieselbe Frage mehrfach
+stellen, mit 185 bis 265 Wörtern je Seite.
+
+**Zusammenlegung.** Die 13 Fragen stehen jetzt als Akkordeon auf den Seiten, die das Thema
+ohnehin tragen: sechs zur Migration auf `/website-modernisieren`, zwei zum schrittweisen
+Relaunch auf `/website-relaunch-oder-modernisierung`, drei zu KI-Websites auf
+`/website-mit-ki-erstellen`, zwei zur Arbeitgebermarke auf `/employer-branding`. Kurzantwort
+und ganze Antwort sind wortwörtlich übernommen. Die vier Seiten wachsen auf 3361, 2092,
+2765 und 718 Wörter. Auf `employer-branding` entfallen dabei zwei Teaser-Fragen, die
+nirgendwo beantwortet waren.
+
+**Adressen.** Die 13 alten URLs leiten per 301 auf den Abschnitt der jeweiligen Seite,
+eingetragen in `tools/redirects.json` und `vercel.json`. `sitemap.xml` steht auf 156 URLs.
+Auf `/wissen` bleiben alle 13 Fragen in ihren Gruppen stehen und zeigen auf den Anker.
+
+**Technik.** `site.js` klappt eine Frage auf, die als `#anker` aufgerufen wird. Browser
+springen zwar an das `details`, öffnen es aber nicht von selbst. Der SEO-Gauntlet erlaubt
+jetzt einen Anker im Redirect-Ziel. `build-wissen-links.py` liest Gruppenlinks mit Anker
+und ohne Dubletten. Bleibt in `.knowledge-related` nur eine Karte übrig, füllt sie die
+ganze Zeile. Cache-Buster für `site.css` und `site.js` auf `v=265`,
+`website-modernisieren.css` auf `v=9`.
+
+**Kleines.** `Bewerber:innen` auf `employer-branding` ausgeschrieben. Zwei Seiten, die durch
+den Wegfall einen Kontextlink verloren haben, bekommen einen neuen:
+`was-kostet-eine-veraltete-website` von `/website-relaunch-oder-modernisierung` und
+`koennen-wir-unsere-eigenen-ideen-und-vorlieben-im-branding-prozess-einbringen` von
+`/was-passiert-wenn-uns-mehrere-designrouten-gefallen`.
+
 ## 08.12.2026 – BRAND 2030 geht live, Adressen nach Suchbegriffen
 
 **Neue Adressen.** Der Eigentitel BRAND 2030 war als Adresse ungeeignet, weil danach
