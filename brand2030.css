@@ -75,6 +75,9 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
   align-items:center;gap:6px clamp(14px,2.6vw,34px);padding:11px var(--w-rand)}
 .w-kopf--brett .w-wort{text-align:center}
 .w-kopf--brett .w-raus{justify-self:end}
+a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
+.w-schiene__reihe{display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.w-schiene__reihe:hover{color:var(--w-ink)}
 .w-marke{display:block}
 .w-marke img{display:block;width:auto;height:21px}
 @media(max-width:699px){
