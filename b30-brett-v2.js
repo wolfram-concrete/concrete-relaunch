@@ -20,7 +20,7 @@
   var steuer = document.querySelector("[data-steuer]");
   var zahl = steuer ? steuer.querySelector("[data-zoomzahl]") : null;
   var NS = "http://www.w3.org/2000/svg";
-  var KLEIN = 0.3, GROSS = 1.6;
+  var KLEIN = 0.3, GROSS = 1.6, START = 0.8;
   var z = 1;
   var eigen = false;
 
@@ -94,15 +94,33 @@
     zoomeAuf(neu, fenster.clientWidth / 2, fenster.clientHeight / 2);
   }
 
+  function einpassen(m, luft) {
+    return Math.min((fenster.clientWidth - luft) / m.breite, (fenster.clientHeight - luft) / m.hoehe);
+  }
+
   function passe() {
     if (!brettAn()) return;
     var m = masse();
     if (!m.breite || !m.hoehe) return;
-    var luft = 48;
-    z = klemm(Math.min((fenster.clientWidth - luft) / m.breite, (fenster.clientHeight - luft) / m.hoehe), KLEIN, 1);
+    z = klemm(einpassen(m, 48), KLEIN, 1);
     anwenden();
     fenster.scrollLeft = Math.max(0, (m.breite * z - fenster.clientWidth) / 2);
     fenster.scrollTop = Math.max(0, (m.hoehe * z - fenster.clientHeight) / 2);
+  }
+
+  function beginne() {
+    /* Die erste Ansicht beginnt oben links und bleibt gross genug zum Lesen.
+       Passt das Brett ohnehin ins Fenster, steht es wie beim Knopf "Alles zeigen"
+       in der Mitte. Sonst zieht die Kette nach rechts aus dem Bild. */
+    if (!brettAn()) return;
+    var m = masse();
+    if (!m.breite || !m.hoehe) return;
+    var ganz = klemm(einpassen(m, 48), KLEIN, 1);
+    if (ganz >= START) { passe(); return; }
+    z = START;
+    anwenden();
+    fenster.scrollLeft = 0;
+    fenster.scrollTop = 0;
   }
 
   /* Draehte */
@@ -165,7 +183,7 @@
 
   function richte() {
     kanten();
-    if (!eigen) passe();
+    if (!eigen) beginne();
     zeichne();
   }
 

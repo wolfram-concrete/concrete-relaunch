@@ -110,8 +110,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
     transform:scale(var(--z,1));transform-origin:0 0;
     background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
     background-size:20px 20px}
-  .w-feld,.w-knoten{position:absolute;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
-  .w-feld--titel{height:var(--h,700px)}
+  .w-feld,.w-knoten{position:absolute;z-index:2;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
   .w-steuer{position:fixed;right:var(--w-rand);bottom:calc(var(--w-fuss-h,44px) + 14px);z-index:31;
     display:flex;align-items:center;gap:2px;background:var(--w-grund);border:1px solid var(--w-linie);padding:3px}
   .w-steuer .w-taste{padding:5px 9px;line-height:1}
@@ -150,9 +149,16 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 /* Die Wortmarke liegt als uebergrosses Zeichen oben links. Ihre Box ist eine Maske:
    die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
    angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
-.w-feld--titel{margin:0;position:relative;overflow:hidden}
-.w-feld--titel svg{display:block;width:112%;height:auto;margin:-3.6% 0 0 -6%}
-.w-feld--titel text{font-family:"Arame",sans-serif;font-weight:700;fill:var(--w-ink)}
+/* Die Wortmarke ist der Grund des Bretts: mittelachsig, groesser als die Flaeche,
+   an allen vier Kanten angeschnitten. Die Eintraege liegen darueber. */
+.w-zeichen{margin:0;position:absolute;inset:0;z-index:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.w-zeichen svg{display:block;width:auto;height:102%;max-width:none;flex:none}
+.w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:rgba(13,13,13,.09)}
+@media(max-width:899px){
+  .w-zeichen{position:relative;inset:auto;display:block}
+  .w-zeichen svg{width:112%;height:auto;margin-left:-6%}
+}
 
 /* Wer hier schreibt: die beiden mit Bild, Rolle und Adresse, mitten auf dem Brett. */
 .w-feld--wer .w-personen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,40px);margin-top:16px}
@@ -220,7 +226,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
    sie an Draehten, die mit jedem verschobenen Knoten neu gezogen werden. */
 .w-brett__flaeche{--w-draht:rgba(13,13,13,.34);--w-knotenbreite:260px}
 .w-brett__kette{list-style:none;margin:0;padding:0}
-.w-draehte{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.w-draehte{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
 .w-draehte path{fill:none;stroke:var(--w-draht);stroke-width:1}
 .w-draehte path[data-offen]{stroke-dasharray:4 5}
 .w-draehte circle{fill:var(--coral)}
