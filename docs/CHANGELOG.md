@@ -1,5 +1,36 @@
 # Changelog – CONCRETE Strukturprototyp
 
+## 09.12.2026 – BRAND 2030, Eintrag 04: KI-Agenten im Unternehmen
+
+**Anlass.** Ein Kennenlerntermin bei einem inhabergeführten Technikunternehmen. Wolfram
+hat dort das Agenten-Organigramm der Agentur gezeigt. Daraus wurde die Frage, ob ein
+Unternehmen eine solche Struktur selbst besitzen sollte, und daraus dieser Eintrag.
+Der Kunde bleibt im Text unkenntlich: kein Name, kein Ort, keine Branche im Detail.
+
+**Text.** Geschrieben vom Texter-Agenten aus Wolframs Diktat, 974 Wörter, sechs
+Zwischenüberschriften, Schluss offen. Die Adresse `ki-agenten-im-unternehmen` ist der
+Suchbegriff, die `h1` bleibt redaktionell: „Wo hört unsere Leistung eigentlich auf?".
+Topline und Title-Tag sagen denselben Begriff, wie in der Namenslogik festgelegt.
+
+**Einbau.** Sechs Stellen: neue Eintragsseite, Knoten 04 auf dem Brett mit Bild
+`assets/team/werte-strategie.jpg`, vierter Eintrag auf der Reihenseite, die Liste in der
+Schiene aller Einträge (jetzt „04 von 4"), ein „Danach"-Verweis auf Eintrag 03, Feed und
+Sitemap. Der gestrichelte Kasten für den nächsten Eintrag rückt auf 05 und steht bei
+`--x:2670px;--y:1000px`.
+
+**Kopfzeile.** Alle fünf Bereichsseiten tragen jetzt dieselbe: Marke links in der Ecke,
+Titel mittig, Agenturseite rechts am Rasterrand, als Dreispalter `1fr auto 1fr`. Auf den
+Eintragsseiten führt der mittige Titel zurück aufs Brett und ersetzt damit
+`CONCRETE / BRAND 2030` und den alten Verweis auf die Reihe. Die Reihe ist stattdessen in
+der Schiene verlinkt. Auf schmalen Schirmen rutscht der Titel in die zweite Zeile.
+
+**Logo.** `assets/concrete-brandbuilding-paper.svg` ist mit `#F2EEE7` für dunkle Gründe
+gebaut und auf dem hellen Kopf fast unsichtbar. Daneben liegt jetzt
+`assets/concrete-brandbuilding-ink.svg`, dieselbe Zeichnung in `#0D0D0D`.
+
+**Zahlen.** `sitemap.xml` steht auf 157 URLs, `tools/technical-preflight.py` erwartet
+dieselbe Zahl. `brand2030.css` trägt `?v=32`. Preflight und Gauntlet: 0 Befunde.
+
 ## 08.12.2026 – 13 dünne FAQ-Seiten in vier Hubs zusammengelegt
 
 **Befund.** Von 44 FAQ-Seiten waren 20 indexiert und 24 nicht. Technik, Alter und

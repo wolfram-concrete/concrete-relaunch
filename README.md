@@ -1,5 +1,20 @@
 # CONCRETE Relaunch
 
+## 09.12.2026 – BRAND 2030: Eintrag 04 und eine Kopfzeile für alle
+
+- Vierter Eintrag `markenkommunikation-der-zukunft/ki-agenten-im-unternehmen`:
+  „Wo hört unsere Leistung eigentlich auf?" über unser Agenten-Organigramm und die
+  Frage, ob ein Unternehmen so eine Struktur selbst besitzen sollte.
+- Eingehängt in Brett, Reihenseite, Schienen der drei anderen Einträge, Feed und
+  Sitemap. Auf dem Brett steht 04 jetzt als Knoten mit Bild, der gestrichelte
+  Kasten rückt auf 05.
+- Alle fünf Bereichsseiten tragen dieselbe Kopfzeile: Marke links, Titel mittig,
+  Agenturseite rechts am Rasterrand. Auf den Eintragsseiten führt der Titel zurück
+  aufs Brett, die Reihe ist dafür in der Schiene verlinkt.
+- Das Logo lag nur in Papier, Koralle und Weiß vor. Für helle Gründe liegt es
+  jetzt als `assets/concrete-brandbuilding-ink.svg` daneben.
+- Sitemap steht auf 157 URLs, der Preflight erwartet dieselbe Zahl.
+
 ## 06.12.2026 – Agentur-Reel auf Corporate Design
 
 - Oberes Bildmodul auf Corporate Design zeigt das Agentur-Reel der

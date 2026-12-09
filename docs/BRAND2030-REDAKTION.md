@@ -1,10 +1,11 @@
 # BRAND 2030: so entsteht ein Eintrag
 
-Stand 8.12.2026. Der Bereich heißt im Kopf BRAND 2030 und liegt unter `/markenkommunikation-der-zukunft`.
+Stand 9.12.2026. Der Bereich heißt im Kopf BRAND 2030 und liegt unter `/markenkommunikation-der-zukunft`.
 Seit dem 8.12.2026 ist er indexierbar und steht in der Sitemap.
-Er besteht aus fünf HTML-Seiten, die von Hand gepflegt werden, und ist als eigener Ort
-gebaut: eigener Kopf mit `CONCRETE / BRAND 2030`, zwei Navigationspunkte, eine Fußzeile aus
-einer Zeile. Die Navigation der Website, das Mega-Menü und der große Footer kommen hier nicht
+Er besteht aus sechs HTML-Seiten, die von Hand gepflegt werden, und ist als eigener Ort
+gebaut: eigener Kopf mit der Marke links, dem Titel mittig und dem Weg zur Agenturseite
+rechts am Rasterrand, dazu eine Fußzeile aus einer Zeile. Auf den Eintragsseiten führt der
+Titel zurück aufs Brett, die Reihe steht verlinkt in der Schiene. Die Navigation der Website, das Mega-Menü und der große Footer kommen hier nicht
 vor. Zurück zur Agenturseite führt der Link oben rechts.
 
 ## Die Namenslogik
@@ -49,7 +50,8 @@ Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht
 | `markenkommunikation-der-zukunft/wie-die-idee-entstand.html` | Eintrag 01, Gespräch |
 | `markenkommunikation-der-zukunft/conversational-ui.html` | Eintrag 02, Recherche |
 | `markenkommunikation-der-zukunft/website-ohne-navigation.html` | Eintrag 03, Gedankenspiel |
-| `markenkommunikation-der-zukunft-feed.xml` | RSS mit den drei Einträgen |
+| `markenkommunikation-der-zukunft/ki-agenten-im-unternehmen.html` | Eintrag 04, Zwischenstand aus einem Kundentermin |
+| `markenkommunikation-der-zukunft-feed.xml` | RSS mit allen Einträgen, neuester zuerst |
 | `brand2030.css` | das gesamte Aussehen des Bereichs |
 | `b30-zaehler-v1.js` | Zähler: zwei eigene Ereignisse für Vercel Web Analytics |
 
@@ -65,9 +67,11 @@ Offen bei Christian: ob die Beitragstitel so bleiben. Die Adressen hängen nicht
 5. Inhalt einsetzen: `h1`, `w-deck`, Text in `w-text`. Die Schiene darunter bekommt die
    Angaben, bei längeren Texten das Inhaltsverzeichnis und immer die Liste der Einträge mit
    `aria-current="true"` auf dem eigenen.
-6. Vier Stellen nachziehen: die Zeile im Register von `markenkommunikation-der-zukunft.html`, dieselbe
-   Zeile im Verlauf von `markenkommunikation-der-zukunft/website-der-zukunft.html`, die Liste der Einträge
-   in der Schiene jedes Eintrags und den Feed. Ein Modul auf der Startseite gibt es nicht.
+6. Sechs Stellen nachziehen: den Knoten im Register von `markenkommunikation-der-zukunft.html`
+   samt dem gestrichelten Kasten, der eine Nummer weiterrückt, dieselbe Zeile im Verlauf von
+   `markenkommunikation-der-zukunft/website-der-zukunft.html`, die Liste der Einträge in der
+   Schiene jedes Eintrags mitsamt „NN von M", den „Danach"-Verweis im vorigen Eintrag und den
+   Feed. Ein Modul auf der Startseite gibt es nicht.
 7. Ansehen, Nebenzweig pushen, Christian den Vercel-Vorschaulink schicken.
 8. Nach seiner Freigabe `sitemap.xml` ergänzen, im Preflight die erwartete Seitenzahl
    anheben, Preflight und Gauntlet laufen lassen, pushen.
@@ -159,8 +163,8 @@ allein ausführen löscht auf den anderen Seiten die `WebPage`-Knoten und die Ja
 Projektseiten. Wer es laufen lässt, muss danach `tools/webpage-schema.py` laufen lassen und
 den Diff ansehen.
 
-**Cache-Buster.** `brand2030.css` trägt `?v=10`. Nach einer Änderung die Zahl in allen fünf
-Seiten erhöhen. Die Datei steht in der Ausnahmeliste des Preflights.
+**Cache-Buster.** `brand2030.css` trägt `?v=32`. Nach einer Änderung die Zahl in allen Bereichsseiten
+erhöhen. Die Datei steht in der Ausnahmeliste des Preflights.
 
 ## Der Zugang von der Website
 

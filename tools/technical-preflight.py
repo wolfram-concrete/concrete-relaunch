@@ -186,8 +186,8 @@ def scan() -> list[str]:
         findings.append(f".vercelignore: missing deployment exclusion: {missing}")
 
     pages = sitemap_pages()
-    if len(pages) != 156:
-        findings.append(f"sitemap.xml: expected 156 URLs, found {len(pages)}")
+    if len(pages) != 157:
+        findings.append(f"sitemap.xml: expected 157 URLs, found {len(pages)}")
 
     parsed_pages: dict[Path, PageParser] = {}
     for page in pages:
