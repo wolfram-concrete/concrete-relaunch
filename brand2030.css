@@ -135,7 +135,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
   .w-brett__flaeche > *,.w-brett__kette > *{margin-top:clamp(26px,6vw,40px)}
   .w-brett__flaeche > *:first-child{margin-top:0}
   .w-draehte,.w-steuer{display:none}
-  .w-pult__wer .w-personen{gap:clamp(14px,4vw,24px)}
+  .w-saeule__wer .w-personen{gap:clamp(14px,4vw,24px)}
   .w-brett__kette .w-knoten{position:relative;padding-left:24px}
   .w-brett__kette .w-knoten::before{content:"";position:absolute;left:0;
     top:calc(-1 * clamp(26px,6vw,40px));bottom:0;border-left:1px solid var(--w-linie)}
@@ -163,43 +163,36 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
   .w-zeichen svg{width:112%;height:auto;margin-left:-6%}
 }
 
-/* Kontakt und Angaben stehen als eigener Bereich auf dem Brett: ein Pult mit
-   weissem Grund und Schatten, das sich plastisch von der Flaeche abhebt. Die
-   Eintraege bleiben flach, damit der Blick zuerst bei ihnen ist. */
-.w-feld--pult{display:grid;grid-template-columns:1fr 320px;gap:clamp(26px,2.8vw,44px);
-  background:var(--w-grund);border:1px solid var(--w-linie);
-  padding:clamp(22px,2.4vw,34px);
-  box-shadow:0 22px 44px rgba(13,13,13,.11),0 3px 8px rgba(13,13,13,.07)}
-.w-pult__angaben{border-left:1px solid var(--w-linie);padding-left:clamp(20px,2.2vw,32px)}
-@media(max-width:899px){
-  .w-feld--pult{display:block;padding:clamp(20px,5vw,30px)}
-  .w-pult__angaben{border-left:0;padding-left:0;margin-top:clamp(20px,5vw,28px);
-    border-top:1px solid var(--w-linie);padding-top:clamp(18px,4vw,24px)}
-}
+/* These, Arbeitsbereich und Kontakt stehen zusammen als ein erhabener Block.
+   Weisser Grund, feine Linie, weicher Schatten: der Block hebt sich von der
+   Flaeche ab, die Eintraege daneben bleiben flach. Oben sitzt die Coralflaeche
+   der These und laeuft in die Kanten. */
+.w-feld--saeule{background:var(--w-grund);border:1px solid var(--w-linie);
+  box-shadow:0 24px 52px rgba(13,13,13,.12),0 3px 8px rgba(13,13,13,.07)}
+.w-feld--saeule .w-knoten--these{position:static;width:auto;height:auto;z-index:auto}
+.w-saeule__teil{padding:clamp(20px,2vw,28px) clamp(22px,2.2vw,32px)}
+.w-saeule__teil + .w-saeule__teil{border-top:1px solid var(--w-linie)}
 /* Wer hier schreibt: die beiden mit Bild, Rolle und Adresse. */
-.w-pult__wer .w-personen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,40px);margin-top:16px}
-/* Die beiden Portraets stehen hochformatig und in Schwarzweiss. So sind sie auf
-   einen Blick von den Bildbaendern der Eintraege zu unterscheiden. */
-.w-pult__wer article{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
-.w-pult__wer img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:55% 18%;
-  filter:grayscale(1) contrast(1.06);background:var(--w-ton)}
-.w-bild--wolfram{object-position:78% 50%}
-.w-pult__wer h2{font-family:"Arame",sans-serif;font-size:clamp(18px,1.6vw,23px);line-height:1.08;margin:-3px 0 6px}
-.w-pult__wer .w-label{margin-bottom:10px}
-.w-pult__wer p{margin:0;font-size:14px;line-height:1.5}
-.w-pult__wer p a{display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;word-break:break-word}
-.w-pult__wer p a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);color:var(--w-ink);text-decoration-color:transparent}
-.w-wer__satz{margin:clamp(16px,1.8vw,24px) 0 0;color:var(--w-grau);max-width:46ch}
-@media(max-width:899px){.w-pult__wer .w-personen{grid-template-columns:1fr}}
-@media(max-width:559px){.w-pult__wer article{grid-template-columns:116px 1fr;gap:16px}}
-.w-feld--lead p{margin:0 0 .9em;max-width:52ch}
-.w-feld--lead p:last-child{margin-bottom:0}
-.w-feld--lead .w-label{margin-bottom:12px}
-.w-pult__angaben dl{margin:9px 0 0}
-.w-pult__angaben dt{margin-top:13px}
-.w-pult__angaben dt:first-child{margin-top:0}
-.w-pult__angaben dt{font-family:var(--w-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau)}
-.w-pult__angaben dd{margin:3px 0 0;font-size:14.5px;line-height:1.4}
+.w-saeule__wer .w-personen{display:grid;gap:clamp(18px,1.8vw,24px);margin-top:14px}
+/* Die Portraets stehen quadratisch und in Farbe, jedes mit eigenem Fokuspunkt. */
+.w-saeule__wer article{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:start}
+.w-saeule__wer img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--w-ton)}
+.w-saeule__wer h2{font-family:"Arame",sans-serif;font-size:clamp(19px,1.7vw,24px);
+  line-height:1.04;letter-spacing:-.01em;margin:-3px 0 11px}
+.w-saeule__wer .w-label{margin-bottom:12px}
+.w-saeule__wer p{margin:0;font-size:14px;line-height:1.5}
+.w-saeule__wer p a{display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;word-break:break-word}
+.w-saeule__wer p a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);color:var(--w-ink);text-decoration-color:transparent}
+.w-wer__satz{margin:clamp(16px,1.8vw,22px) 0 0;color:var(--w-grau);max-width:46ch}
+.w-saeule__angaben dl{margin:9px 0 0}
+.w-saeule__angaben dt{margin-top:13px;font-family:var(--w-mono);font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau)}
+.w-saeule__angaben dt:first-child{margin-top:0}
+.w-saeule__angaben dd{margin:3px 0 0;font-size:14.5px;line-height:1.4}
+@media(max-width:559px){.w-saeule__wer article{grid-template-columns:96px 1fr;gap:14px}}
+.w-saeule__teil p{margin:0 0 .9em;max-width:52ch}
+.w-saeule__teil p:last-child{margin-bottom:0}
+.w-saeule__teil > .w-label{margin-bottom:12px}
 .w-feld--reihe{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .w-feld--reihe a{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(17px,1.4vw,21px);line-height:1.1}
 .w-feld--reihe a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
@@ -251,8 +244,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 .w-draehte circle{fill:var(--coral)}
 .w-draehte line[data-stummel]{stroke:var(--coral);stroke-width:2;vector-effect:non-scaling-stroke}
 .w-draehte circle[data-offen]{fill:var(--w-linie)}
-.w-knoten__in{display:block;background:none;border:0;
-  border-top:1px solid var(--w-ink);padding:clamp(12px,1.1vw,16px) 0 0}
+.w-knoten__in{display:block;background:none;border:0;padding:0}
 .w-knoten__kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 11px}
 .w-knoten .w-nr{display:inline-block;vertical-align:baseline}
 .w-knoten .w-stand{margin:0}
@@ -263,12 +255,12 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 .w-knoten .w-satz{margin:9px 0 0;font-size:14px;line-height:1.42;max-width:none}
 .w-knoten__in:hover .w-blick img{opacity:.28}
 .w-knoten__in:hover .w-knoten__zeile{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
-.w-knoten--offen .w-knoten__in{border-top:1px dashed var(--w-linie)}
-.w-knoten--offen .w-knoten__kopf{margin-bottom:6px}
+.w-knoten--offen .w-knoten__in{display:flex;flex-direction:column;justify-content:space-between;
+  min-height:232px;border:1px dashed var(--w-draht);padding:clamp(12px,1.1vw,16px)}
+.w-knoten--offen .w-knoten__kopf{margin-bottom:0}
 
 /* Die These haengt als erstes Blatt in der Kette und traegt die Coralflaeche. */
-.w-knoten--these{height:var(--h)}
-.w-knoten--these .w-knoten__in{height:100%;background:var(--coral);border:0;padding:var(--w-polster)}
+.w-knoten--these .w-knoten__in{background:var(--coral);border:0;padding:var(--w-polster)}
 .w-knoten--these .w-label{color:rgba(13,13,13,.62)}
 .w-knoten--these h2{font-family:"Arame",sans-serif;font-size:clamp(22px,2.4vw,34px);line-height:1.04;
   letter-spacing:-.02em;margin:10px 0 0}

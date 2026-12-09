@@ -98,7 +98,9 @@
     /* Das Rechteck um alle Felder und Knoten. Die Wortmarke bleibt aussen vor:
        sie ist der Grund und darf ueber den Rand hinauslaufen. */
     var l = Infinity, o = Infinity, r = -Infinity, u = -Infinity;
-    var teile = flaeche.querySelectorAll(".w-feld, .w-knoten");
+    var teile = Array.prototype.filter.call(
+      flaeche.querySelectorAll(".w-feld, .w-knoten"),
+      function (el) { return el.offsetParent === flaeche; });
     for (var i = 0; i < teile.length; i++) {
       var e = teile[i];
       l = Math.min(l, e.offsetLeft);
@@ -149,21 +151,29 @@
 
   var EINLAUF = 22;
 
+  function lage(el) {
+    /* Addiert die Versaetze bis zur Flaeche, damit auch ein Knoten in einem
+       Feld seine Stelle auf dem Brett kennt. */
+    var x = 0, y = 0, e = el;
+    while (e && e !== flaeche) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return { x: x, y: y };
+  }
+
   function anschluss(k) {
     /* Der Draht dockt auf halber Hoehe des Bildbandes an und laeuft ein Stueck
-       in das Bild hinein. Hat ein Knoten kein Bild, nimmt er die Haarlinie oben. */
-    var innen = k.querySelector(".w-knoten__in");
+       in das Bild hinein. Hat ein Knoten kein Bild, nimmt er seine Mitte. */
+    var o = lage(k);
     var blick = k.querySelector(".w-blick");
     var y, tief = 0;
     if (blick) {
-      y = k.offsetTop + blick.offsetTop + blick.offsetHeight / 2;
+      y = o.y + blick.offsetTop + blick.offsetHeight / 2;
       tief = EINLAUF;
     } else {
-      y = k.offsetTop + (innen ? innen.offsetTop : 0);
+      y = o.y + k.offsetHeight / 2;
     }
     return {
-      links: k.offsetLeft + tief,
-      rechts: k.offsetLeft + k.offsetWidth - tief,
+      links: o.x + tief,
+      rechts: o.x + k.offsetWidth - tief,
       y: Math.round(y),
       imBild: !!blick
     };
