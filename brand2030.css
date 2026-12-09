@@ -149,14 +149,15 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 /* Die Wortmarke liegt als uebergrosses Zeichen oben links. Ihre Box ist eine Maske:
    die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
    angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
-/* Die Wortmarke ist der Grund des Bretts: mittelachsig, groesser als die Flaeche,
-   an allen vier Kanten angeschnitten. Die Eintraege liegen darueber. */
-.w-zeichen{margin:0;position:absolute;inset:0;z-index:0;overflow:hidden;
+/* Die Wortmarke ist der Grund des Bretts: mittelachsig und so gross wie die ganze
+   Flaeche. Im Fenster laeuft sie nach allen vier Seiten heraus, ganz zu sehen ist
+   sie erst, wenn man weit herauszoomt. Die Eintraege liegen darueber. */
+.w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;pointer-events:none}
-.w-zeichen svg{display:block;width:auto;height:102%;max-width:none;flex:none}
-.w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:rgba(13,13,13,.09)}
+.w-zeichen svg{display:block;width:100%;height:auto;max-width:none;flex:none}
+.w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:rgba(13,13,13,.13)}
 @media(max-width:899px){
-  .w-zeichen{position:relative;inset:auto;display:block}
+  .w-zeichen{position:relative;inset:auto;display:block;overflow:hidden}
   .w-zeichen svg{width:112%;height:auto;margin-left:-6%}
 }
 

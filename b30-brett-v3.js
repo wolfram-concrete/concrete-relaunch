@@ -94,33 +94,55 @@
     zoomeAuf(neu, fenster.clientWidth / 2, fenster.clientHeight / 2);
   }
 
+  function inhalt() {
+    /* Das Rechteck um alle Felder und Knoten. Die Wortmarke bleibt aussen vor:
+       sie ist der Grund und darf ueber den Rand hinauslaufen. */
+    var l = Infinity, o = Infinity, r = -Infinity, u = -Infinity;
+    var teile = flaeche.querySelectorAll(".w-feld, .w-knoten");
+    for (var i = 0; i < teile.length; i++) {
+      var e = teile[i];
+      l = Math.min(l, e.offsetLeft);
+      o = Math.min(o, e.offsetTop);
+      r = Math.max(r, e.offsetLeft + e.offsetWidth);
+      u = Math.max(u, e.offsetTop + e.offsetHeight);
+    }
+    if (!teile.length || !isFinite(l)) { var m = masse(); return { x: 0, y: 0, breite: m.breite, hoehe: m.hoehe }; }
+    return { x: l, y: o, breite: r - l, hoehe: u - o };
+  }
+
   function einpassen(m, luft) {
     return Math.min((fenster.clientWidth - luft) / m.breite, (fenster.clientHeight - luft) / m.hoehe);
   }
 
-  function passe() {
-    if (!brettAn()) return;
-    var m = masse();
-    if (!m.breite || !m.hoehe) return;
-    z = klemm(einpassen(m, 48), KLEIN, 1);
+  function zeigeAuf(b, neu) {
+    z = neu;
     anwenden();
-    fenster.scrollLeft = Math.max(0, (m.breite * z - fenster.clientWidth) / 2);
-    fenster.scrollTop = Math.max(0, (m.hoehe * z - fenster.clientHeight) / 2);
+    var m = masse();
+    fenster.scrollLeft = klemm(b.x * z - (fenster.clientWidth - b.breite * z) / 2, 0, Math.max(0, m.breite * z - fenster.clientWidth));
+    fenster.scrollTop = klemm(b.y * z - (fenster.clientHeight - b.hoehe * z) / 2, 0, Math.max(0, m.hoehe * z - fenster.clientHeight));
+  }
+
+  function passe() {
+    /* "Alles zeigen" meint alle Eintraege, nicht die ganze Wortmarke. */
+    if (!brettAn()) return;
+    var b = inhalt();
+    if (!b.breite || !b.hoehe) return;
+    zeigeAuf(b, klemm(einpassen(b, 48), KLEIN, 1));
   }
 
   function beginne() {
-    /* Die erste Ansicht beginnt oben links und bleibt gross genug zum Lesen.
-       Passt das Brett ohnehin ins Fenster, steht es wie beim Knopf "Alles zeigen"
-       in der Mitte. Sonst zieht die Kette nach rechts aus dem Bild. */
+    /* Die erste Ansicht bleibt gross genug zum Lesen und setzt oben links
+       am ersten Feld an. Passt alles ohnehin ins Fenster, steht es in der Mitte. */
     if (!brettAn()) return;
-    var m = masse();
-    if (!m.breite || !m.hoehe) return;
-    var ganz = klemm(einpassen(m, 48), KLEIN, 1);
-    if (ganz >= START) { passe(); return; }
+    var b = inhalt();
+    if (!b.breite || !b.hoehe) return;
+    var ganz = klemm(einpassen(b, 48), KLEIN, 1);
+    if (ganz >= START) { zeigeAuf(b, ganz); return; }
     z = START;
     anwenden();
-    fenster.scrollLeft = 0;
-    fenster.scrollTop = 0;
+    var m = masse();
+    fenster.scrollLeft = klemm(b.x * z - 24, 0, Math.max(0, m.breite * z - fenster.clientWidth));
+    fenster.scrollTop = klemm(b.y * z - 24, 0, Math.max(0, m.hoehe * z - fenster.clientHeight));
   }
 
   /* Draehte */
