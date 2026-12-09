@@ -52,20 +52,12 @@ body[data-bereich] h3{font-weight:700;margin:0}
 
 /* Verweise */
 body[data-bereich] a{color:inherit;text-decoration:none}
-.w-text a,.w-echo a,.w-band a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.w-text a,.w-echo a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .w-text a:hover,.w-echo a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);text-decoration-color:transparent;color:var(--w-ink)}
 body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset:3px}
 
 /* Kopfzeile */
 .w-kopf{position:sticky;top:0;z-index:30;background:var(--w-grund);border-bottom:1px solid var(--w-linie)}
-/* Auf den Uebersichtsseiten liegt die Anzeigezeile unter der Kopfzeile.
-   Die Kopfzeile wird dort durchsichtig und kehrt sich ueber den Buchstaben um. */
-body:has(.w-stirn--koloss) .w-kopf{position:absolute;left:0;right:0;background:none;border-bottom:0;
-  mix-blend-mode:difference}
-body:has(.w-stirn--koloss) .w-kopf a,body:has(.w-stirn--koloss) .w-kopf span{color:#fff}
-body:has(.w-stirn--koloss) .w-haus,body:has(.w-stirn--koloss) .w-nav a,body:has(.w-stirn--koloss) .w-raus,
-body:has(.w-stirn--koloss) .w-strich{color:rgba(255,255,255,.62)}
-body:has(.w-stirn--koloss) .w-kopf a:hover{color:#fff}
 .w-kopf__in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(14px,2.6vw,34px);padding:13px var(--w-rand) 13px calc(var(--w-rand) + var(--w-einzug))}
 .w-haus{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
 .w-haus:hover{color:var(--w-ink)}
@@ -75,6 +67,9 @@ body:has(.w-stirn--koloss) .w-kopf a:hover{color:#fff}
 .w-nav a{color:var(--w-grau)}
 .w-nav a:hover{color:var(--w-ink)}
 .w-nav a[aria-current="page"]{color:var(--w-ink)}
+/* Ohne Wortmarke steht die Navigation links, der Weg zurueck rechts. */
+.w-nav--brett{margin-left:0}
+.w-nav--brett ~ .w-raus{margin-left:auto}
 .w-raus{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
 .w-raus:hover{color:var(--w-ink)}
 @media(max-width:700px){.w-nav{margin-left:0;width:100%;order:3}.w-raus{order:2;margin-left:auto}}
@@ -93,28 +88,96 @@ body:has(.w-stirn--koloss) .w-kopf a:hover{color:#fff}
 .w-stirn .w-lead p{margin:0 0 .9em}
 .w-stirn .w-lead p:last-child{margin-bottom:0}
 
-/* Koloss: nur das Register. BRAND 2030 steht als SVG im Bildschirm und klebt an
-   allen vier Kanten. preserveAspectRatio="none" laesst die Schrift mit dem Format
-   mitwachsen, sie staucht und zieht sich. Das viewBox-Verhaeltnis 1000 zu 596.3
-   sind die gemessenen Masse in Arame Bold: beide Zeilen gleich breit, Versalhoehe
-   an Versalhoehe, ohne Zeilenabstand, mit -.08em Laufweite. Die Zeile bleibt
-   beim Blaettern stehen, der Inhalt laeuft darueber. */
-.w-koloss{position:sticky;top:0;z-index:0;height:100vh;height:100svh}
-.w-titan--koloss{margin:0;height:100%}
-.w-koloss svg{display:block;width:100%;height:100%}
-.w-koloss text{font-family:"Arame",sans-serif;font-weight:700;fill:var(--w-ink)}
+/* Das Brett: das Register ist kein Seitenstapel, sondern eine Flaeche. Alles liegt
+   gleichzeitig darauf und wird gezoomt, geschoben und gescrollt. Kopf- und Fusszeile
+   stehen fest an den Seitenkanten. Unter 900 Pixeln faellt das Brett in eine Folge
+   untereinander zurueck, und ohne Skript bleibt es eine Flaeche, die man scrollt. */
 .w-nurlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.w-stirn--koloss{padding-top:clamp(16px,2.2vw,30px)}
-/* Jede Flaeche bringt ihren eigenen weissen Grund mit, sonst stehen die
-   Buchstaben im Text. Das Gitter liegt darueber und bleibt sichtbar. */
-.w-stirn--koloss .w-lead{position:relative;z-index:1;background:var(--w-grund);
-  padding:var(--w-polster);margin:0}
-body[data-bereich] main > *{position:relative;z-index:1}
-body[data-bereich] main > .w-koloss{position:sticky;top:0;z-index:0;height:100svh}
-.w-kap,.w-index,.w-kolophon,.w-band__text{background:var(--w-grund)}
-/* Die weissen Flaechen enden auf der Rasterlinie. Eingerueckt wird ihr Inhalt. */
+.w-kap,.w-index,.w-kolophon{background:var(--w-grund)}
 .w-kap,.w-index,.w-kolophon{padding-left:var(--w-polster);padding-right:var(--w-polster)}
-.w-band__text{padding:var(--w-polster)}
+
+@media(min-width:900px){
+  body[data-brett]{overflow:hidden;height:100%}
+  body[data-brett] .w-kopf{position:fixed;top:0;left:0;right:0;z-index:30}
+  body[data-brett] .w-fuss{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--w-grund)}
+  /* Hoeher gewichtet als die Grundregel fuer header, main und footer im Bereich. */
+  body[data-brett] .w-brett{position:fixed;left:0;right:0;top:var(--w-kopf-h,52px);bottom:var(--w-fuss-h,44px);
+    overflow:auto;overscroll-behavior:contain;cursor:grab}
+  body[data-brett] .w-brett[data-schiebt]{cursor:grabbing}
+  .w-brett__raum{position:relative;width:calc(var(--brettbreite) * var(--z,1));height:calc(var(--bretthoehe) * var(--z,1))}
+  /* Das Punktraster liegt auf der Flaeche, nicht im Fenster: es wandert und zoomt mit. */
+  .w-brett__flaeche{position:absolute;top:0;left:0;width:var(--brettbreite);height:var(--bretthoehe);
+    transform:scale(var(--z,1));transform-origin:0 0;
+    background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
+    background-size:20px 20px}
+  .w-feld,.w-knoten{position:absolute;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
+  .w-feld--titel{height:var(--h,700px)}
+  .w-steuer{position:fixed;right:var(--w-rand);bottom:calc(var(--w-fuss-h,44px) + 14px);z-index:31;
+    display:flex;align-items:center;gap:2px;background:var(--w-grund);border:1px solid var(--w-linie);padding:3px}
+  .w-steuer .w-taste{padding:5px 9px;line-height:1}
+  .w-steuer__zahl{font-family:var(--w-mono);font-size:11px;letter-spacing:.06em;color:var(--w-grau);min-width:44px;text-align:center}
+}
+@media(min-width:900px) and (pointer:fine){
+  .w-knoten{cursor:grab}
+  .w-knoten[data-greift]{cursor:grabbing}
+  .w-knoten[data-greift] .w-knoten__in{border-color:var(--w-ink)}
+}
+@media(min-width:900px){
+  /* Die Fusszeile darf umbrechen, das Skript misst ihre Hoehe und gibt dem Brett
+     den Rest des Fensters. */
+  body[data-brett] .w-fuss__in{padding:11px var(--w-rand) 12px calc(var(--w-rand) + var(--w-einzug));
+    gap:5px clamp(12px,1.8vw,24px)}
+  body[data-brett] .w-fuss__wer{gap:0 10px}
+}
+/* Unter 900 Pixeln wird aus dem Brett eine Folge: die Felder stehen untereinander,
+   die Kette haengt an einer Linie mit korallfarbenen Knoten. */
+@media(max-width:899px){
+  .w-brett{display:block;padding:clamp(22px,6vw,34px) var(--w-rand) clamp(40px,10vw,70px)}
+  .w-brett__flaeche > *,.w-brett__kette > *{margin-top:clamp(26px,6vw,40px)}
+  .w-brett__flaeche > *:first-child{margin-top:0}
+  .w-draehte,.w-steuer{display:none}
+  .w-feld--wer .w-personen{gap:clamp(14px,4vw,24px)}
+  .w-brett__kette .w-knoten{position:relative;padding-left:24px}
+  .w-brett__kette .w-knoten::before{content:"";position:absolute;left:0;
+    top:calc(-1 * clamp(26px,6vw,40px));bottom:0;border-left:1px solid var(--w-linie)}
+  .w-brett__kette .w-knoten:first-child::before{top:13px}
+  .w-brett__kette .w-knoten:last-child::before{bottom:auto;height:calc(clamp(26px,6vw,40px) + 13px);border-left-style:dashed}
+  .w-brett__kette .w-knoten::after{content:"";position:absolute;left:-3.5px;top:9px;
+    width:8px;height:8px;border-radius:50%;background:var(--coral)}
+  .w-brett__kette .w-knoten--offen::after{background:var(--w-linie)}
+}
+
+/* Die Wortmarke liegt als uebergrosses Zeichen oben links. Ihre Box ist eine Maske:
+   die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
+   angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
+.w-feld--titel{margin:0;position:relative;overflow:hidden}
+.w-feld--titel svg{display:block;width:112%;height:auto;margin:-3.6% 0 0 -6%}
+.w-feld--titel text{font-family:"Arame",sans-serif;font-weight:700;fill:var(--w-ink)}
+
+/* Wer hier schreibt: die beiden mit Bild, Rolle und Adresse, mitten auf dem Brett. */
+.w-feld--wer .w-personen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,40px);margin-top:16px}
+.w-feld--wer article{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+.w-feld--wer img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:55% 20%;background:var(--w-ton)}
+.w-bild--wolfram{object-position:78% 50%}
+.w-feld--wer h2{font-family:"Arame",sans-serif;font-size:clamp(18px,1.6vw,23px);line-height:1.1;margin:0 0 6px}
+.w-feld--wer .w-label{margin-bottom:10px}
+.w-feld--wer p{margin:0;font-size:14px;line-height:1.5}
+.w-feld--wer p a{display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;word-break:break-word}
+.w-feld--wer p a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);color:var(--w-ink);text-decoration-color:transparent}
+.w-wer__satz{margin:clamp(16px,1.8vw,24px) 0 0;color:var(--w-grau);max-width:46ch}
+@media(max-width:899px){.w-feld--wer .w-personen{grid-template-columns:1fr}}
+@media(max-width:559px){.w-feld--wer article{grid-template-columns:120px 1fr;gap:14px}}
+.w-feld--lead p{margin:0 0 .9em;max-width:52ch}
+.w-feld--lead p:last-child{margin-bottom:0}
+.w-feld--lead .w-label{margin-bottom:12px}
+.w-feld--angaben dl{margin:9px 0 0}
+.w-feld--angaben dt{margin-top:13px}
+.w-feld--angaben dt:first-child{margin-top:0}
+.w-feld--angaben dt{font-family:var(--w-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--w-grau)}
+.w-feld--angaben dd{margin:3px 0 0;font-size:14.5px;line-height:1.4}
+.w-feld--reihe{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.w-feld--reihe a{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(17px,1.4vw,21px);line-height:1.1}
+.w-feld--reihe a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 
 @media(min-width:900px){
   .w-stirn__in{display:grid;grid-template-columns:repeat(12,1fr);gap:0}
@@ -153,77 +216,74 @@ body[data-bereich] main > .w-koloss{position:sticky;top:0;z-index:0;height:100sv
   .w-stueck--eingerueckt .w-stand{grid-column:11/13;grid-row:1;text-align:right;margin-top:0}
 }
 
-/* Die Wand: Eintraege stehen als Faecher nebeneinander und werden von links nach
-   rechts gelesen. Oben laeuft die Schiene der Reihe durch, aus ihr faellt in jedes
-   Fach ein Ast mit einem korallfarbenen Knoten. Die Aeste sind verschieden lang,
-   dadurch steht die Folge als ein Gebilde da. Mehr Eintraege verbreitern die Wand,
-   geblaettert wird dann waagerecht. */
-.w-wand{background:var(--w-grund);padding:clamp(18px,2vw,26px) var(--w-polster) clamp(26px,3vw,44px);margin-top:clamp(2px,.4vw,8px)}
-.w-wand__kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px clamp(10px,1.4vw,18px);margin:0 0 clamp(14px,1.6vw,20px)}
-.w-wand__reihe{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(16px,1.3vw,19px);line-height:1.1}
-.w-wand__reihe:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
-.w-wand__feld{overflow-x:auto;overscroll-behavior-x:contain}
-.w-wand__folge{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(175px,1fr);gap:0}
-.w-fach{position:relative;border-top:1px solid var(--w-ink);border-left:1px solid var(--w-linie);
-  padding:calc(var(--w-ast,34px) + 10px) clamp(14px,1.3vw,20px) clamp(18px,2vw,26px)}
-.w-fach:last-child{border-right:1px solid var(--w-linie)}
-.w-ast{position:absolute;top:0;left:clamp(14px,1.3vw,20px);height:var(--w-ast,34px);border-left:1px solid var(--w-linie)}
-.w-ast::after{content:"";position:absolute;left:-4.5px;bottom:-4.5px;width:9px;height:9px;border-radius:50%;background:var(--coral)}
-.w-fach .w-nr{display:block;vertical-align:baseline;margin:0 0 10px}
-.w-blick{display:block;aspect-ratio:16/7;overflow:hidden;background:var(--coral);margin:0 0 12px}
-.w-blick img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .12s linear}
-.w-fach__zeile{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(17px,1.4vw,21px);line-height:1.14;letter-spacing:-.01em;margin:0}
-.w-fach .w-satz{margin-top:10px;font-size:14.5px;max-width:34ch}
-.w-fach .w-stand{display:block;margin-top:14px}
-.w-fach a:hover .w-blick img{opacity:.28}
-.w-fach a:hover .w-fach__zeile{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
-.w-fach--offen{border-top-style:dashed;border-top-color:var(--w-linie)}
-.w-fach--offen .w-ast{border-left-style:dashed}
-.w-fach--offen .w-ast::after{background:var(--w-linie)}
-@media(max-width:999px){
-  .w-wand__feld{overflow:visible}
-  .w-wand__folge{grid-auto-flow:row;grid-auto-columns:auto}
-  .w-fach{border-left:0;padding:clamp(16px,4vw,22px) 0 clamp(18px,4vw,24px) 28px}
-  .w-fach:last-child{border-right:0}
-  .w-ast{top:calc(clamp(16px,4vw,22px) + 10px);left:0;width:18px;height:0;border-left:0;border-top:1px solid var(--w-linie)}
-  .w-ast::after{left:-4.5px;bottom:-4.5px}
-  .w-fach--offen .w-ast{border-left-style:solid;border-top-style:dashed}
-  .w-blick{aspect-ratio:16/6}
-}
+/* Die Knoten: jeder Eintrag ist ein Blatt auf dem Brett. In ihrer Folge haengen
+   sie an Draehten, die mit jedem verschobenen Knoten neu gezogen werden. */
+.w-brett__flaeche{--w-draht:rgba(13,13,13,.34);--w-knotenbreite:260px}
+.w-brett__kette{list-style:none;margin:0;padding:0}
+.w-draehte{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.w-draehte path{fill:none;stroke:var(--w-draht);stroke-width:1}
+.w-draehte path[data-offen]{stroke-dasharray:4 5}
+.w-draehte circle{fill:var(--coral)}
+.w-draehte circle[data-offen]{fill:var(--w-linie)}
+.w-knoten__in{display:block;background:none;border:0;
+  border-top:1px solid var(--w-ink);padding:clamp(12px,1.1vw,16px) 0 0}
+.w-knoten__kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 11px}
+.w-knoten .w-nr{display:inline-block;vertical-align:baseline}
+.w-knoten .w-stand{margin:0}
+.w-knoten .w-blick{display:block;aspect-ratio:16/7;overflow:hidden;background:var(--coral);margin:0 0 11px}
+.w-knoten .w-blick img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .12s linear}
+.w-knoten__zeile{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(17px,1.4vw,20px);
+  line-height:1.14;letter-spacing:-.01em;margin:0}
+.w-knoten .w-satz{margin:9px 0 0;font-size:14px;line-height:1.42;max-width:none}
+.w-knoten__in:hover .w-blick img{opacity:.28}
+.w-knoten__in:hover .w-knoten__zeile{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
+.w-knoten--offen .w-knoten__in{border-top:1px dashed var(--w-linie)}
+.w-knoten--offen .w-knoten__kopf{margin-bottom:6px}
 
-/* Wer hier schreibt: die beiden Gespraechspartner mit Bild und Adresse. */
-.w-paar{background:var(--w-grund);padding:clamp(22px,2.6vw,34px) var(--w-polster) clamp(32px,3.6vw,52px);margin-top:clamp(2px,.4vw,8px)}
-.w-paar__text{margin:0 0 clamp(22px,2.6vw,34px);max-width:58ch}
-.w-paar__liste{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,38px)}
-.w-person{display:grid;grid-template-columns:clamp(84px,8vw,112px) 1fr;gap:clamp(14px,1.6vw,22px);align-items:start}
-.w-person__bild{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--w-ton)}
-.w-person__bild img{display:block;width:100%;height:100%;object-fit:cover}
-.w-person h3{font-family:"Arame",sans-serif;font-size:clamp(17px,1.4vw,21px);line-height:1.1;margin:0 0 6px}
-.w-person .w-label{margin-bottom:10px}
-.w-wege{margin:0;font-size:14.5px;line-height:1.55}
-.w-wege a{display:block;color:var(--w-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.w-wege a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);text-decoration-color:transparent}
-@media(max-width:559px){.w-person{grid-template-columns:1fr;gap:12px}.w-person__bild{width:96px}}
-@media(min-width:1000px){.w-paar__liste{grid-template-columns:1fr 1fr;gap:var(--w-spalt)}}
+/* Die These haengt als erstes Blatt in der Kette und traegt die Coralflaeche. */
+.w-knoten--these{height:var(--h)}
+.w-knoten--these .w-knoten__in{height:100%;background:var(--coral);border:0;padding:var(--w-polster)}
+.w-knoten--these .w-label{color:rgba(13,13,13,.62)}
+.w-knoten--these h2{font-family:"Arame",sans-serif;font-size:clamp(22px,2.4vw,34px);line-height:1.04;
+  letter-spacing:-.02em;margin:10px 0 0}
+.w-knoten--these p{margin:14px 0 0;max-width:46ch}
+.w-knoten--these .w-gehe{display:inline-block;margin-top:14px;font-family:"Arame",sans-serif;font-weight:700;
+  font-size:clamp(17px,1.5vw,22px);text-decoration:underline;text-underline-offset:.22em}
+.w-knoten--these a:hover{background:var(--w-ink);box-shadow:0 0 0 .14em var(--w-ink);color:var(--coral);text-decoration-color:transparent}
 
-/* These: Coralbahn */
-.w-band{color:var(--w-ink);margin-top:clamp(34px,4.4vw,66px)}
-.w-band__in{padding:0}
-.w-band .w-label{color:rgba(13,13,13,.62)}
-/* Die Coralflaeche traegt den Thesenkopf und endet eckig im Raster. */
-.w-band__kopf{grid-column:1/13;position:relative;background:var(--coral);padding:var(--w-polster)}
-.w-band h2{font-family:"Arame",sans-serif;font-size:clamp(24px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;margin:12px 0 0}
-.w-band__text{grid-column:1/13;margin-top:clamp(18px,2.2vw,28px);max-width:52ch;padding-right:var(--w-spalt)}
-.w-band__text p{margin:0 0 .9em}
-.w-band__text p:last-child{margin-bottom:0}
-.w-band__gehe{display:inline-block;margin-top:4px;font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);text-underline-offset:.22em}
-.w-band a:hover{background:var(--w-ink);box-shadow:0 0 0 .14em var(--w-ink);color:var(--coral);text-decoration-color:transparent}
-@media(min-width:900px){
-  .w-band__kopf{grid-column:1/9}
-  /* Der Text sitzt mit seiner Oberlaenge auf der Oberkante der Coralflaeche:
-     -.46em sind die gemessene Strecke von der Zeilenoberkante bis zur Versalhoehe. */
-  .w-band__text{grid-column:9/13;margin-top:0;align-self:stretch}
-}
+/* Die Lupe: der Eintrag klappt ueber der Karte auf, vor und zurueck geht es darin
+   weiter. Der Text wird von der Eintragsseite geholt, die es weiterhin gibt. */
+.w-lupe[hidden]{display:none}
+.w-lupe{position:fixed;inset:0;z-index:60;display:flex;padding:clamp(10px,2.4vw,40px)}
+.w-lupe__grund{position:absolute;inset:0;background:rgba(13,13,13,.8);border:0;padding:0;appearance:none;cursor:pointer}
+.w-lupe__blatt{position:relative;margin:auto;width:min(1080px,100%);max-height:100%;
+  background:var(--w-grund);display:flex;flex-direction:column}
+.w-lupe__kopf,.w-lupe__fuss{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px clamp(12px,1.6vw,22px);
+  padding:12px clamp(16px,2.2vw,32px)}
+.w-lupe__kopf{border-bottom:1px solid var(--w-ink)}
+.w-lupe__fuss{border-top:1px solid var(--w-linie)}
+.w-lupe__wo{margin-right:auto}
+.w-lupe__blick{overflow:auto;overscroll-behavior:contain;padding:clamp(18px,2.6vw,38px) clamp(16px,2.2vw,32px) clamp(26px,3.4vw,48px)}
+.w-lupe__blick .w-haupt h1{font-size:clamp(26px,3.4vw,46px)}
+.w-lupe__blick .w-ziffer{font-size:clamp(32px,4vw,56px)}
+.w-lupe__blick .w-echo{margin-bottom:0}
+.w-lupe__laedt{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau);margin:0}
+.w-taste{appearance:none;background:none;border:0;padding:0;cursor:pointer;
+  font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
+.w-taste:hover{color:var(--w-ink);background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
+.w-taste[disabled]{opacity:.3;cursor:default}
+.w-taste[disabled]:hover{color:var(--w-grau);background:none;box-shadow:none}
+.w-lupe .w-label{display:inline-block}
+.w-lupe__seite{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--w-grau);margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
+.w-lupe__seite:hover{color:var(--w-ink);background:var(--coral);box-shadow:0 0 0 .14em var(--coral);text-decoration-color:transparent}
+@media(max-width:699px){.w-lupe__blick .w-text{padding-left:0}.w-lupe__wo{width:100%;margin-right:0}}
+
+/* Wer hier schreibt: klein in der festen Fusszeile. */
+.w-fuss__wer{margin-right:auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.w-fuss__wer b{font-weight:400;color:var(--w-ink)}
+.w-fuss__wer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.w-fuss__wer a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);color:var(--w-ink);text-decoration-color:transparent}
 
 /* Kolophon */
 .w-kolophon{border-top:1px solid var(--w-linie);margin-top:clamp(30px,4vw,56px);padding-top:clamp(16px,1.8vw,24px);padding-bottom:clamp(40px,5vw,78px)}
