@@ -147,11 +147,26 @@
 
   /* Draehte */
 
+  var EINLAUF = 22;
+
   function anschluss(k) {
-    /* Der Draht dockt an der Haarlinie an, mit der jeder Knoten oben beginnt. */
+    /* Der Draht dockt auf halber Hoehe des Bildbandes an und laeuft ein Stueck
+       in das Bild hinein. Hat ein Knoten kein Bild, nimmt er die Haarlinie oben. */
     var innen = k.querySelector(".w-knoten__in");
-    var y = k.offsetTop + (innen ? innen.offsetTop : 0);
-    return { links: k.offsetLeft, rechts: k.offsetLeft + k.offsetWidth, y: Math.round(y) };
+    var blick = k.querySelector(".w-blick");
+    var y, tief = 0;
+    if (blick) {
+      y = k.offsetTop + blick.offsetTop + blick.offsetHeight / 2;
+      tief = EINLAUF;
+    } else {
+      y = k.offsetTop + (innen ? innen.offsetTop : 0);
+    }
+    return {
+      links: k.offsetLeft + tief,
+      rechts: k.offsetLeft + k.offsetWidth - tief,
+      y: Math.round(y),
+      imBild: !!blick
+    };
   }
 
   function bahn(a, b, offen) {
@@ -176,6 +191,14 @@
     return pfad;
   }
 
+  function stummel(xa, y, xb) {
+    var l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", xa); l.setAttribute("y1", y);
+    l.setAttribute("x2", xb); l.setAttribute("y2", y);
+    l.setAttribute("data-stummel", "");
+    return l;
+  }
+
   function punkt(x, y, offen) {
     var kreis = document.createElementNS(NS, "circle");
     kreis.setAttribute("cx", x);
@@ -196,10 +219,20 @@
       var b = { x: stellen[i + 1].links, y: stellen[i + 1].y };
       var offen = knoten[i + 1].classList.contains("w-knoten--offen");
       svg.appendChild(bahn(a, b, offen));
-      /* Nur zwei Punkte: wo die Kette anfaengt und wo sie weitergeht.
-         Die Reihenfolge dazwischen sagen die Ziffern. */
-      if (i === 0) svg.appendChild(punkt(a.x, a.y, false));
-      if (i === stellen.length - 2) svg.appendChild(punkt(b.x, b.y, offen));
+      /* Wo der Draht im Bild ankommt, bekommt das letzte Stueck Koralle und einen
+         Punkt. Auf einem dunklen Foto waere die graue Haarlinie sonst weg. */
+      if (stellen[i].imBild) {
+        svg.appendChild(stummel(a.x + EINLAUF, a.y, a.x));
+        svg.appendChild(punkt(a.x, a.y, false));
+      } else if (i === 0) {
+        svg.appendChild(punkt(a.x, a.y, false));
+      }
+      if (stellen[i + 1].imBild) {
+        svg.appendChild(stummel(b.x - EINLAUF, b.y, b.x));
+        svg.appendChild(punkt(b.x, b.y, false));
+      } else if (i === stellen.length - 2) {
+        svg.appendChild(punkt(b.x, b.y, offen));
+      }
     }
   }
 
