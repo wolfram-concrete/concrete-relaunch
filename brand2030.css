@@ -150,12 +150,14 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
    die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
    angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
 /* Die Wortmarke ist der Grund des Bretts: mittelachsig und so gross wie die ganze
-   Flaeche. Im Fenster laeuft sie nach allen vier Seiten heraus, ganz zu sehen ist
-   sie erst, wenn man weit herauszoomt. Die Eintraege liegen darueber. */
+   Flaeche, als Kontur ohne Fuellung. Im Fenster laeuft sie nach allen vier Seiten
+   heraus, ganz zu sehen ist sie erst beim kleinsten Zoom. Die Linie bleibt in jeder
+   Zoomstufe ein Haar breit, weil sie nicht mitskaliert. Die Eintraege liegen darueber. */
 .w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;pointer-events:none}
 .w-zeichen svg{display:block;width:100%;height:auto;max-width:none;flex:none}
-.w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:rgba(13,13,13,.13)}
+.w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:none;
+  stroke:rgba(13,13,13,.3);stroke-width:1;vector-effect:non-scaling-stroke}
 @media(max-width:899px){
   .w-zeichen{position:relative;inset:auto;display:block;overflow:hidden}
   .w-zeichen svg{width:112%;height:auto;margin-left:-6%}
@@ -163,17 +165,20 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 
 /* Wer hier schreibt: die beiden mit Bild, Rolle und Adresse, mitten auf dem Brett. */
 .w-feld--wer .w-personen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,40px);margin-top:16px}
-.w-feld--wer article{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
-.w-feld--wer img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:55% 20%;background:var(--w-ton)}
+/* Die beiden Portraets stehen hochformatig und in Schwarzweiss. So sind sie auf
+   einen Blick von den Bildbaendern der Eintraege zu unterscheiden. */
+.w-feld--wer article{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start}
+.w-feld--wer img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:55% 18%;
+  filter:grayscale(1) contrast(1.06);background:var(--w-ton)}
 .w-bild--wolfram{object-position:78% 50%}
-.w-feld--wer h2{font-family:"Arame",sans-serif;font-size:clamp(18px,1.6vw,23px);line-height:1.1;margin:0 0 6px}
+.w-feld--wer h2{font-family:"Arame",sans-serif;font-size:clamp(20px,1.9vw,27px);line-height:1.06;margin:-4px 0 7px}
 .w-feld--wer .w-label{margin-bottom:10px}
 .w-feld--wer p{margin:0;font-size:14px;line-height:1.5}
 .w-feld--wer p a{display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;word-break:break-word}
 .w-feld--wer p a:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral);color:var(--w-ink);text-decoration-color:transparent}
 .w-wer__satz{margin:clamp(16px,1.8vw,24px) 0 0;color:var(--w-grau);max-width:46ch}
 @media(max-width:899px){.w-feld--wer .w-personen{grid-template-columns:1fr}}
-@media(max-width:559px){.w-feld--wer article{grid-template-columns:120px 1fr;gap:14px}}
+@media(max-width:559px){.w-feld--wer article{grid-template-columns:116px 1fr;gap:16px}}
 .w-feld--lead p{margin:0 0 .9em;max-width:52ch}
 .w-feld--lead p:last-child{margin-bottom:0}
 .w-feld--lead .w-label{margin-bottom:12px}
