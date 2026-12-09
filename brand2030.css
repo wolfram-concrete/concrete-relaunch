@@ -9,6 +9,7 @@
 body[data-bereich]{
   --w-grund:#ffffff;
   --w-ton:#f1f1ee;
+  --w-brettgrund:#f6f6f3;
   --w-ink:#0d0d0d;
   --w-grau:rgba(13,13,13,.54);
   --w-linie:rgba(13,13,13,.2);
@@ -97,7 +98,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 .w-kap,.w-index,.w-kolophon{padding-left:var(--w-polster);padding-right:var(--w-polster)}
 
 @media(min-width:900px){
-  body[data-brett]{overflow:hidden;height:100%}
+  body[data-brett]{overflow:hidden;height:100%;background:var(--w-brettgrund)}
   body[data-brett] .w-kopf{position:fixed;top:0;left:0;right:0;z-index:30}
   body[data-brett] .w-fuss{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--w-grund)}
   /* Hoeher gewichtet als die Grundregel fuer header, main und footer im Bereich. */
@@ -108,6 +109,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
   /* Das Punktraster liegt auf der Flaeche, nicht im Fenster: es wandert und zoomt mit. */
   .w-brett__flaeche{position:absolute;top:0;left:0;width:var(--brettbreite);height:var(--bretthoehe);
     transform:scale(var(--z,1));transform-origin:0 0;
+    background-color:var(--w-brettgrund);
     background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
     background-size:20px 20px}
   .w-feld,.w-knoten{position:absolute;z-index:2;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
@@ -252,7 +254,7 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 .w-knoten .w-blick img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .12s linear}
 .w-knoten__zeile{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(19px,1.6vw,23px);
   line-height:1.14;letter-spacing:-.01em;margin:0}
-.w-knoten .w-satz{margin:9px 0 0;font-size:14px;line-height:1.42;max-width:none}
+.w-knoten .w-satz{margin:9px 0 0;font-size:14px;line-height:1.42;max-width:none;color:rgba(13,13,13,.82)}
 .w-knoten__in:hover .w-blick img{opacity:.28}
 .w-knoten__in:hover .w-knoten__zeile{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-knoten--offen .w-knoten__in{display:flex;flex-direction:column;justify-content:space-between;
@@ -271,31 +273,11 @@ body[data-bereich] a:focus-visible{outline:2px solid var(--w-ink);outline-offset
 
 /* Die Lupe: der Eintrag klappt ueber der Karte auf, vor und zurueck geht es darin
    weiter. Der Text wird von der Eintragsseite geholt, die es weiterhin gibt. */
-.w-lupe[hidden]{display:none}
-.w-lupe{position:fixed;inset:0;z-index:60;display:flex;padding:clamp(10px,2.4vw,40px)}
-.w-lupe__grund{position:absolute;inset:0;background:rgba(13,13,13,.8);border:0;padding:0;appearance:none;cursor:pointer}
-.w-lupe__blatt{position:relative;margin:auto;width:min(1080px,100%);max-height:100%;
-  background:var(--w-grund);display:flex;flex-direction:column}
-.w-lupe__kopf,.w-lupe__fuss{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px clamp(12px,1.6vw,22px);
-  padding:12px clamp(16px,2.2vw,32px)}
-.w-lupe__kopf{border-bottom:1px solid var(--w-ink)}
-.w-lupe__fuss{border-top:1px solid var(--w-linie)}
-.w-lupe__wo{margin-right:auto}
-.w-lupe__blick{overflow:auto;overscroll-behavior:contain;padding:clamp(18px,2.6vw,38px) clamp(16px,2.2vw,32px) clamp(26px,3.4vw,48px)}
-.w-lupe__blick .w-haupt h1{font-size:clamp(26px,3.4vw,46px)}
-.w-lupe__blick .w-ziffer{font-size:clamp(32px,4vw,56px)}
-.w-lupe__blick .w-echo{margin-bottom:0}
-.w-lupe__laedt{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau);margin:0}
 .w-taste{appearance:none;background:none;border:0;padding:0;cursor:pointer;
   font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--w-grau)}
 .w-taste:hover{color:var(--w-ink);background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-taste[disabled]{opacity:.3;cursor:default}
 .w-taste[disabled]:hover{color:var(--w-grau);background:none;box-shadow:none}
-.w-lupe .w-label{display:inline-block}
-.w-lupe__seite{font-family:var(--w-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--w-grau);margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
-.w-lupe__seite:hover{color:var(--w-ink);background:var(--coral);box-shadow:0 0 0 .14em var(--coral);text-decoration-color:transparent}
-@media(max-width:699px){.w-lupe__blick .w-text{padding-left:0}.w-lupe__wo{width:100%;margin-right:0}}
 
 /* Wer hier schreibt: klein in der festen Fusszeile. */
 .w-fuss__wer{margin-right:auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}

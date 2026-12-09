@@ -15,8 +15,6 @@
   var flaeche = fenster.querySelector("[data-flaeche]");
   var svg = fenster.querySelector("[data-draehte]");
   var knoten = Array.prototype.slice.call(flaeche.querySelectorAll(".w-knoten"));
-  var eintraege = Array.prototype.slice.call(flaeche.querySelectorAll("[data-eintrag]"));
-  var lupe = document.querySelector("[data-lupe]");
   var steuer = document.querySelector("[data-steuer]");
   var zahl = steuer ? steuer.querySelector("[data-zoomzahl]") : null;
   var NS = "http://www.w3.org/2000/svg";
@@ -320,6 +318,7 @@
   knoten.forEach(function (k) {
     k.addEventListener("pointerdown", function (ereignis) {
       if (ereignis.button !== 0 || !brettAn() || !maus()) return;
+      if (k.offsetParent !== flaeche) return;
       var startX = ereignis.clientX;
       var startY = ereignis.clientY;
       var kx = wert(k.style.getPropertyValue("--x"));
@@ -355,132 +354,14 @@
     });
   });
 
-  /* Lupe */
-
-  if (!lupe || !eintraege.length || typeof window.fetch !== "function") return;
-
-  var blick = lupe.querySelector("[data-blick]");
-  var wo = lupe.querySelector("[data-wo]");
-  var zurueck = lupe.querySelector("[data-zurueck]");
-  var vor = lupe.querySelector("[data-vor]");
-  var seite = lupe.querySelector("[data-seite]");
-  var reiheZeile = document.querySelector(".w-feld--reihe a");
-  var reihe = reiheZeile ? reiheZeile.textContent : "";
-  var vorrat = {};
-  var jetzt = -1;
-  var vorher = null;
-
-  function titelVon(a) {
-    var zeile = a.querySelector(".w-knoten__zeile");
-    return zeile ? zeile.textContent : "Eintrag";
-  }
-
-  function setze(html, i) {
-    if (jetzt !== i) return;
-    blick.innerHTML = '<article class="w-haupt">' + html + "</article>";
-    blick.scrollTop = 0;
-  }
-
-  function hole(url, i) {
-    if (vorrat[url]) { setze(vorrat[url], i); return; }
-    blick.innerHTML = '<p class="w-lupe__laedt">Wird geladen</p>';
-    window.fetch(url, { credentials: "same-origin" }).then(function (antwort) {
-      if (!antwort.ok) throw new Error("Status " + antwort.status);
-      return antwort.text();
-    }).then(function (html) {
-      var papier = new DOMParser().parseFromString(html, "text/html");
-      var haupt = papier.querySelector(".w-haupt");
-      if (!haupt) throw new Error("kein Inhalt");
-      var weiter = haupt.querySelector(".w-weiter");
-      if (weiter) weiter.parentNode.removeChild(weiter);
-      vorrat[url] = haupt.innerHTML;
-      setze(vorrat[url], i);
-    })["catch"](function () {
-      if (jetzt !== i) return;
-      blick.innerHTML = '<p class="w-lupe__laedt">Der Eintrag lässt sich hier nicht laden. ' +
-        '<a href="' + url + '">Auf der eigenen Seite lesen</a></p>';
-    });
-  }
-
-  function oeffne(i) {
-    if (i < 0 || i >= eintraege.length) return;
-    var a = eintraege[i];
-    jetzt = i;
-    wo.textContent = "Eintrag " + a.getAttribute("data-nr") + " von " + eintraege.length +
-      (reihe ? " · " + reihe : "");
-    lupe.setAttribute("aria-label", titelVon(a));
-    seite.setAttribute("href", a.getAttribute("href"));
-    zurueck.disabled = i === 0;
-    vor.disabled = i === eintraege.length - 1;
-    var frisch = lupe.hidden;
-    if (frisch) {
-      lupe.hidden = false;
-      document.documentElement.style.overflow = "hidden";
-    }
-    hole(a.getAttribute("href"), i);
-    if (frisch) {
-      var zu = lupe.querySelector("button[data-zu]");
-      if (zu) zu.focus();
-    }
-  }
-
-  function schliesse() {
-    if (lupe.hidden) return;
-    lupe.hidden = true;
-    jetzt = -1;
-    document.documentElement.style.overflow = "";
-    if (vorher && vorher.focus) vorher.focus();
-  }
-
-  function greifbar() {
-    return Array.prototype.filter.call(
-      lupe.querySelectorAll("button, a[href]"),
-      function (el) { return !el.disabled && el.offsetParent !== null; }
-    );
-  }
+  /* Ein Klick auf einen Eintrag fuehrt auf seine Seite. Nur direkt nach einem
+     Verschieben nicht, sonst oeffnet jedes Ziehen den Eintrag. */
 
   flaeche.addEventListener("click", function (ereignis) {
+    if (Date.now() - zuletztGezogen >= 300) return;
     var ziel = ereignis.target;
     while (ziel && ziel !== flaeche && ziel.tagName !== "A") ziel = ziel.parentNode;
-    if (!ziel || ziel.tagName !== "A") {
-      /* Nach einem gefangenen Zeiger kommt der Klick am Knoten an, nicht am Verweis. */
-      var kn = ereignis.target;
-      while (kn && kn !== flaeche && !(kn.classList && kn.classList.contains("w-knoten"))) kn = kn.parentNode;
-      ziel = kn && kn.querySelector ? kn.querySelector("[data-eintrag]") : null;
-    }
-    if (!ziel || !ziel.hasAttribute || !ziel.hasAttribute("data-eintrag")) return;
-    if (ereignis.metaKey || ereignis.ctrlKey || ereignis.shiftKey || ereignis.altKey) return;
-    if (Date.now() - zuletztGezogen < 300) { ereignis.preventDefault(); return; }
-    ereignis.preventDefault();
-    vorher = ziel;
-    oeffne(eintraege.indexOf(ziel));
+    if (ziel && ziel.tagName === "A") ereignis.preventDefault();
   });
 
-  Array.prototype.forEach.call(lupe.querySelectorAll("[data-zu]"), function (knopf) {
-    knopf.addEventListener("click", schliesse);
-  });
-  zurueck.addEventListener("click", function () { oeffne(jetzt - 1); });
-  vor.addEventListener("click", function () { oeffne(jetzt + 1); });
-
-  document.addEventListener("keydown", function (ereignis) {
-    if (lupe.hidden) return;
-    if (ereignis.key === "Escape") { schliesse(); return; }
-    if (ereignis.key === "ArrowLeft" && jetzt > 0) { oeffne(jetzt - 1); return; }
-    if (ereignis.key === "ArrowRight" && jetzt < eintraege.length - 1) { oeffne(jetzt + 1); return; }
-    if (ereignis.key !== "Tab") return;
-    var liste = greifbar();
-    if (!liste.length) return;
-    var erster = liste[0];
-    var letzter = liste[liste.length - 1];
-    if (ereignis.shiftKey && document.activeElement === erster) {
-      ereignis.preventDefault();
-      letzter.focus();
-    } else if (!ereignis.shiftKey && document.activeElement === letzter) {
-      ereignis.preventDefault();
-      erster.focus();
-    } else if (!lupe.contains(document.activeElement)) {
-      ereignis.preventDefault();
-      erster.focus();
-    }
-  });
 })();
