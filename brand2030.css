@@ -169,11 +169,13 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
    die Eintraege liegen darueber. Ihr Ausschnitt sitzt eng um die Buchstaben, und sie
    steht schmaler als die Flaeche. Dadurch passt das ganze Wort in die Ansicht, die
    "Alles zeigen" aufspannt (die fasst die Eintraege mit 48 px Luft, nicht die Flaeche).
-   Die Linie bleibt in jeder Zoomstufe ein Haar breit, weil sie nicht mitskaliert
-   (non-scaling-stroke). */
+   66 Prozent ist die Obergrenze dafuer: bei 85 Prozent laeuft das Wort oben und unten
+   wieder heraus, bei einem sehr flachen Fenster (unter etwa 650 px Inhaltshoehe)
+   beruehrt es schon hier die Oberkante. Die Linie bleibt in jeder Zoomstufe ein Haar
+   breit, weil sie nicht mitskaliert (non-scaling-stroke). */
 .w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;pointer-events:none}
-.w-zeichen svg{display:block;width:60%;height:auto;max-width:none;flex:none}
+.w-zeichen svg{display:block;width:66%;height:auto;max-width:none;flex:none}
 .w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:none;
   stroke:rgba(13,13,13,.3);stroke-width:1;vector-effect:non-scaling-stroke}
 @media(max-width:899px){
