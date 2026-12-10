@@ -1017,6 +1017,10 @@
     {
       "source": "/magazin",
       "destination": "/magazin/index.html"
+    },
+    {
+      "source": "/abo/:aktion",
+      "destination": "/api/abo?a=:aktion"
     }
   ]
 }
