@@ -17,7 +17,8 @@
   "use strict";
 
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fenster = [].slice.call(document.querySelectorAll(".w-blick[data-visual]"));
+  var fenster = [].slice.call(document.querySelectorAll(
+    ".w-blick[data-visual], .w-fenster[data-visual]"));
   if (!fenster.length) return;
 
   /* ---- Clip ------------------------------------------------------------- */
@@ -73,8 +74,16 @@
 
     var c = leinwand.getContext("2d");
     var puffer = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    var breit = 168, hoch = 74;        /* Zellen im Raster */
+    var breit = 168, hoch = 74;        /* Zellen im Raster, aus der Groesse */
     var laeuft = false, start = 0;
+
+    function raster() {
+      /* Rund 1,9 CSS-Pixel je Zelle, damit das Korn in jedem Fenster gleich
+         fein wirkt. Im Brett sind das 168 Zellen, im Satzfenster rund 54. */
+      var w = el.clientWidth || 320, h = el.clientHeight || 140;
+      breit = Math.max(40, Math.min(210, Math.round(w / 1.9)));
+      hoch = Math.max(18, Math.round(breit * h / w));
+    }
 
     function quelle() {
       /* Das Foto formatfuellend in das Zellenraster legen. */
@@ -90,21 +99,28 @@
     }
 
     function zeichne(t) {
+      raster();
       if (!quelle()) return;
       var bild2 = puffer.getImageData(0, 0, breit, hoch), d = bild2.data;
       var ph = (t * 0.13) % 2;
       var front = (ph < 1 ? ph : 2 - ph) * 1.5 - 0.25;
+      /* Wenige Zellen tragen weniger Bild. Im Satzfenster deshalb haerter
+         belichten, damit ein Block entsteht und kein Streuselmuster. */
+      var eng = breit < 100;
+      var kontrast = eng ? 2.45 : 1.95;
+      var boden = eng ? -0.04 : -0.34;
+      var hub = eng ? 0.22 : 0.40;
       for (var y = 0; y < hoch; y++) {
         for (var x = 0; x < breit; x++) {
           var p = (y * breit + x) * 4;
           var l = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) / 255;
-          l = (l - 0.46) * 1.95 + 0.5;
+          l = (l - 0.46) * kontrast + 0.5;
           l = l < 0 ? 0 : (l > 1 ? 1 : l);
           var dk = 1 - l;
           var xr = x / breit;
           var auf = (front - xr) * 5 + 0.5;
           auf = auf < 0 ? 0 : (auf > 1 ? 1 : auf);
-          var vor = -0.34 + 0.40 * auf;
+          var vor = boden + hub * auf;
           var sw2 = (BAYER[y & 7][x & 7] + 0.5) / 64;
           var col = (dk * 1.55 - 0.45 + vor) > sw2 ? TINTE : ((dk + vor) > sw2 ? farbe : PAPIER);
           d[p] = col[0]; d[p + 1] = col[1]; d[p + 2] = col[2]; d[p + 3] = 255;
@@ -146,16 +162,18 @@
   /* Drei Kugeln in Hoeheneinheiten: zwei grosse treiben auseinander und wieder
      zusammen, eine kleine zieht ihre Bahn darum. Der Filter blaeht die Alpha-
      Kante auf und schneidet sie hart ab, dadurch fliessen die Kugeln ineinander. */
-  var FILTER_ID = "w-blick-guss";
+  /* Die Unschaerfe muss mit dem Fenster wachsen, sonst zerfliesst das Motiv im
+     kleinen Satzfenster. Deshalb bekommt jedes Fenster seinen eigenen Filter. */
+  var guss = 0;
 
   function filterAnlegen() {
-    if (document.getElementById(FILTER_ID)) return;
     var ns = "http://www.w3.org/2000/svg";
+    var id = "w-blick-guss-" + (++guss);
     var svg = document.createElementNS(ns, "svg");
     svg.setAttribute("class", "w-blick__guss");
     svg.setAttribute("aria-hidden", "true");
     var f = document.createElementNS(ns, "filter");
-    f.setAttribute("id", FILTER_ID);
+    f.setAttribute("id", id);
     f.setAttribute("x", "-25%"); f.setAttribute("y", "-25%");
     f.setAttribute("width", "150%"); f.setAttribute("height", "150%");
     var b = document.createElementNS(ns, "feGaussianBlur");
@@ -168,15 +186,17 @@
     m.setAttribute("values", "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -13");
     f.appendChild(b); f.appendChild(m); svg.appendChild(f);
     document.body.appendChild(svg);
+    return { id: id, blur: b, wert: 6 };
   }
 
   function bauKoerper(el) {
-    filterAnlegen();
+    var filter = filterAnlegen();
     var bild = el.querySelector("img");
     if (bild) bild.style.display = "none";
     var farbe = el.getAttribute("data-ton") || "#fe7e5e";
     var topf = document.createElement("span");
     topf.className = "w-blick__koerper";
+    topf.style.filter = "url(#" + filter.id + ")";
     topf.setAttribute("aria-hidden", "true");
     var kugeln = [];
     for (var n = 0; n < 2; n++) {
@@ -196,21 +216,34 @@
 
     var laeuft = false;
 
-    function setz(k, ox, oy, r, w, h) {
-      var d = r * h * 2;
+    function setz(k, ox, oy, r, w, h, u) {
+      var d = r * u * 2;
       k.style.width = d + "px";
       k.style.height = d + "px";
-      k.style.left = (w / 2 + ox * h - d / 2) + "px";
-      k.style.top = (h / 2 + oy * h - d / 2) + "px";
+      k.style.left = (w / 2 + ox * u - d / 2) + "px";
+      k.style.top = (h / 2 + oy * u - d / 2) + "px";
     }
 
     function zeichne(t) {
       var w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
+      var weich = Math.max(1.4, Math.min(h, w / 2.29) * 0.043);
+      if (Math.abs(weich - filter.wert) > 0.25) {
+        filter.wert = weich;
+        filter.blur.setAttribute("stdDeviation", weich.toFixed(2));
+      }
+      /* Bezugsmass: im breiten Brettfenster die Hoehe, im schmalen Satzfenster
+         die Breite. Sonst wandern die Kugeln seitlich aus dem Bild. */
+      var u = Math.min(h, w / 2.29);
+      /* Im kleinen Fenster reicht die weite Bahn nicht: die Kugeln staenden
+         die meiste Zeit als zwei Punkte da. Dort laufen sie enger und groesser. */
+      var eng = u < 70;
+      var ab = eng ? 0.20 : 0.30, weite = eng ? 0.26 : 0.40;
+      var gr = eng ? 1.18 : 1;
       var d = 0.5 + 0.5 * Math.sin(t * 0.42);
-      setz(kugeln[0], -(0.30 + 0.40 * d), 0.02, 0.30, w, h);
-      setz(kugeln[1], (0.30 + 0.40 * d), -0.02, 0.26, w, h);
-      setz(kugeln[2], 0.78 * Math.cos(t * 0.30 + 1.2), 0.52 * Math.sin(t * 0.30 + 1.2), 0.12, w, h);
+      setz(kugeln[0], -(ab + weite * d), 0.02, 0.30 * gr, w, h, u);
+      setz(kugeln[1], (ab + weite * d), -0.02, 0.26 * gr, w, h, u);
+      setz(kugeln[2], 0.78 * Math.cos(t * 0.30 + 1.2), 0.52 * Math.sin(t * 0.30 + 1.2), 0.12, w, h, u);
     }
 
     function takt(ms) {
@@ -257,10 +290,12 @@
     function zeichne(t) {
       var w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
-      var sk = 3;
+      var sk = w > 500 ? 2 : 3;
       if (leinwand.width !== w * sk) { leinwand.width = w * sk; leinwand.height = h * sk; }
       c.clearRect(0, 0, leinwand.width, leinwand.height);
-      var B = kugeln(t), schritt = w / 26;
+      /* Rund 12 CSS-Pixel je Punkt, im Brett sind das 26 Spalten. */
+      var spalten = Math.max(6, Math.round(w / 12.3));
+      var B = kugeln(t), schritt = w / spalten;
       for (var gy = schritt / 2; gy < h; gy += schritt) {
         for (var gx = schritt / 2; gx < w; gx += schritt) {
           var ox = (gx - w / 2) / h, oy = (gy - h / 2) / h, su = 0;
