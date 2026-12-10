@@ -25,6 +25,7 @@ var ABSENDER = "hallo@concrete-designs.de";
 var ABSENDERNAME = "CONCRETE";
 var BASIS = "https://www.concrete-designs.de";
 var GEHEIMNIS = "HIER_EIN_LANGES_ZUFALLSWORT_EINTRAGEN";
+var MELDUNG_AN = "wolfram@concrete-designs.de";
 
 var SPALTEN = ["Zeitpunkt Anmeldung", "E-Mail", "Status", "Zeitpunkt Bestaetigung",
   "Zeitpunkt Abmeldung", "Schluessel", "Zustimmungstext", "Seite", "IP"];
@@ -104,6 +105,31 @@ function schickeBestaetigung(adresse, schluessel) {
     mailText(schluessel), sendeOptionen());
 }
 
+/* Jede Anmeldung und jede Bestaetigung geht als kurze Mail an MELDUNG_AN,
+   mit dem Stand der Liste. Schlaegt dieser Versand fehl, laeuft der Vorgang
+   trotzdem weiter: die Anmeldung auf der Website geht vor. */
+
+function melde(was, adresse, seite, b) {
+  if (!MELDUNG_AN) return;
+  try {
+    var daten = zeilen(b);
+    var bestaetigt = 0, offen = 0;
+    for (var i = 0; i < daten.length; i++) {
+      if (daten[i][2] === "bestaetigt") bestaetigt++;
+      else if (daten[i][2] === "offen") offen++;
+    }
+    var text = [
+      was + ": " + adresse,
+      "Seite: " + (seite || "unbekannt"),
+      "Zeitpunkt: " + Utilities.formatDate(new Date(), "Europe/Berlin", "dd.MM.yyyy HH:mm"),
+      "",
+      "Auf der Liste: " + bestaetigt + " bestätigt, " + offen + " noch offen.",
+      "Tabelle: https://docs.google.com/spreadsheets/d/" + TABELLE_ID
+    ].join("\n");
+    MailApp.sendEmail(MELDUNG_AN, "BRAND 2030 Abo: " + was, text, { name: ABSENDERNAME });
+  } catch (fehler) {}
+}
+
 /* ---- Anmeldung --------------------------------------------------------- */
 
 function doPost(e) {
@@ -136,6 +162,7 @@ function doPost(e) {
       b.getRange(treffer.nr, 8).setValue(String(ein.seite || ""));
       b.getRange(treffer.nr, 9).setValue(String(ein.ip || ""));
       schickeBestaetigung(adresse, neu);
+      melde("Neue Anmeldung", adresse, String(ein.seite || ""), b);
       return antwort("ok");
     }
 
@@ -143,6 +170,7 @@ function doPost(e) {
     b.appendRow([jetzt, adresse, "offen", "", "", schluessel,
       String(ein.zustimmung || ""), String(ein.seite || ""), String(ein.ip || "")]);
     schickeBestaetigung(adresse, schluessel);
+    melde("Neue Anmeldung", adresse, String(ein.seite || ""), b);
     return antwort("ok");
   } catch (fehler) {
     return antwort("fehler");
@@ -173,6 +201,7 @@ function doGet(e) {
       if (treffer.werte[2] !== "bestaetigt") {
         b.getRange(treffer.nr, 3).setValue("bestaetigt");
         b.getRange(treffer.nr, 4).setValue(jetzt);
+        melde("Abo bestätigt", String(treffer.werte[1]), String(treffer.werte[7]), b);
       }
       return antwort("ok");
     }
