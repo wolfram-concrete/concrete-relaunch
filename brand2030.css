@@ -126,9 +126,17 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
   /* Das Punktraster liegt auf der Flaeche, nicht im Fenster: es wandert und zoomt mit. */
   .w-brett__flaeche{position:absolute;top:0;left:0;width:var(--brettbreite);height:var(--bretthoehe);
     transform:scale(var(--z,1));transform-origin:0 0;
-    background-color:var(--w-brettgrund);
     background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
     background-size:20px 20px}
+  /* Die Wortmarke haengt am Fenster, nicht an der Flaeche. Sie waechst und schrumpft
+     mit dem Browserfenster, bleibt beim Schieben und Zoomen stehen und ist immer ganz
+     zu sehen. Dafuer traegt das Brettfenster den Grundton, und die Flaeche bleibt
+     durchsichtig: so liegt die Kontur zwischen Grund und Punktraster. */
+  body[data-brett] .w-brett{background-color:var(--w-brettgrund)}
+  body[data-brett] .w-zeichen{position:fixed;left:0;right:0;
+    top:var(--w-kopf-h,52px);bottom:var(--w-fuss-h,44px);
+    z-index:0;margin:0;overflow:visible;padding:clamp(14px,2.6vw,38px)}
+  body[data-brett] .w-zeichen svg{width:100%;height:100%;margin-left:0}
   .w-feld,.w-knoten{position:absolute;z-index:2;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
   .w-steuer{position:fixed;right:var(--w-rand);bottom:calc(var(--w-fuss-h,44px) + 14px);z-index:31;
     display:flex;align-items:center;gap:2px;background:var(--w-grund);border:1px solid var(--w-linie);padding:3px}
@@ -165,22 +173,18 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
   .w-brett__kette .w-knoten--offen::after{background:var(--w-linie)}
 }
 
-/* Die Wortmarke ist der Grund des Bretts: mittelachsig, als Kontur ohne Fuellung,
-   die Eintraege liegen darueber. Ihr Ausschnitt sitzt eng um die Buchstaben, und sie
-   steht schmaler als die Flaeche. Dadurch passt das ganze Wort in die Ansicht, die
-   "Alles zeigen" aufspannt (die fasst die Eintraege mit 48 px Luft, nicht die Flaeche).
-   66 Prozent ist die Obergrenze dafuer: bei 85 Prozent laeuft das Wort oben und unten
-   wieder heraus, bei einem sehr flachen Fenster (unter etwa 650 px Inhaltshoehe)
-   beruehrt es schon hier die Oberkante. Die Linie bleibt in jeder Zoomstufe ein Haar
-   breit, weil sie nicht mitskaliert (non-scaling-stroke). */
-.w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
-  display:flex;align-items:center;justify-content:center;pointer-events:none}
-.w-zeichen svg{display:block;width:66%;height:auto;max-width:none;flex:none}
+/* Die Wortmarke steht als Kontur ohne Fuellung, die Eintraege liegen darueber. Ihr
+   Ausschnitt sitzt eng um die Buchstaben, das ganze Wort ist immer zu sehen. Die Regel
+   hier gilt in der Folge untereinander, also auf dem Handy und ohne Skript: die Marke
+   laeuft oben als Band leicht ueber beide Kanten. Am Brett haengt sie am Fenster, siehe
+   die Regel weiter oben. Die Linie bleibt in jeder Groesse ein Haar breit, weil sie
+   nicht mitskaliert (non-scaling-stroke). */
+.w-zeichen{margin:0 0 clamp(26px,6vw,40px);position:relative;z-index:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.w-zeichen svg{display:block;width:112%;height:auto;max-width:none;flex:none;margin-left:-6%}
 .w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:none;
   stroke:rgba(13,13,13,.3);stroke-width:1;vector-effect:non-scaling-stroke}
 @media(max-width:899px){
-  .w-zeichen{position:relative;inset:auto;display:block;overflow:hidden}
-  .w-zeichen svg{width:112%;height:auto;margin-left:-6%}
 }
 
 /* These, Arbeitsbereich und Kontakt stehen zusammen als ein erhabener Block.
