@@ -165,17 +165,15 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
   .w-brett__kette .w-knoten--offen::after{background:var(--w-linie)}
 }
 
-/* Die Wortmarke liegt als uebergrosses Zeichen oben links. Ihre Box ist eine Maske:
-   die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
-   angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
-/* Die Wortmarke ist der Grund des Bretts: mittelachsig und so gross wie die ganze
-   Flaeche, als Kontur ohne Fuellung. Sie steht doppelt so gross wie der Ausschnitt
-   und laeuft nach allen vier Seiten heraus, auch beim kleinsten Zoom. Die Linie bleibt
-   in jeder Zoomstufe ein Haar breit, weil sie nicht mitskaliert (non-scaling-stroke).
-   Die Eintraege liegen darueber. */
+/* Die Wortmarke ist der Grund des Bretts: mittelachsig, als Kontur ohne Fuellung,
+   die Eintraege liegen darueber. Ihr Ausschnitt sitzt eng um die Buchstaben, und sie
+   steht schmaler als die Flaeche. Dadurch passt das ganze Wort in die Ansicht, die
+   "Alles zeigen" aufspannt (die fasst die Eintraege mit 48 px Luft, nicht die Flaeche).
+   Die Linie bleibt in jeder Zoomstufe ein Haar breit, weil sie nicht mitskaliert
+   (non-scaling-stroke). */
 .w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;pointer-events:none}
-.w-zeichen svg{display:block;width:100%;height:auto;max-width:none;flex:none}
+.w-zeichen svg{display:block;width:60%;height:auto;max-width:none;flex:none}
 .w-zeichen text{font-family:"Arame",sans-serif;font-weight:700;fill:none;
   stroke:rgba(13,13,13,.3);stroke-width:1;vector-effect:non-scaling-stroke}
 @media(max-width:899px){
