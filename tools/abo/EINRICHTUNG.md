@@ -1,17 +1,15 @@
-# Abo für BRAND 2030 einrichten
+# Abo für BRAND 2030
 
-Das Abo läuft ohne gekauftes Werkzeug. Die Website nimmt die Adresse an, ein
-Google-Skript schickt die Bestätigungsmail und führt die Liste in einer Tabelle.
+Das Abo läuft ohne gekauftes Werkzeug. Die Website nimmt die Adresse an, eine
+Vercel-Funktion reicht sie an ein Google-Skript weiter, das die
+Bestätigungsmail schickt und die Liste in einer Tabelle führt.
 
-**Diese Schritte muss Wolfram selbst machen**, weil sie im Google-Konto und in
-der Vercel-Oberfläche stattfinden. Ohne sie antwortet `/api/abo` mit
-`abo_nicht_eingerichtet`, und die Karte auf dem Brett meldet einen Fehler.
+Eingerichtet am 10. Dezember 2026.
 
-## 1. Tabelle anlegen
+## Die vier Teile
 
-Neue Google-Tabelle im Drive, Name zum Beispiel `BRAND 2030 Abo`. Das
-Tabellenblatt `Adressen` legt das Skript beim ersten Lauf selbst an, mit diesen
-Spalten:
+**Tabelle** `BRAND 2030 Abo` im Drive von wolfram@concrete-designs.de. Das Blatt
+`Adressen` legt das Skript beim ersten Eintrag selbst an, mit diesen Spalten:
 
 | A | B | C | D | E | F | G | H | I |
 |---|---|---|---|---|---|---|---|---|
@@ -20,77 +18,61 @@ Spalten:
 Status ist `offen`, `bestaetigt` oder `abgemeldet`. Angeschrieben wird nur, was
 auf `bestaetigt` steht.
 
-Die Tabellen-ID steht in der Adresse zwischen `/d/` und `/edit`.
+**Skript** `BRAND 2030 Abo` unter script.google.com, derselbe Google-Zugang. Der
+Code ist die Fassung aus `tools/abo/brand2030-abo.gs`, oben ergänzt um die
+Tabellen-ID und ein zufälliges Geheimwort. Das Skript hat zwei Rechte bekommen:
+Tabellen lesen und schreiben, und Mail versenden. Es darf kein Postfach lesen
+und nichts löschen.
 
-## 2. Skript anlegen
+**Bereitstellung** als Web-App, ausgeführt als wolfram@concrete-designs.de,
+Zugriff für jeden. Jeder könnte die Adresse aufrufen, aber ohne das Geheimwort
+antwortet das Skript nur `abgelehnt`.
 
-In der Tabelle: Erweiterungen, Apps Script. Den Inhalt von
-`tools/abo/brand2030-abo.gs` hineinkopieren und oben drei Werte eintragen:
+**Vercel** kennt die beiden Werte `ABO_UPSTREAM` (die Adresse der Web-App) und
+`ABO_GEHEIMNIS` (dasselbe Wort wie im Skript), jeweils für Production und
+Preview. Beide sind verschlüsselt hinterlegt und stehen nicht im Repo.
 
-- `TABELLE_ID`: die ID aus Schritt 1
-- `GEHEIMNIS`: ein langes Zufallswort, zum Beispiel aus
-  `openssl rand -base64 32`. Es verhindert, dass jemand anderes das Skript
-  aufruft. Dasselbe Wort kommt in Schritt 4 nach Vercel.
-- `ABSENDER`: steht auf `hallo@concrete-designs.de`.
+## Wer als Absender steht
 
-Damit die Mail von dieser Adresse kommt, muss sie im Gmail-Konto, dem das
-Skript gehört, unter Einstellungen, Konten, "Senden als" eingetragen und
-bestätigt sein. Fehlt der Eintrag, schickt Google die Mail von der eigenen
-Adresse des Kontos.
+Die Mail kommt von wolfram@concrete-designs.de, Antworten gehen an
+hallo@concrete-designs.de. Der Grund: `hallo@` ist im Gmail-Konto nicht unter
+Einstellungen, Konten, "Senden als" eingetragen, und ohne diesen Eintrag darf
+kein Skript von dieser Adresse schicken.
 
-## 3. Skript veröffentlichen
+Soll `hallo@` auch als Absender erscheinen, sind zwei Schritte nötig. Erstens
+die Adresse in Gmail unter "Senden als" eintragen und den Code aus der
+Bestätigungsmail eingeben. Zweitens im Skript `MailApp` gegen `GmailApp`
+tauschen und die Option `from: ABSENDER` setzen. Der zweite Schritt kostet
+etwas: `GmailApp` verlangt das volle Gmail-Recht, also Lesen, Schreiben und
+Löschen des ganzen Postfachs. Für eine Bestätigungsmail ist das viel, deshalb
+steht es so nicht drin.
 
-Im Skripteditor: Bereitstellen, neue Bereitstellung, Typ Web-App.
-
-- Ausführen als: **ich selbst**
-- Zugriff: **jeder**
-
-Beim ersten Mal fragt Google nach Rechten für Tabelle und Gmail. Die Adresse,
-die am Ende angezeigt wird, endet auf `/exec`. Die wird in Schritt 4 gebraucht.
-
-Wichtig: Nach jeder Änderung am Skript eine **neue Version** bereitstellen,
-sonst läuft weiter die alte.
-
-## 4. Vercel
-
-Im Projekt `concrete-relaunch` unter Settings, Environment Variables zwei
-Werte anlegen, für Production und Preview:
-
-- `ABO_UPSTREAM`: die `/exec`-Adresse aus Schritt 3
-- `ABO_GEHEIMNIS`: dasselbe Zufallswort wie im Skript
-
-Danach einmal neu bereitstellen, damit die Werte greifen.
-
-## 5. Durchgang testen
-
-1. Auf dem Brett die eigene Adresse eintragen. Die Karte meldet, dass eine Mail
-   unterwegs ist.
-2. In der Tabelle steht eine Zeile mit Status `offen`.
-3. Die Mail kommt von `hallo@concrete-designs.de`. Der Bestätigungslink führt
-   auf `concrete-designs.de/abo/bestaetigen`, die Seite bestätigt den Eingang.
-4. In der Tabelle steht jetzt `bestaetigt` mit Zeitpunkt.
-5. Den Abmeldelink aus derselben Mail anklicken. Status wird `abgemeldet`.
-
-Landet die Mail im Spam, fehlt meist der SPF- oder DKIM-Eintrag der Domain.
-Beides gehört zu Google Workspace und wird in der DNS-Verwaltung der Domain
-hinterlegt.
-
-## 6. Einen Eintrag verschicken
+## Einen neuen Eintrag verschicken
 
 Es gibt keinen Automatismus, der auf neue Beiträge reagiert. Der Versand wird
 von Hand ausgelöst:
 
 Im Skripteditor die Funktion `schickeEintrag` öffnen, oben Titel, Satz und
 Adresse des neuen Eintrags eintragen, dann ausführen. Sie schreibt nur an
-Zeilen mit Status `bestaetigt` und hängt an jede Mail den eigenen Abmeldelink.
+Zeilen mit Status `bestaetigt` und hängt an jede Mail ihren eigenen
+Abmeldelink.
 
 Gmail begrenzt den Versand. Ein Workspace-Konto darf am Tag etwa 1500 Mails
-verschicken, ein privates Konto deutlich weniger. Für die ersten Monate reicht
-das. Wird die Liste größer, lohnt sich der Wechsel auf ein Versandwerkzeug.
+verschicken. Für die ersten Monate reicht das. Wird die Liste größer, lohnt
+sich der Wechsel auf ein Versandwerkzeug.
 
-## Was noch offen ist
+## Wenn etwas am Skript geändert wird
 
-- Der Versand neuer Einträge läuft von Hand, siehe Schritt 6.
+Nach jeder Änderung am Code eine **neue Bereitstellung** anlegen, sonst läuft
+weiter die alte Version. Die Adresse der Web-App bleibt dabei gleich, solange
+die bestehende Bereitstellung bearbeitet wird; eine ganz neue Bereitstellung
+bekommt eine neue Adresse, die dann auch bei Vercel nachgetragen werden muss.
+
+## Was offen ist
+
+- Der Versand neuer Einträge läuft von Hand, siehe oben.
 - Die Texte der Bestätigungsmail stehen im Skript und lassen sich dort ändern.
 - Die Datenschutzerklärung beschreibt das Verfahren in Abschnitt 10. Sie wurde
   nicht anwaltlich geprüft.
+- Landet die Mail im Spam, fehlt meist der SPF- oder DKIM-Eintrag der Domain.
+  Beides gehört zu Google Workspace und wird in der DNS-Verwaltung hinterlegt.

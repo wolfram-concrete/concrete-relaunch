@@ -90,12 +90,18 @@ function mailText(schluessel) {
   ].join("\n");
 }
 
+/* Verschickt wird ueber MailApp. Das Skript darf damit nur senden, es kann
+   kein Postfach lesen und nichts loeschen. Die Mail traegt den Absendernamen
+   CONCRETE und die Kontoadresse des Skripts, Antworten gehen an ABSENDER.
+   Soll ABSENDER selbst als Absender erscheinen, braucht es den Gmail-Dienst mit dem
+   vollen Gmail-Recht und einen bestaetigten Eintrag unter "Senden als". */
+function sendeOptionen() {
+  return { name: ABSENDERNAME, replyTo: ABSENDER };
+}
+
 function schickeBestaetigung(adresse, schluessel) {
-  GmailApp.sendEmail(adresse, "Bitte bestätige dein Abo für BRAND 2030", mailText(schluessel), {
-    from: ABSENDER,
-    name: ABSENDERNAME,
-    replyTo: ABSENDER
-  });
+  MailApp.sendEmail(adresse, "Bitte bestätige dein Abo für BRAND 2030",
+    mailText(schluessel), sendeOptionen());
 }
 
 /* ---- Anmeldung --------------------------------------------------------- */
@@ -215,9 +221,7 @@ function schickeEintrag() {
       "",
       "CONCRETE – Brandbuilding GmbH"
     ].join("\n");
-    GmailApp.sendEmail(daten[i][1], "BRAND 2030: " + TITEL, text, {
-      from: ABSENDER, name: ABSENDERNAME, replyTo: ABSENDER
-    });
+    MailApp.sendEmail(daten[i][1], "BRAND 2030: " + TITEL, text, sendeOptionen());
     gezaehlt++;
   }
   Logger.log("Verschickt: " + gezaehlt);
