@@ -169,9 +169,10 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
    die Schrift ist groesser als der Ausschnitt und wird an allen vier Kanten
    angeschnitten. Dadurch steht sie als Flaeche und nicht als Ueberschrift. */
 /* Die Wortmarke ist der Grund des Bretts: mittelachsig und so gross wie die ganze
-   Flaeche, als Kontur ohne Fuellung. Im Fenster laeuft sie nach allen vier Seiten
-   heraus, ganz zu sehen ist sie erst beim kleinsten Zoom. Die Linie bleibt in jeder
-   Zoomstufe ein Haar breit, weil sie nicht mitskaliert. Die Eintraege liegen darueber. */
+   Flaeche, als Kontur ohne Fuellung. Sie steht doppelt so gross wie der Ausschnitt
+   und laeuft nach allen vier Seiten heraus, auch beim kleinsten Zoom. Die Linie bleibt
+   in jeder Zoomstufe ein Haar breit, weil sie nicht mitskaliert (non-scaling-stroke).
+   Die Eintraege liegen darueber. */
 .w-zeichen{margin:0;position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;pointer-events:none}
 .w-zeichen svg{display:block;width:100%;height:auto;max-width:none;flex:none}
@@ -258,7 +259,7 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-brett__flaeche{--w-draht:rgba(13,13,13,.34);--w-knotenbreite:320px}
 .w-brett__kette{list-style:none;margin:0;padding:0}
 .w-draehte{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none}
-.w-draehte path{fill:none;stroke:var(--w-draht);stroke-width:1}
+.w-draehte path{fill:none;stroke:var(--coral);stroke-width:1}
 .w-draehte path[data-offen]{stroke-dasharray:4 5}
 .w-draehte circle{fill:var(--coral)}
 .w-draehte line[data-stummel]{stroke:var(--coral);stroke-width:2;vector-effect:non-scaling-stroke}
@@ -267,12 +268,34 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-knoten__kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 11px}
 .w-knoten .w-nr{display:inline-block;vertical-align:baseline}
 .w-knoten .w-stand{margin:0}
-.w-knoten .w-blick{display:block;aspect-ratio:16/7;overflow:hidden;background:var(--coral);margin:0 0 11px}
+.w-knoten .w-blick{display:block;position:relative;aspect-ratio:16/7;overflow:hidden;background:var(--coral);margin:0}
+/* Bewegte Motive im Bildfenster: Clip oder gerastertes Foto. Beide liegen
+   formatfuellend ueber dem Platz des Fotos. */
+.w-blick__clip,.w-blick__korn,.w-blick__feld{position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;transition:opacity .12s linear}
+.w-blick__korn{image-rendering:pixelated}
+/* Die Massen stehen auf dem Papiergrund des Fensters. Der Filter macht aus den
+   weich auslaufenden Kreisen eine zusammenhaengende Form mit harter Kante. */
+.w-blick[data-visual="koerper"],.w-blick[data-visual="feld"]{background:var(--w-brettgrund)}
+.w-blick__koerper{position:absolute;inset:0;display:block;
+  filter:url(#w-blick-guss);transition:opacity .12s linear}
+.w-blick__koerper i{position:absolute;display:block;border-radius:50%}
+.w-blick__punkt{position:absolute;display:block;border-radius:50%;background:var(--w-ink);
+  transition:opacity .12s linear}
+.w-blick__guss{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .w-knoten .w-blick img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .12s linear}
+/* Der Text sitzt in einem leicht deckenden Kasten unter dem Foto, damit sich
+   Zeile und Satz vom Brettgrund absetzen. Kein Schatten, kein Rahmen. */
+.w-knoten__text{display:block;background:rgba(255,255,255,.72);padding:13px 14px 15px}
 .w-knoten__zeile{font-family:"Arame",sans-serif;font-weight:700;font-size:clamp(19px,1.6vw,23px);
   line-height:1.14;letter-spacing:-.01em;margin:0}
 .w-knoten .w-satz{margin:9px 0 0;font-size:14px;line-height:1.42;max-width:none;color:rgba(13,13,13,.82)}
-.w-knoten__in:hover .w-blick img{opacity:.28}
+.w-knoten__in:hover .w-blick img,
+.w-knoten__in:hover .w-blick__clip,
+.w-knoten__in:hover .w-blick__feld,
+.w-knoten__in:hover .w-blick__korn,
+.w-knoten__in:hover .w-blick__koerper,
+.w-knoten__in:hover .w-blick__punkt{opacity:.28}
 .w-knoten__in:hover .w-knoten__zeile{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-knoten--offen .w-knoten__in{display:flex;flex-direction:column;justify-content:space-between;
   min-height:232px;border:1px dashed var(--w-draht);padding:clamp(12px,1.1vw,16px)}
@@ -379,3 +402,30 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-fuss span{margin-right:auto}
 .w-fuss__knopf{appearance:none;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
 .w-fuss__knopf:hover{color:var(--w-ink)}
+
+/* Die Abo-Karte haengt als Abzweigung ueber einem Eintrag. Coralflaeche wie die
+   These, aber kleiner und mit einem Feld darin. Der Draht dazu kommt aus dem
+   Brettskript und laeuft von der Unterkante zum Knoten darunter. */
+.w-feld--abo{background:var(--coral);padding:clamp(14px,1.3vw,18px);z-index:4}
+.w-feld--abo .w-label{color:rgba(13,13,13,.62)}
+.w-feld--abo h2{font-family:"Arame",sans-serif;font-weight:700;
+  font-size:clamp(17px,1.5vw,21px);line-height:1.1;letter-spacing:-.01em;margin:8px 0 0}
+.w-feld--abo p{margin:8px 0 0;font-size:13px;line-height:1.4}
+.w-abo{display:grid;gap:7px;margin-top:11px}
+.w-abo__feld input{width:100%;box-sizing:border-box;appearance:none;border:1px solid var(--w-ink);
+  background:var(--w-grund);padding:8px 10px;font:inherit;font-size:13px;color:var(--w-ink);border-radius:0}
+.w-abo__feld input::placeholder{color:rgba(13,13,13,.45)}
+.w-abo__feld input:focus-visible{outline:2px solid var(--w-ink);outline-offset:1px}
+.w-abo button{appearance:none;border:0;background:var(--w-ink);color:var(--coral);cursor:pointer;
+  padding:9px 12px;font-family:"Arame",sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em}
+.w-abo button:hover{background:var(--w-grund);color:var(--w-ink)}
+.w-abo button[disabled]{opacity:.5;cursor:default}
+.w-abo__hinweis{font-size:11px;line-height:1.35;color:rgba(13,13,13,.66);margin:0}
+.w-abo__stand{font-size:12px;line-height:1.35;margin:0;min-height:0}
+.w-abo__stand:empty{display:none}
+.w-feld--abo .w-abo__feed{font-size:12px;margin-top:10px;color:rgba(13,13,13,.72)}
+.w-feld--abo .w-abo__feed a{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:899px){
+  /* In der Folge steht die Karte nach der Kette, nicht neben ihr. */
+  .w-feld--abo{width:auto;max-width:420px}
+}

@@ -242,6 +242,39 @@
         svg.appendChild(punkt(b.x, b.y, offen));
       }
     }
+    abzweige();
+  }
+
+  /* Ein Feld mit data-abzweig haengt ueber einem Eintrag und bekommt einen
+     eigenen Draht: von seiner Unterkante hinunter zur Oberkante des Knotens,
+     mit einem Punkt dort, wo er die Karte verlaesst. */
+  function abzweige() {
+    Array.prototype.forEach.call(flaeche.querySelectorAll("[data-abzweig]"), function (el) {
+      var ziel = flaeche.querySelector('[data-nr="' + el.getAttribute("data-abzweig") + '"]');
+      if (!ziel) return;
+      var k = ziel.closest(".w-knoten") || ziel;
+      var o = lage(el), z = lage(k);
+      var x1 = Math.round(o.x + el.offsetWidth / 2);
+      var y1 = Math.round(o.y + el.offsetHeight);
+      var x2 = Math.round(z.x + k.offsetWidth / 2);
+      var y2 = Math.round(z.y);
+      if (y2 - y1 < 12) return;
+      var d;
+      if (Math.abs(x2 - x1) < 2) {
+        d = "M" + x1 + " " + y1 + "V" + y2;
+      } else {
+        var s = x2 > x1 ? 1 : -1;
+        var r = Math.min(14, (y2 - y1) / 2, Math.abs(x2 - x1));
+        d = "M" + x1 + " " + y1 +
+          "V" + (y2 - r) +
+          "Q" + x1 + " " + y2 + " " + (x1 + s * r) + " " + y2 +
+          "H" + x2;
+      }
+      var pfad = document.createElementNS(NS, "path");
+      pfad.setAttribute("d", d);
+      svg.appendChild(pfad);
+      svg.appendChild(punkt(x1, y1, false));
+    });
   }
 
   function richte() {
