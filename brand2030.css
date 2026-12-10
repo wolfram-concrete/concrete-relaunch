@@ -115,9 +115,9 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-kap,.w-index,.w-kolophon{padding-left:var(--w-polster);padding-right:var(--w-polster)}
 
 @media(min-width:900px){
-  body[data-brett]{overflow:hidden;height:100%;background:var(--w-brettgrund)}
+  body[data-brett]{overflow:hidden;height:100%;background:var(--w-brettgrund);--w-brettluft:24px}
   body[data-brett] .w-kopf{position:fixed;top:0;left:0;right:0;z-index:30}
-  body[data-brett] .w-fuss{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--w-grund)}
+  body[data-brett] .w-fuss{position:fixed;bottom:0;left:0;right:0;z-index:30}
   /* Hoeher gewichtet als die Grundregel fuer header, main und footer im Bereich. */
   body[data-brett] .w-brett{position:fixed;left:0;right:0;top:var(--w-kopf-h,52px);bottom:var(--w-fuss-h,44px);
     overflow:auto;overscroll-behavior:contain;cursor:grab}
@@ -128,15 +128,22 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
     transform:scale(var(--z,1));transform-origin:0 0;
     background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
     background-size:20px 20px}
-  /* Die Wortmarke haengt am Fenster, nicht an der Flaeche. Sie waechst und schrumpft
-     mit dem Browserfenster, bleibt beim Schieben und Zoomen stehen und ist immer ganz
-     zu sehen. Dafuer traegt das Brettfenster den Grundton, und die Flaeche bleibt
+  /* Die Wortmarke haengt am Fenster, nicht an der Flaeche. Sie fuellt es ganz aus und
+     nimmt dabei sein Format an: ein breites Fenster zieht sie auseinander, ein hohes
+     staucht sie (preserveAspectRatio="none" am SVG). Beim Schieben und Zoomen bleibt
+     sie stehen. Dafuer traegt das Brettfenster den Grundton, und die Flaeche bleibt
      durchsichtig: so liegt die Kontur zwischen Grund und Punktraster. */
   body[data-brett] .w-brett{background-color:var(--w-brettgrund)}
   body[data-brett] .w-zeichen{position:fixed;left:0;right:0;
     top:var(--w-kopf-h,52px);bottom:var(--w-fuss-h,44px);
-    z-index:0;margin:0;overflow:visible;padding:clamp(14px,2.6vw,38px)}
+    z-index:0;margin:0;overflow:visible;padding:clamp(12px,1.8vw,26px)}
   body[data-brett] .w-zeichen svg{width:100%;height:100%;margin-left:0}
+  /* Kopf und Fuss stehen im selben Grundton wie das Brett, getrennt nur durch die
+     Linie. Ihr Einzug sitzt dort, wo die Startansicht die erste Tafel ansetzt
+     (24 px), damit Logo und Tafel eine Kante bilden. */
+  body[data-brett] .w-kopf,body[data-brett] .w-fuss{background:var(--w-brettgrund)}
+  body[data-brett] .w-kopf--brett .w-kopf__in{padding-left:var(--w-brettluft);padding-right:var(--w-brettluft)}
+  body[data-brett] .w-steuer{right:var(--w-brettluft)}
   .w-feld,.w-knoten{position:absolute;z-index:2;left:var(--x,0px);top:var(--y,0px);width:var(--b,var(--w-knotenbreite))}
   .w-steuer{position:fixed;right:var(--w-rand);bottom:calc(var(--w-fuss-h,44px) + 14px);z-index:31;
     display:flex;align-items:center;gap:2px;background:var(--w-grund);border:1px solid var(--w-linie);padding:3px}
@@ -151,7 +158,7 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 @media(min-width:900px){
   /* Die Fusszeile darf umbrechen, das Skript misst ihre Hoehe und gibt dem Brett
      den Rest des Fensters. */
-  body[data-brett] .w-fuss__in{padding:11px var(--w-rand) 12px calc(var(--w-rand) + var(--w-einzug));
+  body[data-brett] .w-fuss__in{padding:11px var(--w-brettluft) 12px;
     gap:5px clamp(12px,1.8vw,24px)}
   body[data-brett] .w-fuss__wer{gap:0 10px}
 }
