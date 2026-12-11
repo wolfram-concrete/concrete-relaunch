@@ -128,15 +128,17 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
     transform:scale(var(--z,1));transform-origin:0 0;
     background-image:radial-gradient(circle at 1px 1px,rgba(13,13,13,.1) 1px,transparent 1px);
     background-size:20px 20px}
-  /* Die Wortmarke haengt am Fenster, nicht an der Flaeche. Sie fuellt es ganz aus und
-     nimmt dabei sein Format an: ein breites Fenster zieht sie auseinander, ein hohes
-     staucht sie (preserveAspectRatio="none" am SVG). Beim Schieben und Zoomen bleibt
-     sie stehen. Dafuer traegt das Brettfenster den Grundton, und die Flaeche bleibt
-     durchsichtig: so liegt die Kontur zwischen Grund und Punktraster. */
+  /* Die Wortmarke haengt am Fenster, nicht an der Flaeche. Sie fuellt es ohne Rand bis
+     an die Kanten und nimmt dabei sein Format an: ein breites Fenster zieht sie
+     auseinander, ein hohes staucht sie (preserveAspectRatio="none" am SVG). Die
+     aeusseren Konturen liegen dadurch auf den Kanten und laufen an, so wie in den
+     ersten Entwuerfen. Beim Schieben und Zoomen bleibt sie stehen. Dafuer traegt das
+     Brettfenster den Grundton, und die Flaeche bleibt durchsichtig: so liegt die
+     Kontur zwischen Grund und Punktraster. */
   body[data-brett] .w-brett{background-color:var(--w-brettgrund)}
   body[data-brett] .w-zeichen{position:fixed;left:0;right:0;
     top:var(--w-kopf-h,52px);bottom:var(--w-fuss-h,44px);
-    z-index:0;margin:0;overflow:visible;padding:clamp(12px,1.8vw,26px)}
+    z-index:0;margin:0;padding:0;overflow:visible}
   body[data-brett] .w-zeichen svg{width:100%;height:100%;margin-left:0}
   /* Kopf und Fuss stehen im selben Grundton wie das Brett, getrennt nur durch die
      Linie. Ihr Einzug sitzt dort, wo die Startansicht die erste Tafel ansetzt
