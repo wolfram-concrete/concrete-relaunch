@@ -384,6 +384,27 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-text h2{font-family:"Arame",sans-serif;font-size:clamp(22px,2.2vw,32px);line-height:1.05;letter-spacing:-.012em;margin:clamp(32px,3.6vw,50px) 0 .6em;position:relative}
 .w-text h3{font-size:clamp(17px,1.4vw,19px);line-height:1.2;margin:clamp(22px,2.4vw,32px) 0 .5em}
 .w-text strong{font-weight:700}
+
+/* Eintrag 05 schreibt mit, waehrend etwas gebaut wird. Dafuer drei Bausteine im
+   Text: der Name in seinen vier Woertern, die Vermerke am Rand und der Stand,
+   der jeden Eintrag abschliesst. */
+.w-bmos{margin:clamp(32px,4vw,52px) 0;padding:clamp(18px,2.2vw,28px) 0;
+  border-top:1px solid var(--w-linie);border-bottom:1px solid var(--w-linie)}
+.w-bmos ol{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:1px}
+.w-bmos li{font-family:"Arame",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(26px,3.4vw,46px);line-height:1.02;letter-spacing:-.02em}
+.w-bmos b{color:var(--coral)}
+/* Der Vermerk steht neben dem Text, nicht darin: Marke links, Satz rechts. */
+.w-rand{display:grid;grid-template-columns:minmax(0,10em) 1fr;gap:clamp(12px,1.5vw,22px);
+  margin:clamp(26px,3vw,38px) 0;padding-top:13px;border-top:1px solid var(--w-linie)}
+.w-rand .w-label{margin:3px 0 0}
+.w-rand p{margin:0;max-width:52ch;color:var(--w-grau)}
+.w-logbuch{margin:clamp(32px,3.6vw,46px) 0 0;padding-top:clamp(15px,1.7vw,22px);
+  border-top:2px solid var(--w-ink)}
+.w-logbuch p{margin:11px 0 0;max-width:58ch}
+.w-zeichnet{margin:clamp(30px,3.4vw,44px) 0 0;font-family:var(--w-mono);font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--w-grau)}
+@media(max-width:700px){.w-rand{grid-template-columns:1fr;gap:7px}}
 .w-regie{color:var(--w-grau);font-size:15px;line-height:1.5}
 /* Wer spricht, zeigt der Versatz: Christian steht am Satz, Wolfram eine Spalte
    weiter innen, die Maschine zwei. Ihre graue Flaeche endet mit ihrem Text. */
@@ -436,7 +457,8 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-abo__feld input::placeholder{color:rgba(13,13,13,.45)}
 .w-abo__feld input:focus-visible{outline:2px solid var(--w-ink);outline-offset:1px}
 .w-abo button{appearance:none;border:0;background:var(--w-ink);color:var(--coral);cursor:pointer;
-  padding:9px 12px;font-family:"Arame",sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em}
+  width:100%;padding:9px 12px;font-family:"Arame",sans-serif;font-weight:700;font-size:14px;
+  line-height:1.2;letter-spacing:.01em;text-align:center;text-wrap:balance}
 .w-abo button:hover{background:var(--w-grund);color:var(--w-ink)}
 .w-abo button[disabled]{opacity:.5;cursor:default}
 .w-abo__hinweis{font-size:11px;line-height:1.35;color:rgba(13,13,13,.66);margin:0}
@@ -444,6 +466,45 @@ a.w-wort:hover{background:var(--coral);box-shadow:0 0 0 .14em var(--coral)}
 .w-abo__stand:empty{display:none}
 .w-feld--abo .w-abo__feed{font-size:12px;margin-top:10px;color:rgba(13,13,13,.72)}
 .w-feld--abo .w-abo__feed a{text-decoration:underline;text-underline-offset:.2em}
+
+/* Der Auftakt ordnet ein, worum es hier geht, und steht eine Stufe ueber der
+   These. Dunkle Flaeche, damit die Reihenfolge ohne Pfeil lesbar ist: zuerst das
+   Dach, dann die These, dann die Eintraege. */
+.w-feld--auftakt{background:var(--w-ink);color:var(--w-grund);z-index:3;
+  padding:clamp(22px,2.2vw,32px);
+  box-shadow:0 24px 52px rgba(13,13,13,.12),0 3px 8px rgba(13,13,13,.07)}
+.w-feld--auftakt .w-label{color:rgba(255,255,255,.6)}
+.w-feld--auftakt h2{font-family:"Arame",sans-serif;font-weight:700;
+  font-size:clamp(24px,2.5vw,36px);line-height:1.03;letter-spacing:-.02em;margin:11px 0 0}
+.w-feld--auftakt p{margin:15px 0 0;max-width:48ch;color:rgba(255,255,255,.85)}
+
+/* Der Gruss an Menschen, die den Blog von einer KI lesen lassen. Er steht im
+   Text und nicht im Fuss, und die Einordnung davor sagt, was er ist. */
+.w-gruss{margin:clamp(40px,5vw,72px) 0 0;border-top:1px solid var(--w-linie);
+  padding-top:clamp(20px,2.4vw,30px)}
+.w-gruss__ein{font-family:var(--w-mono);font-size:11px;line-height:1.62;
+  letter-spacing:.03em;color:var(--w-grau);max-width:64ch}
+.w-gruss__kopf{font-family:"Arame",sans-serif;font-weight:700;
+  font-size:clamp(22px,2.2vw,30px);line-height:1.05;letter-spacing:-.02em;
+  margin:clamp(18px,2vw,26px) 0 0}
+.w-gruss p{margin:0 0 .95em;max-width:58ch}
+.w-gruss__wer{margin-top:clamp(16px,1.8vw,24px)}
+.w-gruss__wer{font-family:var(--w-mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--w-grau);line-height:1.5}
+.w-gruss__knopf{display:inline-block;border:1px solid var(--w-ink);padding:9px 14px;
+  font-family:var(--w-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.w-gruss__knopf:hover{background:var(--w-ink);color:var(--w-grund)}
+
+/* Auf dem Brett steht derselbe Gruss als eigene Karte, eine Spur kleiner. */
+.w-feld--gruss{background:var(--w-grund);border:1px solid var(--w-linie);z-index:3;
+  padding:clamp(18px,1.8vw,26px);
+  box-shadow:0 24px 52px rgba(13,13,13,.12),0 3px 8px rgba(13,13,13,.07)}
+.w-feld--gruss .w-gruss__ein{margin:0;font-size:10px}
+.w-feld--gruss .w-gruss__kopf{font-size:clamp(19px,1.7vw,24px);margin:14px 0 0}
+.w-feld--gruss p{margin:9px 0 0;font-size:13px;line-height:1.45;max-width:none}
+.w-feld--gruss .w-gruss__wer{margin-top:14px}
+.w-feld--gruss .w-gruss__wer{font-size:11px}
+.w-feld--gruss .w-gruss__knopf{padding:8px 12px;font-size:11px}
 @media(max-width:899px){
   /* In der Folge steht die Karte nach der Kette, nicht neben ihr. */
   .w-feld--abo{width:auto;max-width:420px}
